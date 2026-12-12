@@ -10,7 +10,8 @@
  *  - No hay dilución. En su lugar se muestra el coste efectivo anual: la tasa que
  *    iguala el neto recibido con el valor actual de todo lo que se paga.
  *
- * El extremo bajo paga solo el cupón fijo; el alto, también el variable.
+ * El extremo bajo paga solo el cupón fijo, con el precio estándar de Ownex; el alto,
+ * también el variable, con el precio de Ownex por 1,2 (12/12/2026).
  *
  * COMISARIO DEL SINDICATO (06/12/2026, a petición de Jaime). La deuda lleva sindicato de
  * obligacionistas y su comisario cobra aparte, con la propuesta de DataBitlaw (Fernando
@@ -22,6 +23,7 @@
 import {
   PERMANENCIA_MINIMA_ANIOS,
   CUOTA_ANUAL,
+  FACTOR_ALTO,
   comisionExito,
   costeAnual,
   quiebrosDeEmision,
@@ -55,8 +57,8 @@ export function comisarioAnual(gross: number): number {
 }
 
 /** Coste anual de la deuda: el de equity más el comisario. */
-function costeAnualDeuda(gross: number, investors: number): number {
-  return costeAnual(gross, investors) + comisarioAnual(gross);
+function costeAnualDeuda(gross: number, investors: number, factor = 1): number {
+  return costeAnual(gross, investors, factor) + comisarioAnual(gross);
 }
 
 /** Costes de terceros de una emisión de deuda, en euros: los de equity más el comisario. */
@@ -119,11 +121,17 @@ export const TRAMOS_CUPON_FIJO = [5, 10, 12];
 export const TRAMOS_CUPON_VARIABLE = [0, 3, 5];
 export const TRAMOS_PLAZO = [2, 3, 5, 7];
 
-/** Gastos de emisión de la deuda: terceros más la comisión de éxito. */
+/**
+ * Gastos de emisión de la deuda: terceros más la comisión de éxito. Desde el 12/12/2026
+ * la comisión va del precio estándar (×1) en el extremo bajo a ×1,2 en el alto. Los
+ * terceros son los reales en los dos.
+ */
 export function setupRangeForGross(gross: number): { low: number; high: number } {
-  const fee = comisionExito(gross);
   const pago = tercerosDeEmision(gross) - TERCEROS;
-  return { low: DEBT_FIXED_COST_LOW + pago + fee, high: DEBT_FIXED_COST_HIGH + pago + fee };
+  return {
+    low: DEBT_FIXED_COST_LOW + pago + comisionExito(gross),
+    high: DEBT_FIXED_COST_HIGH + pago + comisionExito(gross, FACTOR_ALTO),
+  };
 }
 
 export type DebtTerms = {
@@ -152,11 +160,13 @@ export function totalCostRangeForGross(
   const fijo = g * (Math.max(0, couponFixed) / 100) * t;
   const variable = g * (Math.max(0, couponVariable) / 100) * t;
   const investors = avgTicket > 0 ? g / avgTicket : 0;
-  const anual = costeAnualDeuda(g, investors) * t + CUOTA_ANUAL * aniosCuotaExtra(t);
+  const extra = CUOTA_ANUAL * aniosCuotaExtra(t);
+  const anualLow = costeAnualDeuda(g, investors) * t + extra;
+  const anualHigh = costeAnualDeuda(g, investors, FACTOR_ALTO) * t + extra * FACTOR_ALTO;
 
   return {
-    low: setup.low + fijo + anual,
-    high: setup.high + fijo + variable + anual,
+    low: setup.low + fijo + anualLow,
+    high: setup.high + fijo + variable + anualHigh,
   };
 }
 
@@ -248,13 +258,14 @@ export function estimateDebt({
     bajos; la de arriba paga tambien el variable, con el mantenimiento y los gastos
     altos. Cada una tiene su propia tasa.
   */
-  const anual = costeAnualDeuda(gross, investors);
+  const anualLow = costeAnualDeuda(gross, investors);
+  const anualHigh = costeAnualDeuda(gross, investors, FACTOR_ALTO);
   const finalExtra = CUOTA_ANUAL * aniosCuotaExtra(t);
-  const tasaLow = tasaEfectiva(gross - setup.low, gross * fijo + anual, gross + finalExtra, t);
+  const tasaLow = tasaEfectiva(gross - setup.low, gross * fijo + anualLow, gross + finalExtra, t);
   const tasaHigh = tasaEfectiva(
     gross - setup.high,
-    gross * (fijo + variable) + anual,
-    gross + finalExtra,
+    gross * (fijo + variable) + anualHigh,
+    gross + finalExtra * FACTOR_ALTO,
     t,
   );
 
