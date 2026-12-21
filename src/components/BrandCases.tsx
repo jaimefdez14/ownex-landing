@@ -304,14 +304,12 @@ export function BrandCases() {
                     style={{ background: `linear-gradient(180deg, ${b.color}40 0%, ${b.color}99 45%, ${b.color}F2 100%)` }}
                   />
                   <div className="relative mb-16 flex items-center justify-between gap-3">
-                    <span
-                      className="inline-flex items-center gap-1 rounded-full px-2 py-[3px] text-[11px]"
-                      style={{ backgroundColor: "#FFFFFF24" }}
-                    >
+                    {/* 22/12/2026: chips sobre fondo oscuro y opaco, para que se lean sobre la foto. */}
+                    <span className="inline-flex items-center gap-1 rounded-full bg-black/55 px-2 py-[3px] text-[11px] text-white backdrop-blur-sm">
                       <Lock aria-hidden="true" className="h-3 w-3" />
                       {c.slug}.ownex.co
                     </span>
-                    <span className="text-micro uppercase opacity-80">{c.sector}</span>
+                    <span className="rounded-full bg-black/55 px-[10px] py-[3px] text-micro font-medium uppercase text-white backdrop-blur-sm">{c.sector}</span>
                   </div>
                   <div className="relative flex items-center gap-3">
                     <span

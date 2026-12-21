@@ -1,4 +1,4 @@
-import { Check, Gift, Layers, MapPin, PieChart, Shirt, Target, Users, type LucideIcon } from "lucide-react";
+import { Check, Gift, Layers, MapPin, PieChart, Shirt, Target, Users, type LucideIcon, Info } from "lucide-react";
 import { Reveal } from "./ui/Reveal";
 import { useCopy } from "../i18n/locale";
 
@@ -141,7 +141,12 @@ export function LiveDeals() {
             </span>
           </Reveal>
           <Reveal as="h2" id="deals-title" delay={60} className="text-rise display-section text-[28px] text-foreground sm:text-headline md:text-display">
-            {t.title} <span className="text-text-tertiary">{t.titleMuted}</span>
+            {t.title}
+          </Reveal>
+          {/* 22/12/2026: nota aclaratoria, no parte del titular. */}
+          <Reveal as="p" delay={90} className="mt-3 flex items-center gap-1.5 text-caption text-text-tertiary">
+            <Info aria-hidden="true" className="h-[14px] w-[14px] shrink-0" strokeWidth={1.75} />
+            {t.titleMuted}
           </Reveal>
         </div>
 

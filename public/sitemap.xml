@@ -24,6 +24,24 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://ownex.co/calculadora/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ownex.co/calculadora/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ownex.co/en/cost-calculator/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ownex.co/calculadora/" />
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ownex.co/en/cost-calculator/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ownex.co/calculadora/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ownex.co/en/cost-calculator/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ownex.co/calculadora/" />
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://ownex.co/articulos/</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://ownex.co/articulos/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://ownex.co/en/articles/" />
