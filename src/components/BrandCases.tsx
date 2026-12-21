@@ -1,4 +1,4 @@
-import { ArrowRight, BedDouble, Building2, Dumbbell, Gift, Lock, Shirt, UtensilsCrossed, Wine, type LucideIcon, Info } from "lucide-react";
+import { Users, ArrowRight, BedDouble, Building2, Dumbbell, Gift, Lock, Shirt, UtensilsCrossed, Wine, type LucideIcon, Info } from "lucide-react";
 import { Reveal } from "./ui/Reveal";
 import { ButtonLink } from "./ui/Button";
 import { track } from "../lib/analytics";
@@ -51,8 +51,8 @@ type Case = {
   perks: string[];
 };
 
-/* 22/12/2026: moda primero, hoteles segundo y el inmobiliario al final, como estaba. */
-const ORDEN = [0, 4, 1, 2, 3, 5];
+/* 22/12/2026: moda, hoteles, padel, vino, restauracion e inmobiliario. */
+const ORDEN = [0, 4, 2, 1, 3, 5];
 
 const COPY = {
   es: {
@@ -63,6 +63,9 @@ const COPY = {
     closed: "Ronda cerrada",
     of: "de",
     community: "Comunidad",
+    amountLabel: "Importe",
+    instrumentLabel: "Instrumento",
+    termsLabel: "Condiciones",
     lede: "Ownex permite que las empresas levanten financiación de su comunidad, concediendo además beneficios y privilegios a sus socios desde su propia plataforma.",
     funds: "Financia",
     round: "Ronda",
@@ -171,6 +174,9 @@ const COPY = {
     closed: "Round closed",
     of: "of",
     community: "Community",
+    amountLabel: "Amount",
+    instrumentLabel: "Instrument",
+    termsLabel: "Terms",
     lede: "Ownex enables companies to raise finance from their community while granting benefits and privileges to their shareholders from their own platform.",
     funds: "Funds",
     round: "Round",
@@ -354,23 +360,37 @@ export function BrandCases() {
                 </div>
 
                 <div className="flex flex-1 flex-col gap-4 p-5">
+                  {/* 22/12/2026: cuerpo en bloques con el mismo rotulo: que financia, la emision y la comunidad. */}
                   <div>
                     <p className="label-caps mb-1">{t.funds}</p>
                     <p className="text-body text-foreground">{c.funds}</p>
                   </div>
-                  {/* Instrumento y condiciones de ejemplo (22/12/2026), en lugar del estado de la ronda. */}
-                  <div className="rounded-md bg-card-hover p-3">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="rounded border border-border px-2 py-[1px] text-micro uppercase text-text-secondary">
-                        {c.instrument}
-                      </span>
-                      <span className="text-caption font-medium text-foreground tabular">{c.amount}</span>
+                  <dl className="rounded-md bg-card-hover p-3">
+                    <div className="grid grid-cols-2 gap-3">
+                      <div>
+                        <dt className="label-caps mb-1">{t.amountLabel}</dt>
+                        <dd className="text-[18px] font-medium leading-tight text-foreground tabular">{c.amount}</dd>
+                      </div>
+                      <div>
+                        <dt className="label-caps mb-1">{t.instrumentLabel}</dt>
+                        <dd>
+                          <span className="inline-block rounded border border-border bg-background px-2 py-[2px] text-micro uppercase text-text-secondary">
+                            {c.instrument}
+                          </span>
+                        </dd>
+                      </div>
                     </div>
-                    <p className="mt-2 text-body text-foreground">{c.terms}</p>
+                    <div className="mt-3 border-t border-border pt-3">
+                      <dt className="label-caps mb-1">{t.termsLabel}</dt>
+                      <dd className="text-body text-foreground">{c.terms}</dd>
+                    </div>
+                  </dl>
+                  <div className="flex items-center gap-2 text-caption text-text-secondary">
+                    <Users aria-hidden="true" className="h-[14px] w-[14px] shrink-0 text-text-tertiary" strokeWidth={1.75} />
+                    <span>
+                      <span className="text-text-tertiary">{t.community}:</span> {c.investors}
+                    </span>
                   </div>
-                  <p className="text-caption text-text-tertiary">
-                    {t.community}: {c.investors}
-                  </p>
                   <div className="mt-auto border-t border-border pt-4">
                     <p className="label-caps mb-2">{t.perks}</p>
                     <ul className="flex flex-col gap-2">
