@@ -6,6 +6,7 @@ import { Reveal } from "./ui/Reveal";
 import { useCopy, type Localized } from "../i18n/locale";
 import { CALCULATOR, HOME, LEGAL, RESOURCES_HUB } from "../i18n/routes";
 import { usePage } from "../lib/page";
+import { OwnexLogo } from "./OwnexLogo";
 
 /* El hub, con su URL real: es la unica via por la que el buscador llega a los
    diez articulos desde la portada, y cada idioma enlaza el suyo. */
@@ -203,9 +204,7 @@ export function FooterCTA() {
           <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
             <div className="flex items-center gap-4">
               <a href={page === "calculator" ? home : "#hero"} className="inline-flex min-h-touch items-center" aria-label={t.home}>
-                <span className="text-[16px] font-medium tracking-tight text-foreground">
-                  Ownex<span className="text-accent-ink">.</span>
-                </span>
+                <OwnexLogo className="h-[20px] w-auto text-foreground" />
               </a>
 
               {/*

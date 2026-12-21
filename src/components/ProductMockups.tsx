@@ -14,6 +14,13 @@ import { useDrawOnReveal } from "../lib/useDrawOnReveal";
   un marco `aria-hidden`, así que no es un testimonio, es el avatar de "Mi cuenta".
 */
 import ownerAvatar from "../assets/persona-retrato.webp";
+import caraJoven from "../assets/avatares/joven.webp";
+import caraSenora from "../assets/avatares/senora.webp";
+import caraSenor from "../assets/avatares/senor.webp";
+import caraRetrato from "../assets/avatares/retrato.webp";
+
+/* Caras de las pilas de inversores (22/12/2026): las mismas de la portada de LinkedIn v5. */
+const CARAS = [caraJoven, caraSenora, caraSenor, caraRetrato];
 
 /**
  * Mockups del producto (Hub del Propietario, Panel de la Marca), portados de la
@@ -418,12 +425,16 @@ function AvatarStack({
             va sobre `surface` y el anillo dibujaba un halo gris alrededor de cada
             cara.
           */
-          className={`-ml-[5px] flex h-5 w-5 items-center justify-center rounded-full bg-mockup-badge text-[10px] font-medium text-mockup-muted ring-2 first:ml-0 ${
+          className={`-ml-[5px] flex h-5 w-5 items-center justify-center overflow-hidden rounded-full bg-mockup-badge text-[10px] font-medium text-mockup-muted ring-2 first:ml-0 ${
             on === "surface" ? "ring-mockup-surface" : "ring-mockup-raised"
           }`}
           style={{ zIndex: initials.length - index }}
         >
-          {text}
+          {CARAS[index] ? (
+            <img src={CARAS[index]} alt="" width={20} height={20} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+          ) : (
+            text
+          )}
         </span>
       ))}
       <span className="ml-2 text-mk-micro tabular text-mockup-muted">+{rest}</span>

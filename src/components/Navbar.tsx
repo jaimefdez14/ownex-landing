@@ -6,6 +6,7 @@ import { track } from "../lib/analytics";
 import { cn } from "../lib/cn";
 import { useActiveSection } from "../lib/useActiveSection";
 import { useCopy, type Localized } from "../i18n/locale";
+import { OwnexLogo } from "./OwnexLogo";
 
 /*
   "Recursos" apunta al ANCLA de la seccion, no a `/articulos/`, y es a proposito.
@@ -156,9 +157,7 @@ export function Navbar() {
             className="inline-flex min-h-touch items-center text-label text-foreground"
             aria-label={t.home}
           >
-            <span className="text-[16px] font-medium tracking-tight">
-              Ownex<span className="text-accent-ink">.</span>
-            </span>
+            <OwnexLogo className="h-[22px] w-auto" />
           </a>
 
           <ul className="hidden items-center gap-7 md:flex">

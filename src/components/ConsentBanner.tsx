@@ -14,15 +14,15 @@ import { LEGAL } from "../i18n/routes";
 */
 const COPY = {
   es: {
-    title: "Cookies",
-    body: "Usamos cookies propias y de terceros para medir cómo se usa la página y mejorarla. Si no aceptas, no se instala ninguna.",
+    title: "Uso de cookies",
+    body: "Este sitio utiliza cookies propias y de terceros con fines analíticos, para medir su uso y mejorar el servicio. Solo se instalan si se aceptan. Más información en la",
     policy: "Política de cookies",
     reject: "Rechazar",
     accept: "Aceptar",
   },
   en: {
-    title: "Cookies",
-    body: "We use our own and third-party cookies to measure how the page is used and to improve it. If you don't accept, none are installed.",
+    title: "Use of cookies",
+    body: "This website uses its own and third-party cookies for analytics purposes, to measure usage and improve the service. They are only set if accepted. Further information is available in the",
     policy: "Cookie policy",
     reject: "Reject",
     accept: "Accept",
@@ -175,6 +175,7 @@ export function ConsentBanner() {
               >
                 {t.policy}
               </a>
+              .
             </p>
           </div>
 

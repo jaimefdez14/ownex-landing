@@ -4,6 +4,7 @@ import { LanguageSwitch } from "./LanguageSwitch";
 import { useCopy } from "../i18n/locale";
 import { HOME } from "../i18n/routes";
 import { track } from "../lib/analytics";
+import { OwnexLogo } from "./OwnexLogo";
 
 /**
  * Cabecera de la pagina suelta de la calculadora (21/12/2026). Sin el menu de la
@@ -22,9 +23,7 @@ export function CalculatorHeader() {
     <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur">
       <div className="shell flex h-16 items-center justify-between gap-4">
         <a href={home} aria-label={t.home} className="inline-flex min-h-touch items-center text-label text-foreground">
-          <span className="text-[18px] font-medium tracking-tight">
-            Ownex<span className="text-accent-ink">.</span>
-          </span>
+          <OwnexLogo className="h-[22px] w-auto" />
         </a>
         <div className="flex items-center gap-2 sm:gap-4">
           <a

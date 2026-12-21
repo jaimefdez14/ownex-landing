@@ -195,6 +195,8 @@ const rules = [
     name: "Decimal con punto en el copy (§4.1)",
     pattern: /(?<![\d.])\d+\.\d\b(?!\d)/g,
     onlyText: true,
+    // El logo trazado (21/12/2026) son coordenadas de SVG, no copy.
+    exclude: [/src\/components\/OwnexLogo\.tsx$/],
     // Las referencias a apartados del brief (§4.1) y los valores entre corchetes de
     // las clases de Tailwind (`leading-[1.5]`) no son copy: se descartan antes de
     // comparar.
