@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowRight, Check, Clock, Compass, Rocket, Scale, Users, type LucideIcon } from "lucide-react";
 import { Reveal } from "./ui/Reveal";
 import { cn } from "../lib/cn";
+import { CARAS } from "../assets/avatares";
 import { FORMATS } from "../lib/formatNumber";
 import { useCopy, useLocale } from "../i18n/locale";
 
@@ -186,14 +187,19 @@ function StepVisual({ index, on, t }: { index: number; on: boolean; t: (typeof C
   }
   return (
     <div className="flex items-center gap-3">
-      <div className="flex -space-x-2">
+      <div className="flex shrink-0 -space-x-2">
         {[0, 1, 2, 3].map((i) => (
-          <span
+          <img
             key={i}
+            src={CARAS[i]}
+            alt=""
+            width={28}
+            height={28}
+            loading="lazy"
+            decoding="async"
             className={cn(
-              "h-7 w-7 rounded-full border-2 border-background transition-all duration-500",
+              "h-7 w-7 shrink-0 rounded-full border-2 border-background bg-accent-soft object-cover transition-all duration-500",
               on ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0",
-              ["bg-emerald-400", "bg-accent-soft", "bg-text-tertiary", "bg-foreground"][i],
             )}
             style={{ transitionDelay: on ? `${200 + i * 120}ms` : "0ms" }}
           />

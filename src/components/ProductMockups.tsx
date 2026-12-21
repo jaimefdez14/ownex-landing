@@ -14,13 +14,7 @@ import { useDrawOnReveal } from "../lib/useDrawOnReveal";
   un marco `aria-hidden`, así que no es un testimonio, es el avatar de "Mi cuenta".
 */
 import ownerAvatar from "../assets/persona-retrato.webp";
-import caraJoven from "../assets/avatares/joven.webp";
-import caraSenora from "../assets/avatares/senora.webp";
-import caraSenor from "../assets/avatares/senor.webp";
-import caraRetrato from "../assets/avatares/retrato.webp";
-
-/* Caras de las pilas de inversores (22/12/2026): las mismas de la portada de LinkedIn v5. */
-const CARAS = [caraJoven, caraSenora, caraSenor, caraRetrato];
+import { CARAS } from "../assets/avatares";
 
 /**
  * Mockups del producto (Hub del Propietario, Panel de la Marca), portados de la
