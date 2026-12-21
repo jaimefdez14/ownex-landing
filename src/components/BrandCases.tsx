@@ -95,7 +95,7 @@ const COPY = {
         sector: "Vino",
         place: "Ribera del Duero",
         since: "Desde 1998",
-        funds: "Una nueva nave de crianza",
+        funds: "Nueva nave de crianza",
         amount: "1,5\u00a0M€",
         investors: "2.400 clientes",
         instrument: "Acciones",
@@ -114,7 +114,7 @@ const COPY = {
         amount: "350.000\u00a0€",
         investors: "1.300 socios del club",
         instrument: "Híbrido",
-        terms: "10\u00a0% del resultado anual, hasta 2 veces lo invertido",
+        terms: "Cupón del 3\u00a0% anual + 10\u00a0% del resultado, desde 500\u00a0€",
         raised: 64,
         members: "210 socios",
         perks: ["Reserva de pista prioritaria", "Torneo anual de socios"],
@@ -125,11 +125,11 @@ const COPY = {
         sector: "Restauración",
         place: "Madrid · Barcelona",
         since: "Desde 2012",
-        funds: "La apertura de dos locales nuevos en Madrid y Barcelona",
+        funds: "Dos locales nuevos en Madrid y Barcelona",
         amount: "3\u00a0M€",
         investors: "1.000 clientes",
         instrument: "Acciones",
-        terms: "5\u00a0% del capital",
+        terms: "5\u00a0% del capital, acciones desde 500\u00a0€",
         raised: 47,
         members: "390 socios",
         perks: ["Mesa reservada para socios", "Menú de socio cada temporada"],
@@ -140,11 +140,11 @@ const COPY = {
         sector: "Hoteles",
         place: "Marbella",
         since: "Desde 2005",
-        funds: "La reforma de su hotel de Marbella",
+        funds: "Reforma de su hotel en Marbella",
         amount: "6\u00a0M€",
         investors: "1.500 huéspedes",
         instrument: "Híbrido",
-        terms: "Cupón fijo del 6\u00a0% anual + variable según resultado",
+        terms: "Cupón del 6\u00a0% anual + 10\u00a0% del resultado, desde 1.000\u00a0€",
         raised: 91,
         members: "520 inversores",
         perks: ["Mejor habitación disponible", "Late checkout en cada estancia"],
@@ -155,11 +155,11 @@ const COPY = {
         sector: "Inmobiliario",
         place: "Murcia",
         since: "Desde 2010",
-        funds: "Una promoción de 40 viviendas en Murcia",
+        funds: "Promoción de 40 viviendas en Murcia",
         amount: "4\u00a0M€",
-        investors: "150 inversores",
+        investors: "800 compradores",
         instrument: "Deuda",
-        terms: "Préstamo a 24 meses al 8\u00a0% anual",
+        terms: "Préstamo a 24 meses al 8\u00a0% anual, desde 1.000\u00a0€",
         raised: 100,
         members: "150 inversores",
         perks: ["Prioridad en la siguiente promoción", "Informe mensual de obra"],
@@ -206,7 +206,7 @@ const COPY = {
         sector: "Wine",
         place: "Ribera del Duero",
         since: "Since 1998",
-        funds: "A new ageing cellar",
+        funds: "New ageing cellar",
         amount: "€1.5M",
         investors: "2,400 customers",
         instrument: "Shares",
@@ -225,7 +225,7 @@ const COPY = {
         amount: "€350,000",
         investors: "1,300 club members",
         instrument: "Hybrid",
-        terms: "10% of annual profit, up to 2x the amount invested",
+        terms: "3% annual coupon + 10% of profit, from €500",
         raised: 64,
         members: "210 shareholders",
         perks: ["Priority court booking", "Annual members' tournament"],
@@ -236,11 +236,11 @@ const COPY = {
         sector: "Restaurants",
         place: "Madrid · Barcelona",
         since: "Since 2012",
-        funds: "Opening two new venues in Madrid and Barcelona",
+        funds: "Two new venues in Madrid and Barcelona",
         amount: "€3M",
         investors: "1,000 customers",
         instrument: "Shares",
-        terms: "5% of the capital",
+        terms: "5% of the capital, shares from €500",
         raised: 47,
         members: "390 shareholders",
         perks: ["A table kept for members", "Seasonal members' menu"],
@@ -251,11 +251,11 @@ const COPY = {
         sector: "Hotels",
         place: "Marbella",
         since: "Since 2005",
-        funds: "The refurbishment of its Marbella hotel",
+        funds: "Refurbishment of its hotel in Marbella",
         amount: "€6M",
         investors: "1,500 guests",
         instrument: "Hybrid",
-        terms: "Fixed 6% annual coupon + variable linked to results",
+        terms: "6% annual coupon + 10% of profit, from €1,000",
         raised: 91,
         members: "520 investors",
         perks: ["Best available room", "Late checkout on every stay"],
@@ -266,11 +266,11 @@ const COPY = {
         sector: "Real estate",
         place: "Murcia",
         since: "Since 2010",
-        funds: "A 40-home development in Murcia",
+        funds: "40-home development in Murcia",
         amount: "€4M",
-        investors: "150 investors",
+        investors: "800 buyers",
         instrument: "Debt",
-        terms: "24-month loan at 8% a year",
+        terms: "24-month loan at 8% a year, from €1,000",
         raised: 100,
         members: "150 investors",
         perks: ["Priority on the next development", "Monthly construction report"],
@@ -318,7 +318,7 @@ export function BrandCases() {
                 className="glass-card flex w-[82%] shrink-0 snap-start flex-col overflow-hidden sm:w-auto"
               >
                 {/* Cabecera con la marca: su portal en Ownex */}
-                <div className="relative overflow-hidden p-5" style={{ backgroundColor: b.color, color: b.ink }}>
+                <div className="relative overflow-hidden p-4" style={{ backgroundColor: b.color, color: b.ink }}>
                   {/* Foto real del sector, con el color de la marca por encima */}
                   <img
                     src={b.photo}
@@ -333,7 +333,7 @@ export function BrandCases() {
                     className="pointer-events-none absolute inset-0"
                     style={{ background: `linear-gradient(180deg, ${b.color}40 0%, ${b.color}99 45%, ${b.color}F2 100%)` }}
                   />
-                  <div className="relative mb-16 flex items-center justify-between gap-3">
+                  <div className="relative mb-10 flex items-center justify-between gap-3">
                     {/* 22/12/2026: chips sobre fondo oscuro y opaco, para que se lean sobre la foto. */}
                     <span className="inline-flex items-center gap-1 rounded-full bg-black/55 px-2 py-[3px] text-[11px] text-white backdrop-blur-sm">
                       <Lock aria-hidden="true" className="h-3 w-3" />
@@ -343,13 +343,13 @@ export function BrandCases() {
                   </div>
                   <div className="relative flex items-center gap-3">
                     <span
-                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md"
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md"
                       style={{ backgroundColor: b.ink, color: b.color }}
                     >
-                      <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
+                      <Icon aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
                     </span>
                     <span className="min-w-0">
-                      <span className="block whitespace-nowrap text-[20px] leading-tight" style={b.font}>
+                      <span className="block whitespace-nowrap text-[17px] leading-tight" style={b.font}>
                         {c.brand}
                       </span>
                       <span className="mt-1 block text-caption opacity-75">
@@ -359,17 +359,17 @@ export function BrandCases() {
                   </div>
                 </div>
 
-                <div className="flex flex-1 flex-col gap-4 p-5">
+                <div className="flex flex-1 flex-col gap-3 p-4">
                   {/* 22/12/2026: cuerpo en bloques con el mismo rotulo: que financia, la emision y la comunidad. */}
                   <div>
                     <p className="label-caps mb-1">{t.funds}</p>
-                    <p className="text-body text-foreground">{c.funds}</p>
+                    <p className="min-h-[40px] text-[14px] leading-[20px] text-foreground">{c.funds}</p>
                   </div>
                   <dl className="rounded-md bg-card-hover p-3">
                     <div className="grid grid-cols-2 gap-3">
                       <div>
                         <dt className="label-caps mb-1">{t.amountLabel}</dt>
-                        <dd className="text-[18px] font-medium leading-tight text-foreground tabular">{c.amount}</dd>
+                        <dd className="text-[16px] font-medium leading-tight text-foreground tabular">{c.amount}</dd>
                       </div>
                       <div>
                         <dt className="label-caps mb-1">{t.instrumentLabel}</dt>
@@ -382,7 +382,7 @@ export function BrandCases() {
                     </div>
                     <div className="mt-3 border-t border-border pt-3">
                       <dt className="label-caps mb-1">{t.termsLabel}</dt>
-                      <dd className="text-body text-foreground">{c.terms}</dd>
+                      <dd className="min-h-[40px] text-[14px] leading-[20px] text-foreground">{c.terms}</dd>
                     </div>
                   </dl>
                   <div className="flex items-center gap-2 text-caption text-text-secondary">
@@ -391,13 +391,13 @@ export function BrandCases() {
                       <span className="text-text-tertiary">{t.community}:</span> {c.investors}
                     </span>
                   </div>
-                  <div className="mt-auto border-t border-border pt-4">
+                  <div className="mt-auto border-t border-border pt-3">
                     <p className="label-caps mb-2">{t.perks}</p>
                     <ul className="flex flex-col gap-2">
                       {c.perks.map((perk) => (
-                        <li key={perk} className="flex items-center gap-2 text-body text-text-secondary">
+                        <li key={perk} className="flex items-center gap-2 text-[13px] leading-[18px] text-text-secondary">
                           <span
-                            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full"
+                            className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full"
                             style={{ backgroundColor: b.color, color: b.ink }}
                           >
                             <Gift aria-hidden="true" className="h-3 w-3" />
