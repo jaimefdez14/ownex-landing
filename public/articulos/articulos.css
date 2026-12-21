@@ -602,3 +602,26 @@ img, svg { display: block; max-width: 100%; height: auto; }
 .foot nav a[aria-current="page"] { color: var(--fg); }
 .foot-bottom { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 32px; }
 .foot-note { max-width: 68ch; margin: 0 auto; text-align: center; font-size: 12px; line-height: 18px; color: var(--fg-3); }
+
+/*
+  Llamadas a la accion dentro del articulo (21/12/2026). Una linea discreta bajo
+  "Lo esencial" y un cuadro tras la seccion que crea la necesidad. La del final
+  sigue siendo la .cta-card de la banda oscura.
+*/
+.cta-line { margin-top: 20px; font-size: 15px; line-height: 24px; color: var(--ink-2); }
+.cta-line a { color: var(--sheet-accent); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.cta-inline {
+  margin-top: 32px; padding: 20px 24px; border-radius: var(--radius);
+  background: var(--sheet-accent-soft);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+}
+.prose .cta-inline p { margin: 0; flex: 1 1 280px; font-size: 16px; line-height: 26px; color: var(--ink-2); }
+.cta-inline strong { color: var(--ink); font-weight: 500; }
+.cta-inline-btn {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px;
+  border-radius: 6px; background: var(--sheet-accent); color: #fff; font-weight: 500;
+  font-size: 15px; text-decoration: none; white-space: nowrap;
+}
+.cta-inline-btn:hover { filter: brightness(0.92); }
+.cta-inline-btn:focus-visible { outline: 2px solid var(--sheet-accent); outline-offset: 3px; }
+.prose a.cta-inline-btn, .prose a.cta-inline-btn:hover { color: #fff; text-decoration: none; }
