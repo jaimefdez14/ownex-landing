@@ -678,7 +678,7 @@ export function CalculatorSection() {
           `fixed coupon ${f.percent(couponFixed)} a year plus a variable component of ` +
           `${f.percent(couponVariable)}, term ${enAnios(years)}. ` +
           `Raisable capital: ${f.euros(deuda.gross)}. ` +
-          `Issuance costs: ${f.euros(deuda.setupLow)} ` +
+          `Issuance costs: ${f.euros(deuda.setupLow)} to ${f.euros(deuda.setupHigh)} ` +
           `(third-party costs plus Ownex's success fee on the capital raised). ` +
           `Fixed coupon over the term: ${f.euros(deuda.interestFixed)}` +
           (couponVariable > 0
@@ -697,7 +697,7 @@ export function CalculatorSection() {
         `cupón fijo ${f.percent(couponFixed)} anual más tramo variable ` +
         `${f.percent(couponVariable)}, plazo ${enAnios(years)}. ` +
         `Capital captable: ${f.euros(deuda.gross)}. ` +
-        `Gastos de emisión: ${f.euros(deuda.setupLow)} ` +
+        `Gastos de emisión: ${f.euros(deuda.setupLow)} a ${f.euros(deuda.setupHigh)} ` +
         `(costes de terceros más la comisión de éxito de Ownex sobre el capital captado). ` +
         `Cupón fijo a lo largo del plazo: ${f.euros(deuda.interestFixed)}` +
         (couponVariable > 0
@@ -719,7 +719,7 @@ export function CalculatorSection() {
         `Raisable capital: ${f.euros(result.gross)}. ` +
         `Issuance costs: ${f.euros(result.costLow)} to ${f.euros(result.costHigh)} ` +
         `(third-party costs plus Ownex's success fee on the capital raised). ` +
-        `Then ${f.euros(result.annualCost)} a year for the platform fee and the digital registry, ` +
+        `Then ${f.euros(result.annualCostLow)} to ${f.euros(result.annualCostHigh)} a year for the platform fee and the digital registry, ` +
         `for at least ${enAnios(PERMANENCIA_MINIMA_ANIOS)}. ` +
         (preMoney > 0 ? `Dilution: ${f.percentDecimal(result.dilution)}.` : "")
       );
@@ -732,7 +732,7 @@ export function CalculatorSection() {
       `Capital captable: ${f.euros(result.gross)}. ` +
       `Gastos de emisión: ${f.euros(result.costLow)} a ${f.euros(result.costHigh)} ` +
       `(costes de terceros más la comisión de éxito de Ownex sobre el capital captado). ` +
-      `Después, ${f.euros(result.annualCost)} al año de cuota de la plataforma y registro digital, ` +
+      `Después, ${f.euros(result.annualCostLow)} a ${f.euros(result.annualCostHigh)} al año de cuota de la plataforma y registro digital, ` +
       `con un mínimo de ${enAnios(PERMANENCIA_MINIMA_ANIOS)}. ` +
       (preMoney > 0 ? `Dilución: ${f.percentDecimal(result.dilution)}.` : "")
     );
@@ -1159,8 +1159,17 @@ export function CalculatorSection() {
                   <p className="mt-4 text-caption text-text-secondary">
                     {t.annualBefore}{" "}
                     <span className="tabular font-medium text-foreground">
-                      {f.euros(roundToThousand(result.annualCost))}
-                    </span>{" "}
+                      {f.euros(roundToThousand(result.annualCostLow))}
+                    </span>
+                    {roundToThousand(result.annualCostLow) ===
+                    roundToThousand(result.annualCostHigh) ? null : (
+                      <>
+                        {` ${t.to}`}
+                        <span className="tabular font-medium text-foreground">
+                          {f.euros(roundToThousand(result.annualCostHigh))}
+                        </span>
+                      </>
+                    )}{" "}
                     {t.annualAfter} {enAnios(PERMANENCIA_MINIMA_ANIOS)}.
                   </p>
                 )}
