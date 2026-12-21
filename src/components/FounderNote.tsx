@@ -17,16 +17,14 @@ const PHOTO = "/team/jaime-fernandez.jpg";
 
 const COPY = {
   es: {
-    lead: "Tu comunidad ya cree en tu empresa. Ahora puede invertir en ella.",
-    body: "Quien mejor conoce tu negocio es quien lo usa cada día. Con Ownex abres tu ronda a esa comunidad, conforme a la ley y en una sola plataforma.",
+    lead: "«En Ownex, nuestra misión es ayudar a las empresas a financiar su crecimiento con su comunidad.»",
     name: "Jaime Fernández Elegido",
     role: "CEO y fundador de Ownex",
     alt: "Jaime Fernández Elegido, CEO y fundador de Ownex",
     cta: "Cuéntame tu caso",
   },
   en: {
-    lead: "Your community already believes in your company. Now it can invest in it.",
-    body: "The people who know your business best are the ones who use it every day. With Ownex you open your round to them, within the law and on one platform.",
+    lead: "“At Ownex, our mission is to help companies fund their growth with their community.”",
     name: "Jaime Fernández Elegido",
     role: "CEO and founder, Ownex",
     alt: "Jaime Fernández Elegido, CEO and founder of Ownex",
@@ -62,7 +60,6 @@ export function FounderNote() {
               >
                 {t.lead}
               </p>
-              <p className="mt-5 max-w-[580px] text-body leading-relaxed text-text-secondary">{t.body}</p>
             </blockquote>
 
             <figcaption className="mt-8 flex flex-col gap-5 border-t border-[#0E0F0C]/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
