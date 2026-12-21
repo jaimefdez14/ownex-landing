@@ -1,4 +1,4 @@
-import { Check, Gift, Layers, MapPin, PieChart, Shirt, Target, Users, type LucideIcon, Info } from "lucide-react";
+import { Check, Gift, Info, Layers, MapPin, Palmtree, PieChart, Shirt, Target, Users, type LucideIcon } from "lucide-react";
 import { Reveal } from "./ui/Reveal";
 import { useCopy } from "../i18n/locale";
 
@@ -34,6 +34,7 @@ type Deal = {
    de cada cliente en cuanto las autoricen. */
 const PHOTO_PICKLEBALL = "https://images.unsplash.com/photo-1693142517898-2f986215e412?auto=format&fit=crop&w=1200&q=70";
 const PHOTO_STORE = "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=1200&q=70";
+const PHOTO_RESORT = "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1200&q=70";
 
 const COPY = {
   es: {
@@ -68,7 +69,7 @@ const COPY = {
         title: "Marca de moda española",
         amount: "800.000\u00a0€",
         amountLabel: "Importe objetivo",
-        phase: 1,
+        phase: 0,
         facts: [
           { icon: PieChart, label: "Capital abierto", value: "3,5\u00a0% de la compañía" },
           { icon: Users, label: "Inversores", value: "Hasta 10.000 de su comunidad" },
@@ -79,6 +80,21 @@ const COPY = {
           "Envío prioritario",
           "Pre-acceso a colecciones 48\u00a0h antes",
           "Acceso exclusivo al outlet",
+        ],
+      },
+      {
+        icon: Palmtree,
+        photo: PHOTO_RESORT,
+        photoAlt: "Piscina de un complejo turístico frente al mar",
+        sector: "Turismo · Complejos",
+        title: "Complejos turísticos en Indonesia",
+        amount: "Por definir",
+        amountLabel: "Importe objetivo",
+        phase: 0,
+        facts: [
+          { icon: MapPin, label: "Destino", value: "Desarrollo de complejos turísticos en Indonesia" },
+          { icon: Users, label: "Inversores", value: "Sus huéspedes y su comunidad de viajeros" },
+          { icon: Layers, label: "Instrumento", value: "Por definir en el análisis" },
         ],
       },
     ] as Deal[],
@@ -115,13 +131,28 @@ const COPY = {
         title: "Spanish fashion brand",
         amount: "€800,000",
         amountLabel: "Target amount",
-        phase: 1,
+        phase: 0,
         facts: [
           { icon: PieChart, label: "Capital offered", value: `${(35 / 10).toFixed(1)}% of the company` },
           { icon: Users, label: "Investors", value: "Up to 10,000 from its community" },
           { icon: Layers, label: "Instrument", value: "Shares at €80" },
         ],
         perks: ["10% lifetime discount", "Priority shipping", "Collections 48 h early", "Exclusive outlet access"],
+      },
+      {
+        icon: Palmtree,
+        photo: PHOTO_RESORT,
+        photoAlt: "Seafront resort swimming pool",
+        sector: "Tourism · Resorts",
+        title: "Resorts in Indonesia",
+        amount: "To be defined",
+        amountLabel: "Target amount",
+        phase: 0,
+        facts: [
+          { icon: MapPin, label: "Use of funds", value: "Developing resorts in Indonesia" },
+          { icon: Users, label: "Investors", value: "Its guests and its community of travellers" },
+          { icon: Layers, label: "Instrument", value: "To be defined in the analysis" },
+        ],
       },
     ] as Deal[],
   },
@@ -150,13 +181,13 @@ export function LiveDeals() {
           </Reveal>
         </div>
 
-        <ul className="stagger-children grid gap-4 lg:grid-cols-2">
+        <ul className="stagger-children grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {t.deals.map((d, i) => {
             const Icon = d.icon;
             return (
               <Reveal as="li" key={d.title} delay={i * 100} className="deal-card relative flex flex-col overflow-hidden rounded-xl">
                 {/* Foto real del sector, con el titulo encima */}
-                <div className="relative aspect-[16/9] overflow-hidden bg-white/5 sm:aspect-[2/1]">
+                <div className="relative aspect-[16/9] overflow-hidden bg-white/5">
                   <img
                     src={d.photo}
                     alt={d.photoAlt}
@@ -166,35 +197,35 @@ export function LiveDeals() {
                     className="deal-photo absolute inset-0 h-full w-full object-cover"
                   />
                   <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#0B0D0C] via-[#0B0D0C]/35 to-transparent" />
-                  <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-black/55 px-3 py-1 text-micro uppercase text-white backdrop-blur-sm sm:left-6 sm:top-6">
-                    <Icon aria-hidden="true" size={13} strokeWidth={2} />
+                  <span className="absolute left-3 top-3 inline-flex items-center gap-[6px] rounded-full bg-black/55 px-2 py-[3px] text-[10px] uppercase tracking-[0.08em] text-white backdrop-blur-sm">
+                    <Icon aria-hidden="true" size={11} strokeWidth={2} />
                     {d.sector}
                   </span>
-                  <span className="absolute right-4 top-4 inline-flex items-center gap-2 rounded-full bg-black/55 px-3 py-1 text-micro uppercase backdrop-blur-sm sm:right-6 sm:top-6" style={{ color: "#6EE7B7" }}>
+                  <span className="absolute right-3 top-3 inline-flex items-center gap-[6px] rounded-full bg-black/55 px-2 py-[3px] text-[10px] uppercase tracking-[0.08em] backdrop-blur-sm" style={{ color: "#6EE7B7" }}>
                     <span className="how-live h-[6px] w-[6px] rounded-full bg-emerald-400" />
                     {t.phases[d.phase]}
                   </span>
-                  <span className="absolute bottom-4 left-4 right-4 text-title text-white sm:bottom-5 sm:left-8">{d.title}</span>
+                  <span className="absolute bottom-3 left-4 right-4 text-[17px] font-medium leading-tight text-white">{d.title}</span>
                 </div>
 
-                <div className="flex flex-1 flex-col p-6 pt-4 sm:p-8 sm:pt-5">
+                <div className="flex flex-1 flex-col p-5 pt-4">
                 {/* Importe */}
                 <div className="relative">
                   <span className="block text-micro uppercase text-text-tertiary">{d.amountLabel}</span>
-                  <span className="mt-1 block text-[44px] font-medium leading-none tracking-[-0.035em] tabular sm:text-[56px]" style={{ color: "#6EE7B7" }}>
+                  <span className="mt-1 block text-[32px] font-medium leading-none tracking-[-0.03em] tabular" style={{ color: "#6EE7B7" }}>
                     {d.amount}
                   </span>
                 </div>
 
                 {/* Fases */}
-                <ol className="relative mt-6 grid grid-cols-3 gap-2" aria-label={t.phases.join(", ")}>
+                <ol className="relative mt-5 grid grid-cols-3 gap-2" aria-label={t.phases.join(", ")}>
                   {t.phases.map((ph, k) => {
                     const done = k < d.phase;
                     const now = k === d.phase;
                     return (
                       <li key={ph} className="flex flex-col gap-2">
                         <span className={`h-1 rounded-full ${done ? "bg-emerald-400" : now ? "deal-phase-now bg-emerald-400" : "bg-white/15"}`} />
-                        <span className={`flex items-center gap-1 text-caption ${now ? "font-medium text-foreground" : done ? "text-text-secondary" : "text-text-tertiary"}`}>
+                        <span className={`flex items-center gap-1 text-[12px] ${now ? "font-medium text-foreground" : done ? "text-text-secondary" : "text-text-tertiary"}`}>
                           {done && <Check aria-hidden="true" size={12} strokeWidth={3} style={{ color: "#6EE7B7" }} />}
                           {now && <span className="how-live h-[6px] w-[6px] rounded-full bg-emerald-400" />}
                           {ph}
@@ -205,15 +236,15 @@ export function LiveDeals() {
                 </ol>
 
                 {/* Datos clave */}
-                <dl className="relative mt-6 flex flex-col gap-3 border-t border-white/10 pt-6">
+                <dl className="relative mt-5 flex flex-col gap-3 border-t border-white/10 pt-5">
                   {d.facts.map((fact) => {
                     const FIcon = fact.icon;
                     return (
                       <div key={fact.label} className="flex items-start gap-3">
-                        <FIcon aria-hidden="true" size={16} className="mt-[3px] shrink-0 text-text-tertiary" />
+                        <FIcon aria-hidden="true" size={14} className="mt-[2px] shrink-0 text-text-tertiary" />
                         <div className="min-w-0">
-                          <dt className="text-micro uppercase text-text-tertiary">{fact.label}</dt>
-                          <dd className="text-body text-foreground">{fact.value}</dd>
+                          <dt className="text-[10px] uppercase tracking-[0.08em] text-text-tertiary">{fact.label}</dt>
+                          <dd className="text-[14px] leading-snug text-foreground">{fact.value}</dd>
                         </div>
                       </div>
                     );
@@ -222,14 +253,14 @@ export function LiveDeals() {
 
                 {/* Privilegios */}
                 {d.perks && (
-                  <div className="relative mt-6 rounded-lg border border-emerald-400/30 bg-emerald-400/10 p-4">
-                    <p className="mb-3 flex items-center gap-2 text-micro uppercase" style={{ color: "#6EE7B7" }}>
+                  <div className="relative mt-5 rounded-lg border border-emerald-400/30 bg-emerald-400/10 p-3">
+                    <p className="mb-2 flex items-center gap-2 text-[10px] uppercase tracking-[0.08em]" style={{ color: "#6EE7B7" }}>
                       <Gift aria-hidden="true" size={14} />
                       {t.perksTitle}
                     </p>
                     <ul className="flex flex-wrap gap-2">
                       {d.perks.map((p) => (
-                        <li key={p} className="rounded-full bg-white/10 px-3 py-1 text-caption text-foreground">
+                        <li key={p} className="rounded-full bg-white/10 px-2 py-[2px] text-[12px] text-foreground">
                           {p}
                         </li>
                       ))}
