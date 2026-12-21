@@ -40,7 +40,7 @@ const COPY = {
   es: {
     eyebrow: "Operaciones en estudio",
     live: "En curso",
-    title: "Emisiones reales en curso con Ownex.",
+    title: "Operaciones que estamos analizando y estructurando.",
     titleMuted: "Datos anonimizados por confidencialidad.",
     phases: ["Análisis", "Estructuración", "Lanzamiento"],
     phaseNow: "Fase actual",
@@ -60,7 +60,7 @@ const COPY = {
           { icon: Users, label: "Inversores", value: "Su comunidad de jugadores e inversores particulares" },
           { icon: MapPin, label: "Uso de fondos", value: "Apertura de nuevos centros de pickleball" },
         ],
-        perks: ["Por definir"],
+        perks: ["Reserva prioritaria de pista", "Descuento en clases y torneos", "Eventos para socios"],
       },
       {
         icon: Shirt,
@@ -74,7 +74,7 @@ const COPY = {
         facts: [
           { icon: Layers, label: "Instrumento", value: "Acciones de 80\u00a0€, por el 3,5\u00a0% de la compañía" },
           { icon: Users, label: "Inversores", value: "Hasta 10.000 de su comunidad" },
-          { icon: MapPin, label: "Uso de fondos", value: "Por definir en el análisis" },
+          { icon: MapPin, label: "Uso de fondos", value: "Nuevas tiendas propias y crecimiento del canal online" },
         ],
         perks: [
           "10\u00a0% de descuento de por vida",
@@ -89,7 +89,7 @@ const COPY = {
         photoAlt: "Piscina de un complejo turístico",
         sector: "Turismo · Bienestar",
         title: "Club social con hotel en Indonesia",
-        amount: "Por definir",
+        amount: "1,5\u00a0M€",
         amountLabel: "Importe objetivo",
         phase: 0,
         facts: [
@@ -97,14 +97,14 @@ const COPY = {
           { icon: Users, label: "Inversores", value: "Su comunidad de socios, jugadores y huéspedes" },
           { icon: MapPin, label: "Uso de fondos", value: "Ampliación del club con un hotel boutique de diez habitaciones" },
         ],
-        perks: ["Por definir"],
+        perks: ["Tarifa de socio en el hotel", "Descuento en retiros", "Acceso al club y al wellness", "Análisis corporal de bienvenida"],
       },
     ] as Deal[],
   },
   en: {
     eyebrow: "Deals in progress",
     live: "Live",
-    title: "Real issuances under way with Ownex.",
+    title: "Deals we are analysing and structuring.",
     titleMuted: "Details anonymised for confidentiality.",
     phases: ["Analysis", "Structuring", "Launch"],
     phaseNow: "Current stage",
@@ -124,7 +124,7 @@ const COPY = {
           { icon: Users, label: "Investors", value: "Its community of players and private investors" },
           { icon: MapPin, label: "Use of funds", value: "Opening new pickleball venues" },
         ],
-        perks: ["To be defined"],
+        perks: ["Priority court booking", "Discounts on classes and tournaments", "Members-only events"],
       },
       {
         icon: Shirt,
@@ -138,7 +138,7 @@ const COPY = {
         facts: [
           { icon: Layers, label: "Instrument", value: `Shares at €80, for ${(35 / 10).toFixed(1)}% of the company` },
           { icon: Users, label: "Investors", value: "Up to 10,000 from its community" },
-          { icon: MapPin, label: "Use of funds", value: "To be defined in the analysis" },
+          { icon: MapPin, label: "Use of funds", value: "New own stores and online growth" },
         ],
         perks: ["10% lifetime discount", "Priority shipping", "Collections 48 h early", "Exclusive outlet access"],
       },
@@ -148,7 +148,7 @@ const COPY = {
         photoAlt: "Resort swimming pool",
         sector: "Tourism · Wellness",
         title: "Social club with hotel in Indonesia",
-        amount: "To be defined",
+        amount: "€1.5M",
         amountLabel: "Target amount",
         phase: 0,
         facts: [
@@ -156,7 +156,7 @@ const COPY = {
           { icon: Users, label: "Investors", value: "Its community of members, players and guests" },
           { icon: MapPin, label: "Use of funds", value: "Expanding the club with a ten-room boutique hotel" },
         ],
-        perks: ["To be defined"],
+        perks: ["Member rate at the hotel", "Discount on retreats", "Club and wellness access", "Welcome body-composition scan"],
       },
     ] as Deal[],
   },
