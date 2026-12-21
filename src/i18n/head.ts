@@ -24,24 +24,24 @@ export type HeadMeta = {
 
 export const HEAD: Localized<HeadMeta> = {
   es: {
-    title: "Ownex | Convierte a tu comunidad en accionistas",
+    title: "Ownex | Convierte a tu comunidad en inversores",
     description:
-      "Plataforma B2B de co-propiedad para negocios de consumo. Estructura legal, emisión de equity o deuda dirigida a tu comunidad y gestión continua de inversores.",
-    ogTitle: "Convierte a tu comunidad en accionistas | Ownex",
+      "Emisión de acciones o deuda y gestión de inversores en una sola plataforma. Financia tu empresa con tu comunidad, conforme a la Ley 6/2023.",
+    ogTitle: "Convierte a tu comunidad en inversores | Ownex",
     ogDescription:
-      "Tu comunidad ya hace crecer tu negocio. Permítele invertir en él, con marco regulatorio y sin complicar tu cap table.",
-    ogImage: "/og-image.png",
-    ogImageAlt: "Ownex. Convierte a tu comunidad en accionistas.",
+      "Financia tu empresa con tu comunidad y ofrece a cada inversor ventajas de tu marca. Emisión y gestión de inversores en una sola plataforma.",
+    ogImage: "/og-image.png?v=2026-12-21",
+    ogImageAlt: "Ownex. Convierte a tu comunidad en inversores.",
   },
   en: {
-    title: "Ownex | Turn your community into shareholders",
+    title: "Ownex | Turn your community into investors",
     description:
-      "B2B co-ownership platform for consumer businesses. Legal structure, equity or debt issuance aimed at your community and ongoing investor management.",
-    ogTitle: "Turn your community into shareholders | Ownex",
+      "Equity or debt issuance and investor management in one platform. Raise funding from your community under Spain's Law 6/2023.",
+    ogTitle: "Turn your community into investors | Ownex",
     ogDescription:
-      "Your community already grows your business. Let them invest in it, within a proper regulatory framework and without complicating your cap table.",
-    ogImage: "/og-image-en.png",
-    ogImageAlt: "Ownex. Turn your community into shareholders.",
+      "Raise funding from your community and give every investor perks from your brand. Issuance and investor management in one platform.",
+    ogImage: "/og-image-en.png?v=2026-12-21",
+    ogImageAlt: "Ownex. Turn your community into investors.",
   },
 };
 

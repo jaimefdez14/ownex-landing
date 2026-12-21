@@ -15,8 +15,8 @@ import { HOME } from "../i18n/routes";
  */
 
 const ORG_DESCRIPTION = {
-  es: "Plataforma B2B de co-propiedad para negocios de consumo: estructuración legal, emisión de equity o deuda dirigida a la comunidad y gestión continua de inversores.",
-  en: "B2B co-ownership platform for consumer businesses: legal structuring, equity or debt issuance aimed at the community and ongoing investor management.",
+  es: "Plataforma para emitir acciones o deuda dirigidas a la comunidad de una empresa y gestionar a sus inversores.",
+  en: "Platform to issue equity or debt to a company's community and manage its investors.",
 };
 
 const LANGUAGE_TAG = { es: "es-ES", en: "en-GB" };
