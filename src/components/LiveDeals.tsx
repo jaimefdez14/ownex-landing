@@ -1,4 +1,4 @@
-import { Check, Gift, Info, Layers, MapPin, Palmtree, PieChart, Shirt, Target, Users, type LucideIcon } from "lucide-react";
+import { Check, Gift, Info, Layers, MapPin, Palmtree, Shirt, Target, Users, type LucideIcon } from "lucide-react";
 import { Reveal } from "./ui/Reveal";
 import { useCopy } from "../i18n/locale";
 
@@ -57,9 +57,10 @@ const COPY = {
         phase: 1,
         facts: [
           { icon: Layers, label: "Instrumento", value: "Híbrido: remunera con un porcentaje del resultado de la compañía" },
-          { icon: MapPin, label: "Destino", value: "Apertura de nuevos centros de pickleball" },
           { icon: Users, label: "Inversores", value: "Su comunidad de jugadores e inversores particulares" },
+          { icon: MapPin, label: "Uso de fondos", value: "Apertura de nuevos centros de pickleball" },
         ],
+        perks: ["Por definir"],
       },
       {
         icon: Shirt,
@@ -71,9 +72,9 @@ const COPY = {
         amountLabel: "Importe objetivo",
         phase: 0,
         facts: [
-          { icon: PieChart, label: "Capital abierto", value: "3,5\u00a0% de la compañía" },
+          { icon: Layers, label: "Instrumento", value: "Acciones de 80\u00a0€, por el 3,5\u00a0% de la compañía" },
           { icon: Users, label: "Inversores", value: "Hasta 10.000 de su comunidad" },
-          { icon: Layers, label: "Instrumento", value: "Acciones de 80\u00a0€" },
+          { icon: MapPin, label: "Uso de fondos", value: "Por definir en el análisis" },
         ],
         perks: [
           "10\u00a0% de descuento de por vida",
@@ -92,10 +93,11 @@ const COPY = {
         amountLabel: "Importe objetivo",
         phase: 0,
         facts: [
-          { icon: MapPin, label: "Destino", value: "Desarrollo de complejos turísticos en Indonesia" },
-          { icon: Users, label: "Inversores", value: "Sus huéspedes y su comunidad de viajeros" },
           { icon: Layers, label: "Instrumento", value: "Por definir en el análisis" },
+          { icon: Users, label: "Inversores", value: "Sus huéspedes y su comunidad de viajeros" },
+          { icon: MapPin, label: "Uso de fondos", value: "Desarrollo de complejos turísticos en Indonesia" },
         ],
+        perks: ["Por definir"],
       },
     ] as Deal[],
   },
@@ -119,9 +121,10 @@ const COPY = {
         phase: 1,
         facts: [
           { icon: Layers, label: "Instrument", value: "Hybrid: pays a percentage of the company's profit" },
-          { icon: MapPin, label: "Use of funds", value: "Opening new pickleball venues" },
           { icon: Users, label: "Investors", value: "Its community of players and private investors" },
+          { icon: MapPin, label: "Use of funds", value: "Opening new pickleball venues" },
         ],
+        perks: ["To be defined"],
       },
       {
         icon: Shirt,
@@ -133,9 +136,9 @@ const COPY = {
         amountLabel: "Target amount",
         phase: 0,
         facts: [
-          { icon: PieChart, label: "Capital offered", value: `${(35 / 10).toFixed(1)}% of the company` },
+          { icon: Layers, label: "Instrument", value: `Shares at €80, for ${(35 / 10).toFixed(1)}% of the company` },
           { icon: Users, label: "Investors", value: "Up to 10,000 from its community" },
-          { icon: Layers, label: "Instrument", value: "Shares at €80" },
+          { icon: MapPin, label: "Use of funds", value: "To be defined in the analysis" },
         ],
         perks: ["10% lifetime discount", "Priority shipping", "Collections 48 h early", "Exclusive outlet access"],
       },
@@ -149,10 +152,11 @@ const COPY = {
         amountLabel: "Target amount",
         phase: 0,
         facts: [
-          { icon: MapPin, label: "Use of funds", value: "Developing resorts in Indonesia" },
-          { icon: Users, label: "Investors", value: "Its guests and its community of travellers" },
           { icon: Layers, label: "Instrument", value: "To be defined in the analysis" },
+          { icon: Users, label: "Investors", value: "Its guests and its community of travellers" },
+          { icon: MapPin, label: "Use of funds", value: "Developing resorts in Indonesia" },
         ],
+        perks: ["To be defined"],
       },
     ] as Deal[],
   },
@@ -236,7 +240,7 @@ export function LiveDeals() {
                 </ol>
 
                 {/* Datos clave */}
-                <dl className="relative mt-5 flex flex-col gap-3 border-t border-white/10 pt-5">
+                <dl className="relative mb-5 mt-5 flex flex-col gap-3 border-t border-white/10 pt-5">
                   {d.facts.map((fact) => {
                     const FIcon = fact.icon;
                     return (
@@ -253,7 +257,7 @@ export function LiveDeals() {
 
                 {/* Privilegios */}
                 {d.perks && (
-                  <div className="relative mt-5 rounded-lg border border-emerald-400/30 bg-emerald-400/10 p-3">
+                  <div className="relative mt-auto rounded-lg border border-emerald-400/30 bg-emerald-400/10 p-3">
                     <p className="mb-2 flex items-center gap-2 text-[10px] uppercase tracking-[0.08em]" style={{ color: "#6EE7B7" }}>
                       <Gift aria-hidden="true" size={14} />
                       {t.perksTitle}
