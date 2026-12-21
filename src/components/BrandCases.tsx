@@ -89,7 +89,7 @@ const COPY = {
         terms: "2,5\u00a0% del capital, acciones desde 100\u00a0€",
         raised: 100,
         members: "1.180 socios",
-        perks: ["Pre-acceso a colecciones 48\u00a0h antes", "15\u00a0% de descuento permanente"],
+        perks: ["20\u00a0% de descuento de por vida", "Prenda exclusiva cada temporada"],
       },
       {
         brand: "Bodega Vallecruz",
@@ -104,7 +104,7 @@ const COPY = {
         terms: "3\u00a0% del capital, acciones desde 250\u00a0€",
         raised: 82,
         members: "640 socios",
-        perks: ["Botella numerada de cada añada", "Visita y cata privada"],
+        perks: ["Caja de cada añada a tu nombre", "Vendimia y cata con el enólogo"],
       },
       {
         brand: "Punto Pádel",
@@ -119,7 +119,7 @@ const COPY = {
         terms: "Cupón del 3\u00a0% anual + 10\u00a0% del resultado, desde 500\u00a0€",
         raised: 64,
         members: "210 socios",
-        perks: ["Reserva de pista prioritaria", "Torneo anual de socios"],
+        perks: ["Reserva de pista 7 días antes", "Clases gratuitas cada mes"],
       },
       {
         brand: "Casa Brasa",
@@ -134,7 +134,7 @@ const COPY = {
         terms: "5\u00a0% del capital, acciones desde 500\u00a0€",
         raised: 47,
         members: "390 socios",
-        perks: ["Mesa reservada para socios", "Menú de socio cada temporada"],
+        perks: ["Mesa garantizada sin reserva", "Cena anual de socios con el chef"],
       },
       {
         brand: "Faro Azul Hoteles",
@@ -149,7 +149,7 @@ const COPY = {
         terms: "Cupón del 6\u00a0% anual + 10\u00a0% del resultado, desde 1.000\u00a0€",
         raised: 91,
         members: "520 inversores",
-        perks: ["Mejor habitación disponible", "Late checkout en cada estancia"],
+        perks: ["Una noche gratis al año", "Mejora de habitación garantizada"],
       },
       {
         brand: "Olivar Living",
@@ -164,7 +164,7 @@ const COPY = {
         terms: "Préstamo a 24 meses al 8\u00a0% anual, desde 1.000\u00a0€",
         raised: 100,
         members: "150 inversores",
-        perks: ["Prioridad en la siguiente promoción", "Informe mensual de obra"],
+        perks: ["Primera elección de vivienda", "3\u00a0% de descuento en tu vivienda"],
       },
     ] as Case[],
   },
@@ -202,7 +202,7 @@ const COPY = {
         terms: `${(25 / 10).toFixed(1)}% of the capital, shares from €100`,
         raised: 100,
         members: "1,180 shareholders",
-        perks: ["Pre-access to collections 48 h early", "15% permanent discount"],
+        perks: ["Lifetime 20% discount", "Exclusive piece every season"],
       },
       {
         brand: "Bodega Vallecruz",
@@ -217,7 +217,7 @@ const COPY = {
         terms: "3% of the capital, shares from €250",
         raised: 82,
         members: "640 shareholders",
-        perks: ["A numbered bottle of every vintage", "Private visit and tasting"],
+        perks: ["A case of every vintage", "Harvest tasting with the winemaker"],
       },
       {
         brand: "Punto Pádel",
@@ -232,7 +232,7 @@ const COPY = {
         terms: "3% annual coupon + 10% of profit, from €500",
         raised: 64,
         members: "210 shareholders",
-        perks: ["Priority court booking", "Annual members' tournament"],
+        perks: ["Book courts 7 days ahead", "Free classes every month"],
       },
       {
         brand: "Casa Brasa",
@@ -247,7 +247,7 @@ const COPY = {
         terms: "5% of the capital, shares from €500",
         raised: 47,
         members: "390 shareholders",
-        perks: ["A table kept for members", "Seasonal members' menu"],
+        perks: ["Guaranteed table, no booking", "Members' dinner with the chef"],
       },
       {
         brand: "Faro Azul Hoteles",
@@ -262,7 +262,7 @@ const COPY = {
         terms: "6% annual coupon + 10% of profit, from €1,000",
         raised: 91,
         members: "520 investors",
-        perks: ["Best available room", "Late checkout on every stay"],
+        perks: ["One free night a year", "Guaranteed room upgrade"],
       },
       {
         brand: "Olivar Living",
@@ -277,7 +277,7 @@ const COPY = {
         terms: "24-month loan at 8% a year, from €1,000",
         raised: 100,
         members: "150 investors",
-        perks: ["Priority on the next development", "Monthly construction report"],
+        perks: ["First pick of homes", "3% off your home"],
       },
     ] as Case[],
   },
