@@ -71,7 +71,7 @@ const COPY = {
     round: "Ronda",
     perks: "Ventajas para sus socios",
     noteTop: "Marcas, cifras y condiciones ficticias, con fines ilustrativos.",
-    identify: "¿Te identificas con alguno de estos casos?",
+    identify: "¿Tu negocio se parece a alguno de estos?",
     identifyCta: "Hablemos",
     note: "Las ventajas las define y asume cada emisor; no son derechos económicos de los valores.",
     cta: "Hablar de mi caso",
