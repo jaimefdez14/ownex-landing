@@ -1,4 +1,4 @@
-import { ArrowRight, Check, BedDouble, Building2, Dumbbell, Gift, Lock, Shirt, UtensilsCrossed, Wine, type LucideIcon } from "lucide-react";
+import { ArrowRight, BedDouble, Building2, Dumbbell, Gift, Lock, Shirt, UtensilsCrossed, Wine, type LucideIcon, Info } from "lucide-react";
 import { Reveal } from "./ui/Reveal";
 import { ButtonLink } from "./ui/Button";
 import { track } from "../lib/analytics";
@@ -44,10 +44,15 @@ type Case = {
   amount: string;
   investors: string;
   instrument: string;
+  /* 22/12/2026: condiciones de ejemplo del instrumento, en lugar del estado de la ronda. */
+  terms: string;
   raised: number;
   members: string;
   perks: string[];
 };
+
+/* 22/12/2026: moda primero, hoteles segundo y el inmobiliario al final, como estaba. */
+const ORDEN = [0, 4, 1, 2, 3, 5];
 
 const COPY = {
   es: {
@@ -62,7 +67,8 @@ const COPY = {
     funds: "Financia",
     round: "Ronda",
     perks: "Ventajas para sus socios",
-    note: "Marcas, cifras y ventajas ficticias, con fines ilustrativos. Las ventajas las define y asume cada emisor; no son derechos económicos de los valores.",
+    noteTop: "Marcas, cifras y condiciones ficticias, con fines ilustrativos.",
+    note: "Las ventajas las define y asume cada emisor; no son derechos económicos de los valores.",
     cta: "Hablar de mi caso",
     cases: [
       {
@@ -75,6 +81,7 @@ const COPY = {
         amount: "800.000\u00a0€",
         investors: "6.000 clientes",
         instrument: "Acciones",
+        terms: "2,5\u00a0% del capital, acciones desde 100\u00a0€",
         raised: 100,
         members: "1.180 socios",
         perks: ["Pre-acceso a colecciones 48\u00a0h antes", "15\u00a0% de descuento permanente"],
@@ -89,6 +96,7 @@ const COPY = {
         amount: "1,5\u00a0M€",
         investors: "2.400 clientes",
         instrument: "Acciones",
+        terms: "3\u00a0% del capital, acciones desde 250\u00a0€",
         raised: 82,
         members: "640 socios",
         perks: ["Botella numerada de cada añada", "Visita y cata privada"],
@@ -103,6 +111,7 @@ const COPY = {
         amount: "350.000\u00a0€",
         investors: "1.300 socios del club",
         instrument: "Híbrido",
+        terms: "10\u00a0% del resultado anual, hasta 2 veces lo invertido",
         raised: 64,
         members: "210 socios",
         perks: ["Reserva de pista prioritaria", "Torneo anual de socios"],
@@ -117,6 +126,7 @@ const COPY = {
         amount: "3\u00a0M€",
         investors: "1.000 clientes",
         instrument: "Acciones",
+        terms: "5\u00a0% del capital",
         raised: 47,
         members: "390 socios",
         perks: ["Mesa reservada para socios", "Menú de socio cada temporada"],
@@ -130,7 +140,8 @@ const COPY = {
         funds: "La reforma de su hotel de Marbella",
         amount: "6\u00a0M€",
         investors: "1.500 huéspedes",
-        instrument: "Deuda",
+        instrument: "Híbrido",
+        terms: "Cupón fijo del 6\u00a0% anual + variable según resultado",
         raised: 91,
         members: "520 inversores",
         perks: ["Mejor habitación disponible", "Late checkout en cada estancia"],
@@ -145,6 +156,7 @@ const COPY = {
         amount: "4\u00a0M€",
         investors: "150 inversores",
         instrument: "Deuda",
+        terms: "Préstamo a 24 meses al 8\u00a0% anual",
         raised: 100,
         members: "150 inversores",
         perks: ["Prioridad en la siguiente promoción", "Informe mensual de obra"],
@@ -163,7 +175,8 @@ const COPY = {
     funds: "Funds",
     round: "Round",
     perks: "Perks for its shareholders",
-    note: "Fictitious brands, figures and perks, for illustration only. Each issuer defines and bears its perks; they are not economic rights attached to the securities.",
+    noteTop: "Fictitious brands, figures and terms, for illustration only.",
+    note: "Each issuer defines and bears its perks; they are not economic rights attached to the securities.",
     cta: "Talk about my case",
     cases: [
       {
@@ -176,6 +189,7 @@ const COPY = {
         amount: "€800,000",
         investors: "6,000 customers",
         instrument: "Shares",
+        terms: `${(25 / 10).toFixed(1)}% of the capital, shares from €100`,
         raised: 100,
         members: "1,180 shareholders",
         perks: ["Pre-access to collections 48 h early", "15% permanent discount"],
@@ -190,6 +204,7 @@ const COPY = {
         amount: "€1.5M",
         investors: "2,400 customers",
         instrument: "Shares",
+        terms: "3% of the capital, shares from €250",
         raised: 82,
         members: "640 shareholders",
         perks: ["A numbered bottle of every vintage", "Private visit and tasting"],
@@ -204,6 +219,7 @@ const COPY = {
         amount: "€350,000",
         investors: "1,300 club members",
         instrument: "Hybrid",
+        terms: "10% of annual profit, up to 2x the amount invested",
         raised: 64,
         members: "210 shareholders",
         perks: ["Priority court booking", "Annual members' tournament"],
@@ -218,6 +234,7 @@ const COPY = {
         amount: "€3M",
         investors: "1,000 customers",
         instrument: "Shares",
+        terms: "5% of the capital",
         raised: 47,
         members: "390 shareholders",
         perks: ["A table kept for members", "Seasonal members' menu"],
@@ -231,7 +248,8 @@ const COPY = {
         funds: "The refurbishment of its Marbella hotel",
         amount: "€6M",
         investors: "1,500 guests",
-        instrument: "Debt",
+        instrument: "Hybrid",
+        terms: "Fixed 6% annual coupon + variable linked to results",
         raised: 91,
         members: "520 investors",
         perks: ["Best available room", "Late checkout on every stay"],
@@ -246,6 +264,7 @@ const COPY = {
         amount: "€4M",
         investors: "150 investors",
         instrument: "Debt",
+        terms: "24-month loan at 8% a year",
         raised: 100,
         members: "150 investors",
         perks: ["Priority on the next development", "Monthly construction report"],
@@ -274,11 +293,16 @@ export function BrandCases() {
           <Reveal as="p" delay={120} className="max-w-reading text-body-lg text-text-secondary">
             {t.lede}
           </Reveal>
+          <Reveal as="p" delay={150} className="mt-3 flex items-center gap-[6px] text-caption text-text-tertiary">
+            <Info aria-hidden="true" className="h-[14px] w-[14px] shrink-0" strokeWidth={1.75} />
+            {t.noteTop}
+          </Reveal>
         </div>
 
         <ul className="stagger-children -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-3 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden">
-          {t.cases.map((c, i) => {
-            const b = BRANDS[i];
+          {ORDEN.map((idx, i) => {
+            const c = t.cases[idx];
+            const b = BRANDS[idx];
             const Icon = b.icon;
             return (
               <Reveal
@@ -334,30 +358,15 @@ export function BrandCases() {
                     <p className="label-caps mb-1">{t.funds}</p>
                     <p className="text-body text-foreground">{c.funds}</p>
                   </div>
-                  {/* Estado de la ronda, como en un portal real */}
+                  {/* Instrumento y condiciones de ejemplo (22/12/2026), en lugar del estado de la ronda. */}
                   <div className="rounded-md bg-card-hover p-3">
-                    <div className="flex items-center justify-between gap-2 text-caption">
-                      <span className="inline-flex items-center gap-2 font-medium text-foreground">
-                        {c.raised < 100 ? (
-                          <span className="how-live h-2 w-2 rounded-full bg-emerald-400" />
-                        ) : (
-                          <Check aria-hidden="true" className="h-3 w-3 text-accent-ink" strokeWidth={3} />
-                        )}
-                        {c.raised < 100 ? t.open : t.closed}
-                      </span>
-                      <span className="text-text-secondary tabular">{c.members}</span>
-                    </div>
-                    <div className="mt-2 h-[6px] overflow-hidden rounded-full bg-border">
-                      <div className="case-bar h-full rounded-full" style={{ width: `${c.raised}%`, backgroundColor: b.color }} />
-                    </div>
-                    <div className="mt-2 flex items-baseline justify-between gap-2 text-caption">
-                      <span className="font-medium text-foreground tabular">
-                        {c.raised}{"\u00a0"}% {t.of} {c.amount}
-                      </span>
+                    <div className="flex items-center justify-between gap-2">
                       <span className="rounded border border-border px-2 py-[1px] text-micro uppercase text-text-secondary">
                         {c.instrument}
                       </span>
+                      <span className="text-caption font-medium text-foreground tabular">{c.amount}</span>
                     </div>
+                    <p className="mt-2 text-body text-foreground">{c.terms}</p>
                   </div>
                   <p className="text-caption text-text-tertiary">
                     {t.community}: {c.investors}
