@@ -71,6 +71,8 @@ const COPY = {
     round: "Ronda",
     perks: "Ventajas para sus socios",
     noteTop: "Marcas, cifras y condiciones ficticias, con fines ilustrativos.",
+    identify: "¿Te identificas con alguno de estos casos?",
+    identifyCta: "Hablemos",
     note: "Las ventajas las define y asume cada emisor; no son derechos económicos de los valores.",
     cta: "Hablar de mi caso",
     cases: [
@@ -182,6 +184,8 @@ const COPY = {
     round: "Round",
     perks: "Perks for its shareholders",
     noteTop: "Fictitious brands, figures and terms, for illustration only.",
+    identify: "Does your business look like one of these?",
+    identifyCta: "Let's talk",
     note: "Each issuer defines and bears its perks; they are not economic rights attached to the securities.",
     cta: "Talk about my case",
     cases: [
@@ -304,6 +308,19 @@ export function BrandCases() {
             {t.noteTop}
           </Reveal>
         </div>
+
+        {/* 22/12/2026: invitacion a hablar, justo encima de las tarjetas. */}
+        <Reveal as="p" delay={180} className="mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[17px] font-medium text-foreground sm:mb-5">
+          {t.identify}
+          <a
+            href="#contact"
+            onClick={() => track("cta_click", { location: "cases_identify", label: "Hablemos" })}
+            className="inline-flex items-center gap-1 text-accent-ink underline-offset-4 hover:underline"
+          >
+            {t.identifyCta}
+            <ArrowRight aria-hidden="true" size={16} />
+          </a>
+        </Reveal>
 
         <ul className="stagger-children -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-3 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden">
           {ORDEN.map((idx, i) => {
