@@ -17,18 +17,16 @@ const PHOTO = "/team/jaime-fernandez.jpg";
 
 const COPY = {
   es: {
-    eyebrow: "Por qué existe Ownex",
-    lead: "Tus clientes ya creen en tu empresa. Deberían poder invertir en ella.",
-    body: "Las personas que mejor conocen un negocio son las que lo usan cada día, y casi nunca tienen forma de invertir en él. Abrirles una ronda exigía coordinar despacho, entidad autorizada y registro, algo que pocas empresas podían asumir solas. Creamos Ownex para que cualquier empresa con una comunidad fiel pueda convertirla en inversora, conforme a la ley y con una sola plataforma para todo el proceso.",
+    lead: "Tu comunidad ya cree en tu empresa. Ahora puede invertir en ella.",
+    body: "Quien mejor conoce tu negocio es quien lo usa cada día. Con Ownex abres tu ronda a esa comunidad, conforme a la ley y en una sola plataforma.",
     name: "Jaime Fernández Elegido",
     role: "CEO y fundador de Ownex",
     alt: "Jaime Fernández Elegido, CEO y fundador de Ownex",
     cta: "Cuéntame tu caso",
   },
   en: {
-    eyebrow: "Why Ownex exists",
-    lead: "Your customers already believe in your company. They should be able to invest in it.",
-    body: "The people who know a business best are the ones who use it every day, and they rarely get the chance to invest in it. Opening a round to them meant coordinating lawyers, an authorised firm and a registry, something few companies could take on alone. We built Ownex so that any company with a loyal community can turn it into investors, within the law and with one platform for the whole process.",
+    lead: "Your community already believes in your company. Now it can invest in it.",
+    body: "The people who know your business best are the ones who use it every day. With Ownex you open your round to them, within the law and on one platform.",
     name: "Jaime Fernández Elegido",
     role: "CEO and founder, Ownex",
     alt: "Jaime Fernández Elegido, CEO and founder of Ownex",
@@ -57,8 +55,7 @@ export function FounderNote() {
           />
 
           <div>
-            <p className="label-caps text-accent-ink">{t.eyebrow}</p>
-            <blockquote className="mt-4">
+            <blockquote>
               <p
                 id="founder-title"
                 className="text-balance text-[26px] font-medium leading-[1.15] tracking-[-0.02em] text-foreground sm:text-[34px]"
