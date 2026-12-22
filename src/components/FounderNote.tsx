@@ -44,55 +44,63 @@ export function FounderNote() {
   return (
     <section aria-labelledby="founder-title" className="founder-note bg-[#F4F5F1] py-16 sm:py-24">
       <div className="shell">
-        <Reveal
-          as="figure"
-          className="mx-auto grid max-w-[980px] items-center gap-10 md:grid-cols-[240px_1fr] md:gap-16"
-        >
-          <img
-            src={PHOTO}
-            alt={t.alt}
-            width={240}
-            height={240}
-            loading="lazy"
-            decoding="async"
-            className="hidden aspect-square w-full rounded-2xl object-cover md:block"
-          />
+        {/* 22/12/2026: foto con nombre debajo a la izquierda y, a la derecha, las dos
+            frases (la segunda en gris, como el resto de titulares de la web) y el
+            enlace. Las frases arrancan a la altura de la foto y el enlace acaba a la
+            del nombre, para que el bloque cuadre. */}
+        <Reveal className="mx-auto grid max-w-[980px] gap-8 md:grid-cols-[200px_1fr] md:gap-16">
+          <div className="hidden flex-col gap-4 md:flex">
+            <img
+              src={PHOTO}
+              alt={t.alt}
+              width={200}
+              height={200}
+              loading="lazy"
+              decoding="async"
+              className="aspect-square w-full rounded-2xl object-cover"
+            />
+            <span className="flex flex-col">
+              <span className="text-body font-medium text-foreground">{t.name}</span>
+              <span className="text-caption text-text-tertiary">{t.role}</span>
+            </span>
+          </div>
 
-          <div>
-            {/* 22/12/2026: dos frases con el mismo tamaño y peso, sin titulo ni texto aparte. */}
+          <div className="flex flex-col md:justify-between">
             <blockquote
               id="founder-title"
-              className="flex flex-col gap-5 text-balance text-[24px] font-medium leading-[1.2] tracking-[-0.02em] text-foreground sm:text-[30px]"
+              className="flex flex-col gap-4 text-balance text-[24px] font-medium leading-[1.2] tracking-[-0.02em] sm:text-[30px]"
             >
-              {t.lines.map((line) => (
-                <p key={line}>{line}</p>
+              {t.lines.map((line, i) => (
+                <p key={line} className={i === 0 ? "text-foreground" : "text-text-tertiary"}>
+                  {line}
+                </p>
               ))}
             </blockquote>
 
-            <figcaption className="mt-8 flex flex-col gap-5 border-t border-[#0E0F0C]/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-              <span className="flex items-center gap-3">
-                <img
-                  src={PHOTO}
-                  alt=""
-                  width={48}
-                  height={48}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-12 w-12 shrink-0 rounded-full object-cover md:hidden"
-                />
-                <span className="flex flex-col">
-                  <span className="text-body font-medium text-foreground">{t.name}</span>
-                  <span className="text-caption text-text-tertiary">{t.role}</span>
-                </span>
+            {/* En el movil, foto pequeña y nombre debajo de las frases. */}
+            <div className="mt-6 flex items-center gap-3 md:hidden">
+              <img
+                src={PHOTO}
+                alt=""
+                width={48}
+                height={48}
+                loading="lazy"
+                decoding="async"
+                className="h-12 w-12 shrink-0 rounded-full object-cover"
+              />
+              <span className="flex flex-col">
+                <span className="text-body font-medium text-foreground">{t.name}</span>
+                <span className="text-caption text-text-tertiary">{t.role}</span>
               </span>
-              <a
-                href="#contact"
-                className="group inline-flex min-h-touch items-center gap-2 self-start text-label font-medium text-accent-ink sm:self-auto"
-              >
-                {t.cta}
-                <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-[2px]" />
-              </a>
-            </figcaption>
+            </div>
+
+            <a
+              href="#contact"
+              className="group mt-6 inline-flex min-h-touch items-center gap-2 self-start text-label font-medium text-accent-ink md:mt-0 md:min-h-0"
+            >
+              {t.cta}
+              <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-[2px]" />
+            </a>
           </div>
         </Reveal>
       </div>
