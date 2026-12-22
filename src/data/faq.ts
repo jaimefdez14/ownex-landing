@@ -111,7 +111,7 @@ export const faqItems: Localized<AccordionItem[]> = {
     {
       id: "faq-coste-plazo",
       question: "¿Cuánto dura el proceso?",
-      answer: "Entre 8 y 12 semanas, desde el planteamiento de la emisión hasta la apertura de la ronda.",
+      answer: "Entre 6 y 10 semanas, desde el planteamiento de la emisión hasta la apertura de la ronda.",
     },
   ],
   en: [
@@ -147,7 +147,7 @@ export const faqItems: Localized<AccordionItem[]> = {
     {
       id: "faq-coste-plazo",
       question: "How long does the process last?",
-      answer: "Between 8 and 12 weeks, from structuring the issuance to opening the round.",
+      answer: "Between 6 and 10 weeks, from structuring the issuance to opening the round.",
     },
   ],
 };

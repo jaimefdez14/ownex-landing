@@ -9,7 +9,7 @@ import { useCopy, type Localized } from "../i18n/locale";
  * Sustituye a `SolutionSection` (las cinco fases en fila). En escritorio la
  * seccion mide cinco pantallas y su contenido queda fijo: al bajar, la fase activa
  * cambia y la maqueta de la derecha se transforma. La barra de abajo es el plazo
- * TOTAL (8 a 12 semanas); a proposito no hay semanas por fase, por la misma razon
+ * TOTAL (6 a 10 semanas); a proposito no hay semanas por fase, por la misma razon
  * que documentaba `SolutionSection`: el reparto real depende del despacho y del
  * registro, y no hay fuente para fecharlo.
  *
@@ -86,7 +86,7 @@ const COPY = {
     title: "De la estructuración a la emisión.",
     body: "Cinco fases, coordinadas en una sola plataforma.",
     timeline: "Plazo total",
-    timelineValue: "8 a 12 semanas",
+    timelineValue: "6 a 10 semanas",
     resultLabel: "Al terminar",
     goTo: "Ir a la fase",
     // Maquetas
@@ -120,7 +120,7 @@ const COPY = {
     title: "From structuring to issuance.",
     body: "Five phases, coordinated on a single platform.",
     timeline: "Total time",
-    timelineValue: "8 to 12 weeks",
+    timelineValue: "6 to 10 weeks",
     resultLabel: "When it ends",
     goTo: "Go to phase",
     fitTitle: "Fit assessment",

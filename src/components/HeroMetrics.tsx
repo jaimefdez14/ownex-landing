@@ -38,7 +38,7 @@ import { useCopy, type Localized } from "../i18n/locale";
 const metricsCopy: Localized<{ figure: string; unit: string; detail: string }[]> = {
   es: [
   {
-    figure: "8 a 12",
+    figure: "6 a 10",
     unit: "semanas",
     detail: "De la estructuración a la emisión activa.",
   },
@@ -84,7 +84,7 @@ const metricsCopy: Localized<{ figure: string; unit: string; detail: string }[]>
   ],
   en: [
     {
-      figure: "8 to 12",
+      figure: "6 to 10",
       unit: "weeks",
       detail: "From structuring to a live issuance.",
     },

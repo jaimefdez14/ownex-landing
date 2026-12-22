@@ -133,7 +133,7 @@ export function ContactSection() {
               antes de agendar nada.
 
               La llamada SIGUE siendo la accion principal, y a proposito: son
-              8 a 12 semanas y unos costes fijos que se pagan antes de captar
+              6 a 10 semanas y unos costes fijos que se pagan antes de captar
               un euro, asi que la venta necesita una conversacion, y Ownex
               necesita cualificar (tamaño de comunidad, si esta levantando
               ronda), cosas que una secuencia de correos hace peor y tres

@@ -30,7 +30,7 @@ const COPY = {
     eyebrow: "Cómo funciona",
     title: "Emitir, en cuatro pasos.",
     titleMuted: "Ownex te acompaña en el proceso.",
-    duration: "De principio a fin, entre 8 y 12 semanas",
+    duration: "De principio a fin, entre 6 y 10 semanas",
     steps: [
       {
         title: "Planteamos tu emisión",
@@ -60,7 +60,7 @@ const COPY = {
     eyebrow: "How it works",
     title: "Issuing, in four steps.",
     titleMuted: "Ownex supports you throughout.",
-    duration: "From start to finish, 8 to 12 weeks",
+    duration: "From start to finish, 6 to 10 weeks",
     steps: [
       {
         title: "We shape your issuance",
