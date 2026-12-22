@@ -25,8 +25,8 @@ const MODEL = {
       },
       {
         title: "Una plataforma para cada empresa",
-        body: "Tu portal del inversor, con tu marca y en tu web. Un panel para tu equipo y el registro de socios al día, para la emisión y para todo lo que viene después.",
-        points: ["Portal con tu marca", "Panel de gestión", "Registro de socios", "Ventajas para socios"],
+        body: "Tu portal del inversor, con tu marca y en tu web. Un panel para gestionar a tus inversores, durante la emisión y en todo lo que viene después.",
+        points: ["Portal con tu marca", "Panel de gestión", "Gestión de inversores", "Ventajas para socios"],
       },
     ],
     trust: "Ownex no busca inversores, no asesora sobre la inversión y no custodia fondos: el dinero va directo a la cuenta de tu emisión.",
@@ -43,8 +43,8 @@ const MODEL = {
       },
       {
         title: "A platform for every company",
-        body: "Your investor portal, under your brand and on your website. A dashboard for your team and an up-to-date shareholder register, for the issuance and everything that comes after.",
-        points: ["Branded portal", "Management dashboard", "Shareholder register", "Shareholder perks"],
+        body: "Your investor portal, under your brand and on your website. A dashboard to manage your investors, during the issuance and everything that comes after.",
+        points: ["Branded portal", "Management dashboard", "Investor management", "Shareholder perks"],
       },
     ],
     trust: "Ownex does not find investors, does not advise on the investment and never holds funds: the money goes straight to your issuance account.",

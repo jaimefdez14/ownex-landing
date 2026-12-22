@@ -64,7 +64,7 @@ const ORDER: NodeId[] = ["ownex", "brand", "law", "esi", "erir", "notary", "kyc"
 const COPY = {
   es: {
     highlights: {
-      ownex: ["Portal con tu marca", "Panel del emisor", "Registro de socios"],
+      ownex: ["Portal con tu marca", "Panel del emisor", "Gestión de inversores"],
       brand: ["Fija importe y condiciones", "Recibe los fondos", "Define las ventajas"],
       community: ["Invierte desde el móvil", "Recibe sus valores", "Disfruta de las ventajas"],
       law: ["Acuerdo de emisión", "Estructura del vehículo", "Documento de la emisión"],
@@ -101,7 +101,7 @@ const COPY = {
       ownex: {
         name: "Ownex",
         short: "Plataforma y coordinación",
-        does: "Aporta la plataforma: tu portal, tu panel y el registro de socios. Coordina a todas las demás piezas de principio a fin.",
+        does: "Aporta la plataforma, con tu portal y tu panel para gestionar a tus inversores, y coordina a todas las demás piezas de principio a fin.",
         rule: "Proveedor tecnológico. No presta servicios de inversión.",
         withOwnex: "Es el punto de contacto de tu marca durante todo el proceso.",
       },
@@ -171,7 +171,7 @@ const COPY = {
     } as Record<NodeId, NodeCopy>,
     doTitle: "Qué hace Ownex",
     dos: [
-      "Pone la plataforma: portal con tu marca, panel y registro de socios",
+      "Pone la plataforma, con tu portal y tu panel de gestión de inversores",
       "Coordina al despacho, la entidad autorizada, el registro y la notaría",
       "Integra la verificación de identidad, la firma y los pagos",
       "Te da las herramientas para cuidar a tus socios después",
@@ -188,7 +188,7 @@ const COPY = {
   },
   en: {
     highlights: {
-      ownex: ["Portal under your brand", "Issuer dashboard", "Register of members"],
+      ownex: ["Portal under your brand", "Issuer dashboard", "Investor management"],
       brand: ["Sets amount and terms", "Receives the funds", "Defines the perks"],
       community: ["Invests from their phone", "Receives their securities", "Enjoys the perks"],
       law: ["Issuance resolution", "Vehicle structure", "Issuance document"],
@@ -225,7 +225,7 @@ const COPY = {
       ownex: {
         name: "Ownex",
         short: "Platform and coordination",
-        does: "Provides the platform: your portal, your panel and the register of members. Coordinates every other piece from start to finish.",
+        does: "Provides the platform, with your portal and your dashboard to manage your investors, and coordinates every other piece from start to finish.",
         rule: "Technology provider. Does not provide investment services.",
         withOwnex: "Your brand's single point of contact throughout.",
       },
@@ -295,7 +295,7 @@ const COPY = {
     } as Record<NodeId, NodeCopy>,
     doTitle: "What Ownex does",
     dos: [
-      "Provides the platform: portal under your brand, panel and register of members",
+      "Provides the platform, with your portal and your investor management dashboard",
       "Coordinates the law firm, the authorised firm, the registry and the notary",
       "Integrates identity verification, signature and payments",
       "Gives you the tools to look after your members afterwards",
