@@ -2649,3 +2649,63 @@ html.js .reveal.is-visible .case-bar { transform: scaleX(1); }
 .case-photo { transition: transform 0.8s ease; }
 .glass-card:hover .case-photo { transform: scale(1.05); }
 @media (prefers-reduced-motion: reduce) { .case-photo { transition: none; } }
+
+
+/*
+  ══════════════════════════════════════════════════════════════════════════════
+  PASO DE LA PORTADA AL RESTO - 22/12/2026
+
+  Tres efectos atados al scroll, sin JavaScript, para que la portada no acabe en
+  seco.
+
+   1. `.fx-halo`   El resplandor verde de detras de la ficha baja mas despacio
+                   que la pagina y se disuelve hacia el cap table.
+   2. `.fx-ficha`  La ficha encoge un poco y se apaga segun sale por arriba.
+   3. `.fx-hoja`   El bloque siguiente es una hoja con las esquinas de arriba
+                   redondeadas que monta 28px sobre la portada y sube un poco
+                   mas rapido que el dedo mientras entra.
+
+  Donde no exista `animation-timeline`, o con movimiento reducido, no se mueve
+  nada: quedan el halo quieto, la ficha entera y la hoja con su forma.
+  ══════════════════════════════════════════════════════════════════════════════
+*/
+.fx-hoja {
+  position: relative;
+  margin-top: -28px;
+  border-radius: 28px 28px 0 0;
+  box-shadow: 0 -12px 32px -12px rgb(14 15 12 / 0.10);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .fx-halo {
+      animation: fx-halo linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 760px;
+    }
+    .fx-ficha {
+      transform-origin: center 30%;
+      animation: fx-ficha linear both;
+      animation-timeline: view();
+      animation-range: exit -25% exit 75%;
+    }
+    .fx-hoja {
+      animation: fx-hoja linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+@keyframes fx-halo {
+  0%   { transform: translateY(0) scale(1); opacity: 1; }
+  65%  { opacity: 0.75; }
+  100% { transform: translateY(300px) scale(1.2); opacity: 0; }
+}
+@keyframes fx-ficha {
+  to { transform: scale(0.93); opacity: 0.2; }
+}
+@keyframes fx-hoja {
+  from { transform: translateY(72px); }
+  to   { transform: none; }
+}

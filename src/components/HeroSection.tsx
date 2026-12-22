@@ -128,7 +128,14 @@ export function HeroSection() {
         la clase de fondo, para que la barra y las tarjetas sigan leyendo sus
         propios colores.
       */
-      className="theme-light relative flex min-h-screen flex-col justify-center overflow-hidden bg-background max-sm:[--c-background:244_245_241]"
+      /*
+        `overflow-clip` Y NO `overflow-hidden` - 22/12/2026. Los dos recortan, pero
+        `hidden` convierte la seccion en un contenedor de scroll, y entonces
+        `animation-timeline: view()` de la ficha mediria contra la seccion, que no
+        se desplaza, y el efecto no avanzaria nunca. Mismo motivo que en `html` y
+        `body` (ver index.css).
+      */
+      className="theme-light relative flex min-h-screen flex-col justify-center overflow-clip bg-background max-sm:[--c-background:244_245_241]"
     >
       {/*
         LA RETICULA VA LA PRIMERA Y SIN `z`, o sea en el fondo de la pila: el
@@ -389,10 +396,14 @@ export function HeroSection() {
             <div className="relative mt-6 sm:hidden">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -left-[141px] -top-[144px] -z-10 h-[470px] w-[640px] rounded-full bg-[radial-gradient(closest-side,rgb(16_185_129_/_55%),rgb(16_185_129_/_25%)_55%,rgb(16_185_129_/_0%))]"
+                className="fx-halo pointer-events-none absolute -left-[141px] -top-[144px] -z-10 h-[470px] w-[640px] rounded-full bg-[radial-gradient(closest-side,rgb(16_185_129_/_55%),rgb(16_185_129_/_25%)_55%,rgb(16_185_129_/_0%))]"
               />
-              <div className="hero-in" style={{ "--seq": "200ms" } as React.CSSProperties}>
-                <HeroRoundCard />
+              {/* `fx-ficha` va en una caja aparte: `hero-in` ya anima la entrada y
+                  dos animaciones sobre el mismo elemento se pisan. */}
+              <div className="fx-ficha">
+                <div className="hero-in" style={{ "--seq": "200ms" } as React.CSSProperties}>
+                  <HeroRoundCard />
+                </div>
               </div>
             </div>
 
