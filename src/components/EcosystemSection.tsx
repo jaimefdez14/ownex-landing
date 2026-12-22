@@ -38,21 +38,26 @@ const LAYOUT: Record<NodeId, { x: number; y: number; icon: LucideIcon }> = {
   payments: { x: 50, y: 92, icon: Banknote },
 };
 
-/* Movil, simetrico respecto al eje vertical: cuatro piezas arriba cada 36 grados,
-   marca y comunidad a los lados, pagos abajo sobre el arco del dinero y notaria e
-   identidad algo mas dentro para no pisar ese arco. */
-const RADIAL: Record<NodeId, { x: number; y: number }> = {
-  ownex: { x: 50, y: 50 },
-  community: { x: 87.0, y: 50.0 },
-  kyc: { x: 65.5, y: 72.1 },
-  payments: { x: 50.0, y: 87.0 },
-  notary: { x: 34.5, y: 72.1 },
-  brand: { x: 13.0, y: 50.0 },
-  law: { x: 20.1, y: 28.3 },
-  esi: { x: 38.6, y: 14.8 },
-  erir: { x: 61.4, y: 14.8 },
-  tech: { x: 79.9, y: 28.3 },
+/* Movil (rehecho el 22/12/2026, para que ninguna linea cruce un rotulo). Lienzo de
+   100 x 110. Seis piezas en el semicirculo de arriba, cada 30 grados alrededor de
+   Ownex, con el rotulo por fuera de la linea (encima, o debajo en las dos de los
+   extremos). Abajo, en una fila, la empresa, los pagos y los inversores: el
+   recorrido del dinero es una linea recta entre ellos y los rotulos van debajo. */
+const RADIAL_H = 110;
+const RADIAL: Record<NodeId, { x: number; y: number; label: "above" | "below" }> = {
+  ownex: { x: 50, y: 54, label: "below" },
+  notary: { x: 15.2, y: 44.7, label: "below" },
+  law: { x: 23, y: 29.5, label: "above" },
+  esi: { x: 40.7, y: 19.2, label: "above" },
+  erir: { x: 59.3, y: 19.2, label: "above" },
+  tech: { x: 77, y: 29.5, label: "above" },
+  kyc: { x: 84.8, y: 44.7, label: "below" },
+  brand: { x: 18, y: 90, label: "below" },
+  payments: { x: 50, y: 90, label: "below" },
+  community: { x: 82, y: 90, label: "below" },
 };
+/* Radio de un icono de 44 px en unidades del lienzo, a 343 px de ancho. */
+const ICON_R = 6.4;
 
 const ORDER: NodeId[] = ["ownex", "brand", "law", "esi", "erir", "notary", "kyc", "payments", "tech", "community"];
 
@@ -456,16 +461,16 @@ export function EcosystemSection() {
             el telefono). Ocho piezas en circulo alrededor de Ownex, con icono y
             rotulo corto; el detalle de la pieza pulsada sale en el panel de abajo.
           */}
-          <div className="relative mx-auto aspect-square w-full max-w-[420px] rounded-xl bg-mockup-raised/60 md:hidden">
-            <svg aria-hidden="true" viewBox="0 0 100 100" className="absolute inset-0 h-full w-full">
+          <div className="relative mx-auto aspect-[100/110] w-full max-w-[420px] rounded-xl bg-mockup-raised/60 md:hidden">
+            <svg aria-hidden="true" viewBox={`0 0 100 ${RADIAL_H}`} className="absolute inset-0 h-full w-full">
               {COORD_LINES.map((id) => {
                 const n = RADIAL[id];
                 const on = selected === id || selected === "ownex";
                 return (
                   <line
                     key={id}
-                    x1={50}
-                    y1={50}
+                    x1={RADIAL.ownex.x}
+                    y1={RADIAL.ownex.y}
                     x2={n.x}
                     y2={n.y}
                     vectorEffect="non-scaling-stroke"
@@ -475,8 +480,9 @@ export function EcosystemSection() {
                   />
                 );
               })}
+              {/* Recorrido del dinero: inversores, pagos y empresa, de borde a borde de cada icono. */}
               <path
-                d={`M ${RADIAL.community.x} ${RADIAL.community.y} A 37 37 0 0 1 ${RADIAL.brand.x} ${RADIAL.brand.y}`}
+                d={`M ${RADIAL.community.x - ICON_R} ${RADIAL.community.y} L ${RADIAL.payments.x + ICON_R} ${RADIAL.payments.y} M ${RADIAL.payments.x - ICON_R} ${RADIAL.payments.y} L ${RADIAL.brand.x + ICON_R} ${RADIAL.brand.y}`}
                 fill="none"
                 vectorEffect="non-scaling-stroke"
                 strokeWidth={2}
@@ -496,8 +502,8 @@ export function EcosystemSection() {
                   onClick={() => setSelected(id)}
                   aria-pressed={on}
                   aria-label={t.nodes[id].name}
-                  className="absolute flex w-[76px] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1"
-                  style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
+                  className="absolute -translate-x-1/2 -translate-y-1/2"
+                  style={{ left: `${pos.x}%`, top: `${(pos.y / RADIAL_H) * 100}%` }}
                 >
                   <span
                     className={`flex items-center justify-center rounded-full border transition-[background-color,border-color,transform] duration-300 ${
@@ -519,7 +525,15 @@ export function EcosystemSection() {
                     )}
                     {isCenter && <span aria-hidden="true" className="hub-halo pointer-events-none absolute -inset-2 rounded-full border border-emerald-400/40" />}
                   </span>
-                  {!isCenter && <span className="text-center text-[11px] font-medium leading-tight text-foreground">{t.mobileLabels[id]}</span>}
+                  {!isCenter && (
+                    <span
+                      className={`absolute left-1/2 w-max max-w-[66px] -translate-x-1/2 text-center text-[11px] font-medium leading-tight text-foreground ${
+                        pos.label === "above" ? "bottom-full mb-1" : "top-full mt-1"
+                      }`}
+                    >
+                      {t.mobileLabels[id]}
+                    </span>
+                  )}
                 </button>
               );
             })}
