@@ -17,16 +17,20 @@ const PHOTO = "/team/jaime-fernandez.jpg";
 
 const COPY = {
   es: {
-    lead: "Tu comunidad ya cree en tu empresa. Ahora puede invertir en ella.",
-    body: "Las empresas del futuro no tendrán solo clientes o inversores. Tendrán propietarios. En Ownex, nuestra misión es ayudar a las empresas a financiar su crecimiento con su comunidad.",
+    lines: [
+      "Tu comunidad ya cree en tu empresa. Ahora puede ser parte de ella.",
+      "En Ownex, nuestra misión es ayudar a las empresas a financiar su crecimiento con su comunidad.",
+    ],
     name: "Jaime Fernández Elegido",
     role: "CEO y fundador de Ownex",
     alt: "Jaime Fernández Elegido, CEO y fundador de Ownex",
     cta: "Cuéntame tu caso",
   },
   en: {
-    lead: "Your community already believes in your company. Now it can invest in it.",
-    body: "The companies of the future won't just have customers or investors. They'll have owners. At Ownex, our mission is to help companies fund their growth with their community.",
+    lines: [
+      "Your community already believes in your company. Now it can be part of it.",
+      "At Ownex, our mission is to help companies fund their growth with their community.",
+    ],
     name: "Jaime Fernández Elegido",
     role: "CEO and founder, Ownex",
     alt: "Jaime Fernández Elegido, CEO and founder of Ownex",
@@ -55,14 +59,14 @@ export function FounderNote() {
           />
 
           <div>
-            <blockquote>
-              <p
-                id="founder-title"
-                className="text-balance text-[26px] font-medium leading-[1.15] tracking-[-0.02em] text-foreground sm:text-[34px]"
-              >
-                {t.lead}
-              </p>
-              <p className="mt-5 max-w-[580px] text-body leading-relaxed text-text-secondary">{t.body}</p>
+            {/* 22/12/2026: dos frases con el mismo tamaño y peso, sin titulo ni texto aparte. */}
+            <blockquote
+              id="founder-title"
+              className="flex flex-col gap-5 text-balance text-[24px] font-medium leading-[1.2] tracking-[-0.02em] text-foreground sm:text-[30px]"
+            >
+              {t.lines.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
             </blockquote>
 
             <figcaption className="mt-8 flex flex-col gap-5 border-t border-[#0E0F0C]/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
