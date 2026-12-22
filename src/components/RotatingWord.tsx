@@ -15,7 +15,7 @@ import { useEffect, useState } from "react";
  *
  * Con movimiento reducido no rota: se queda en la primera palabra.
  */
-export function RotatingWord({ words, interval = 2600, className }: { words: string[]; interval?: number; className?: string }) {
+export function RotatingWord({ words, interval = 2600, className, wordClassName = "justify-self-start" }: { words: string[]; interval?: number; className?: string; wordClassName?: string }) {
   const [tick, setTick] = useState(0);
   const index = tick % words.length;
 
@@ -33,8 +33,8 @@ export function RotatingWord({ words, interval = 2600, className }: { words: str
           <span
             key={i === index ? `on-${tick}` : `w-${i}`}
             aria-hidden={i === index ? undefined : true}
-            className={i === index ? (tick === 0 ? "word-rotate-static" : "word-rotate-in") : "invisible"}
-            style={{ gridArea: "1 / 1", justifySelf: "start" }}
+            className={`${wordClassName} ${i === index ? (tick === 0 ? "word-rotate-static" : "word-rotate-in") : "invisible"}`}
+            style={{ gridArea: "1 / 1" }}
           >
             {w}
           </span>

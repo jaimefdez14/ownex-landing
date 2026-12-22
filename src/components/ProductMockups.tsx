@@ -92,6 +92,8 @@ const COPY = {
     median: "Mediana",
     newSubscriptionOf: "Nueva suscripción de",
     now: "ahora",
+    investorsWord: "inversores",
+    onAverage: "de media",
     dividends: "Repartir dividendos",
     newBenefit: "Crear nuevo beneficio",
     perksTitle: "Ventajas para socios",
@@ -147,6 +149,8 @@ const COPY = {
     median: "Median",
     newSubscriptionOf: "New subscription of",
     now: "now",
+    investorsWord: "investors",
+    onAverage: "on average",
     dividends: "Distribute dividends",
     newBenefit: "Create new benefit",
     perksTitle: "Shareholder perks",
@@ -665,6 +669,105 @@ export function HeroPanelMockup() {
         </div>
       </div>
     </BrowserFrame>
+  );
+}
+
+/**
+ * Ficha de la ronda, a escala de telefono. Solo se pinta por debajo de `sm`.
+ *
+ * PORTADA MOVIL - 22/12/2026, decision de Jaime. El panel del hero es una ventana
+ * de escritorio: encogido a 358 px ocupaba unos 570 px entre el texto y los
+ * botones, y dejaba «Contactar» a 957 px en una pantalla de 664. Esta ficha
+ * cuenta lo mismo (capital, avance, inversores y la ultima suscripcion) dibujada
+ * para el ancho del telefono, y va DESPUES de los botones.
+ *
+ * Lee la misma ronda que `HeroPanelMockup` (`useLiveRound`), asi que las cifras
+ * coinciden con las del panel de escritorio y suben a la vez.
+ *
+ * Las caras son las de `CARAS`, las mismas de las pilas de inversores del resto
+ * de la pagina. Decorativa, como el panel: `aria-hidden`.
+ */
+export function HeroRoundCard() {
+  const ronda = useLiveRound();
+  const t = useCopy(COPY);
+  const f = useFormat();
+
+  /* La barra arranca vacia y llega con la cifra: ver `HeroPanelMockup`. */
+  const [montado, setMontado] = useState(false);
+  useEffect(() => setMontado(true), []);
+
+  return (
+    <div
+      aria-hidden="true"
+      className="rounded-[20px] bg-mockup-surface p-[18px] text-left shadow-[0_1px_2px_rgb(14_15_12_/_6%),0_16px_40px_rgb(14_15_12_/_10%)]"
+    >
+      <div className="flex items-center justify-between gap-3">
+        <span className="flex min-w-0 items-center gap-[10px]">
+          <span className="flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-[7px] bg-mockup-ink text-[13px] font-semibold text-mockup-surface">
+            {t.brandInitial}
+          </span>
+          <span className="truncate text-[15px] font-medium leading-5 text-mockup-ink">{t.brand}</span>
+        </span>
+        <span className="flex shrink-0 items-center gap-[6px] rounded-[6px] bg-mockup-accent-soft px-[9px] py-1 text-[13px] font-medium leading-[18px] text-mockup-accent">
+          <LivePulse />
+          {t.roundOpen}
+        </span>
+      </div>
+
+      <p className="mt-4 text-[13px] leading-[18px] text-mockup-muted">{t.capitalRaised}</p>
+      <AnimatedNumber
+        value={ronda.capital}
+        format={f.euros}
+        className="mt-[2px] block text-[38px] font-medium leading-[42px] tracking-[-0.035em] tabular text-mockup-ink"
+      />
+
+      <div className="mt-3 h-2 overflow-hidden rounded-full bg-mockup-badge">
+        <div
+          className="h-full rounded-full bg-emerald-400 transition-[width] duration-[1400ms] ease-out motion-reduce:transition-none"
+          style={{ width: `${montado ? ronda.progreso : 0}%` }}
+        />
+      </div>
+      <div className="mt-2 flex items-center justify-between text-[13px] leading-[18px] tabular text-mockup-muted">
+        <span>{f.percent(ronda.progreso)} {t.ofTarget}</span>
+        <span>{f.euros(ronda.objetivo)}</span>
+      </div>
+
+      <div className="mt-4 flex items-center justify-between gap-3 border-t border-mockup-line pt-[14px]">
+        <span className="flex min-w-0 items-center gap-[10px]">
+          <span className="flex shrink-0">
+            {CARAS.slice(0, 3).map((cara, index) => (
+              <img
+                key={cara}
+                src={cara}
+                alt=""
+                width={28}
+                height={28}
+                decoding="async"
+                className="-ml-[8px] h-[28px] w-[28px] rounded-full object-cover ring-2 ring-mockup-surface first:ml-0"
+                style={{ zIndex: 3 - index }}
+              />
+            ))}
+          </span>
+          <span className="whitespace-nowrap text-[15px] font-medium leading-5 tabular text-mockup-ink">
+            <AnimatedNumber value={ronda.accionistas} format={f.int} /> {t.investorsWord}
+          </span>
+        </span>
+        <span className="shrink-0 whitespace-nowrap text-[13px] leading-[18px] tabular text-mockup-muted">
+          {f.euros(ronda.ticketMedio)} {t.onAverage}
+        </span>
+      </div>
+
+      <div
+        key={ronda.ultima.id}
+        className="mt-[14px] flex animate-slide-in items-center gap-2 rounded-[10px] bg-mockup-raised px-3 py-[11px] motion-reduce:animate-none"
+      >
+        <LivePulse />
+        <span className="min-w-0 flex-1 truncate text-[14px] leading-[18px] text-mockup-ink">
+          {t.newSubscriptionOf} {f.euros(ronda.ultima.importe)}
+        </span>
+        <span className="shrink-0 text-[13px] leading-[18px] text-mockup-muted">{t.now}</span>
+      </div>
+    </div>
   );
 }
 

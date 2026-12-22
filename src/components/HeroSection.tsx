@@ -3,7 +3,7 @@ import { ButtonLink } from "./ui/Button";
 import { DotField } from "./DotField";
 import { CapTableAnimation } from "./CapTableAnimation";
 import { RotatingWord } from "./RotatingWord";
-import { HeroPanelMockup } from "./ProductMockups";
+import { HeroPanelMockup, HeroRoundCard } from "./ProductMockups";
 import { track } from "../lib/analytics";
 import { useCopy, type Localized } from "../i18n/locale";
 
@@ -83,7 +83,10 @@ const COPY = {
     eyebrow: "Levanta capital de miles de inversores",
     titleTop: "Convierte a tu comunidad",
     titleIn: "en ",
-    titleAccent: ["accionistas.", "inversores.", "socios."],
+    /* «inversores.» va la primera: es el lema en español desde el 22/12/2026. */
+    titleAccent: ["inversores.", "accionistas.", "socios."],
+    /* Frase de apoyo del telefono (22/12/2026, redaccion de Jaime): dos lineas en vez de cuatro. */
+    ledeMobile: "Financia tu empresa con tu comunidad y ofrece ventajas exclusivas a inversores.",
     lede: "Financia tu empresa con tu comunidad y ofrece a cada inversor ventajas exclusivas de tu marca. Ownex aporta la plataforma y coordina el proceso de principio a fin.",
     primary: "Contactar",
     secondary: "Ver cómo funciona",
@@ -94,7 +97,8 @@ const COPY = {
     eyebrow: "Raise capital from thousands of investors",
     titleTop: "Turn your community",
     titleIn: "into ",
-    titleAccent: ["shareholders.", "investors.", "partners."],
+    titleAccent: ["investors.", "shareholders.", "partners."],
+    ledeMobile: "Fund your company with your community and offer investors exclusive perks.",
     /*
       "Permíteles participar en su capital" -> "let them own a piece of it". Las dos
       objeciones que la frase contesta (el marco legal y el cap table) se conservan
@@ -117,7 +121,14 @@ export function HeroSection() {
     <section
       id="hero"
       aria-labelledby="hero-title"
-      className="theme-light relative flex min-h-screen flex-col justify-center overflow-hidden bg-background"
+      /*
+        LIENZO CREMA EN TELEFONO - 22/12/2026. Por debajo de `sm` la portada va
+        sobre el crema de la marca (#F4F5F1) y no sobre blanco: la ficha de la ronda
+        es blanca y sobre blanco no se levanta. Se cambia la variable del tema y no
+        la clase de fondo, para que la barra y las tarjetas sigan leyendo sus
+        propios colores.
+      */
+      className="theme-light relative flex min-h-screen flex-col justify-center overflow-hidden bg-background max-sm:[--c-background:244_245_241]"
     >
       {/*
         LA RETICULA VA LA PRIMERA Y SIN `z`, o sea en el fondo de la pila: el
@@ -194,7 +205,14 @@ export function HeroSection() {
             son los 24px que le faltaban a las tarjetas para cruzar el pliegue.
           */}
           <div className="grid items-start gap-7 sm:gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:items-center lg:gap-y-10 xl:grid-cols-[minmax(0,1fr)_minmax(0,520px)] xl:gap-x-16 xl:gap-y-10">
-          <div className="max-w-[920px]">
+          {/*
+            PORTADA MOVIL - 22/12/2026, decision de Jaime tras medir la de antes
+            (en un iPhone 14, «Contactar» a 957 px de una pantalla de 664). Por
+            debajo de `sm`: sin rotulo, titular y frase centrados, los dos botones
+            en pildora y DESPUES la ficha de la ronda a escala de telefono, con un
+            halo verde detras. Desde `sm` no cambia nada.
+          */}
+          <div className="max-w-[920px] text-center sm:text-left">
             {/*
               EL ROTULO CUALIFICA, NO CATEGORIZA - 29/08/2026.
 
@@ -220,7 +238,7 @@ export function HeroSection() {
               aprobó el 11-ago-2026 para esta frase exacta, y con ella su `strip` en
               `scripts/check-copy.mjs`.
             */}
-            <p className="hero-in label-caps mb-3 sm:mb-6">{t.eyebrow}</p>
+            <p className="hero-in label-caps mb-3 hidden sm:mb-6 sm:block">{t.eyebrow}</p>
 
             {/*
               Las dos lineas eran texto suelto separado por un `<br>`; ahora cada
@@ -230,7 +248,7 @@ export function HeroSection() {
             */}
             <h1
               id="hero-title"
-              className="display-hero mb-5 text-[42px] text-foreground sm:mb-8 sm:text-[60px] md:text-display-xl lg:text-display-lg xl:text-[64px]"
+              className="display-hero mb-3 text-[38px] text-foreground sm:mb-8 sm:text-[60px] md:text-display-xl lg:text-display-lg xl:text-[64px]"
             >
               {/*
                 El espacio entre las dos lineas es literal y va aqui a proposito.
@@ -241,10 +259,10 @@ export function HeroSection() {
                 y pegar) recibia "clientesen accionistas" pegado. Un espacio suelto
                 entre bloques no pinta nada y arregla las tres cosas.
               */}
-              <span className="hero-in block" style={{ "--seq": "40ms" } as React.CSSProperties}>
+              <span className="hero-in sm:block" style={{ "--seq": "40ms" } as React.CSSProperties}>
                 {t.titleTop}
               </span>{" "}
-              <span className="hero-in block" style={{ "--seq": "80ms" } as React.CSSProperties}>
+              <span className="hero-in sm:block" style={{ "--seq": "80ms" } as React.CSSProperties}>
                 {t.titleIn}
                 {/*
                   VUELVE AL VERDE DE RELLENO - 31/08/2026, a peticion de Jaime
@@ -268,7 +286,16 @@ export function HeroSection() {
                   vez el hero cambia de lienzo, esta palabra tiene que volver a
                   `accent-ink` el mismo dia.
                 */}
-                <RotatingWord words={t.titleAccent} className="text-emerald-400" />
+                {/*
+                  En telefono la palabra baja a su propia linea y se centra en
+                  ella: con el texto centrado, una palabra corta alineada al
+                  inicio de la caja de la mas larga se veria descolgada.
+                */}
+                <RotatingWord
+                  words={t.titleAccent}
+                  className="text-emerald-400 max-sm:block"
+                  wordClassName="justify-self-center sm:justify-self-start"
+                />
               </span>
             </h1>
 
@@ -300,7 +327,13 @@ export function HeroSection() {
               siga asomando por el borde inferior.
             */}
             <p
-              className="hero-in mb-7 max-w-2xl text-body-lg text-text-secondary sm:mb-10"
+              className="hero-in mb-5 text-[16px] leading-6 text-text-secondary sm:hidden"
+              style={{ "--seq": "120ms" } as React.CSSProperties}
+            >
+              {t.ledeMobile}
+            </p>
+            <p
+              className="hero-in mb-7 hidden max-w-2xl text-body-lg text-text-secondary sm:mb-10 sm:block"
               style={{ "--seq": "120ms" } as React.CSSProperties}
             >
               {t.lede}
@@ -313,18 +346,19 @@ export function HeroSection() {
               panel sigue en su columna de la derecha.
             */}
             <div
-              className="hero-in mb-7 lg:hidden"
+              className="hero-in mb-7 hidden sm:block lg:hidden"
               style={{ "--seq": "140ms" } as React.CSSProperties}
             >
               <HeroPanelMockup />
             </div>
             <div
-              className="hero-in flex flex-col gap-3 sm:flex-row"
+              className="hero-in flex flex-wrap justify-center gap-[10px] sm:justify-start sm:gap-3"
               style={{ "--seq": "160ms" } as React.CSSProperties}
             >
               <ButtonLink
                 href="#contact"
                 size="lg"
+                className="max-sm:min-h-[48px] max-sm:rounded-full max-sm:px-[18px] max-sm:text-[16px]"
                 onClick={() => track("cta_click", { location: "hero", label: "Agendar una llamada" })}
               >
                 {t.primary}
@@ -335,13 +369,32 @@ export function HeroSection() {
                 href="#how"
                 variant="cta-outline"
                 size="lg"
+                className="max-sm:min-h-[48px] max-sm:rounded-full max-sm:bg-card max-sm:px-[18px] max-sm:text-[16px]"
                 onClick={() => track("cta_click", { location: "hero", label: "Ver cómo funciona" })}
               >
                 {t.secondary}
-                <ArrowDown aria-hidden="true" size={16} />
+                <ArrowDown aria-hidden="true" size={16} className="max-sm:hidden" />
               </ButtonLink>
             </div>
 
+            {/*
+              LA FICHA DE LA RONDA Y SU HALO, SOLO EN TELEFONO - 22/12/2026.
+
+              El halo va FUERA del bloque que entra con `hero-in` y con `z` negativo.
+              Una animacion de transformacion crea su propio contexto de apilamiento:
+              dentro de el, el halo quedaria por encima de los botones, que van antes
+              en el documento. Aqui cuelga del contexto del bloque de contenido y se
+              pinta por detras de todo el texto.
+            */}
+            <div className="relative mt-6 sm:hidden">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -left-[141px] -top-[144px] -z-10 h-[470px] w-[640px] rounded-full bg-[radial-gradient(closest-side,rgb(16_185_129_/_55%),rgb(16_185_129_/_25%)_55%,rgb(16_185_129_/_0%))]"
+              />
+              <div className="hero-in" style={{ "--seq": "200ms" } as React.CSSProperties}>
+                <HeroRoundCard />
+              </div>
+            </div>
 
             {/*
               AVISO EN LA PRIMERA PANTALLA - 06/12/2026, peticion de Jaime. El del
@@ -352,7 +405,7 @@ export function HeroSection() {
               como una linea mas del argumento.
             */}
             <p
-              className="hero-in mt-5 flex max-w-md items-start gap-2 border-t border-border pt-4 text-caption text-text-secondary"
+              className="hero-in mt-5 flex max-w-md items-start gap-2 border-t border-border pt-4 text-left text-caption text-text-secondary"
               style={{ "--seq": "200ms" } as React.CSSProperties}
             >
               <Info aria-hidden="true" size={14} className="mt-[3px] shrink-0" />
