@@ -91,7 +91,7 @@ const COPY: Localized<Copy> = {
     messagePlaceholder: `Marca de moda, 12.000 clientes recurrentes, valorando 300.000${NB}€`,
     submit: "Enviar",
     reply: "Te respondemos en 24 horas laborables.",
-    consentBefore: "Al enviar aceptas que tratemos tus datos para responderte. Consulta la",
+    consentBefore: "Ownex Solutions, S.L. trata estos datos para atender tu solicitud. Puedes acceder a ellos, rectificarlos, suprimirlos y ejercer el resto de tus derechos en privacidad@ownex.co. Más información en la",
     consentLink: "política de privacidad",
   },
   en: {
@@ -123,7 +123,7 @@ const COPY: Localized<Copy> = {
     messagePlaceholder: "Fashion brand, 12,000 recurring customers, considering €300,000",
     submit: "Send",
     reply: "We reply within 24 working hours.",
-    consentBefore: "By submitting you agree that we process your data to reply to you. See the",
+    consentBefore: "Ownex Solutions, S.L. processes this data to handle your request. You can access, rectify or erase it and exercise your other rights at privacidad@ownex.co. More information in the",
     consentLink: "privacy policy",
   },
 };
@@ -359,7 +359,8 @@ export function LeadForm() {
         formulario pedia nombre, correo y compania sin decir en ninguna parte
         quien los trata ni para que, y la politica solo se alcanzaba desde el
         pie. El enlace va aqui, pegado al boton que envia, que es donde se
-        presta el consentimiento.
+        recogen los datos. Desde el 22/12/2026 lleva la informacion basica del art. 11.2
+        de la LOPDGDD: responsable, finalidad y derechos.
       */}
       <p className="text-caption text-text-tertiary">
         {t.consentBefore}{" "}

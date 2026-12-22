@@ -310,5 +310,7 @@ Sobre el build real en Chrome:
   Espacio Económico Europeo, que no era cierto. Queda pendiente **dar de alta los buzones
   `hola@ownex.co` y `privacidad@ownex.co`**: las tres páginas ya los publican, y el de privacidad
   es el canal de ejercicio de derechos del RGPD, así que tiene que recibir correo de verdad.
-- NIF y domicilio del titular. Se omiten a propósito, como hace Savry, aunque el art. 10 de la LSSI
-  los pide: en cuanto los pases, entran en el apartado 1 del aviso legal y en el 1 de privacidad.
+- **Resuelto el 22/12/2026:** el titular de los textos legales es Ownex Solutions, S.L., con NIF
+  provisional y domicilio social. Cuando la sociedad esté inscrita, cambiar en los apartados 1 del
+  aviso legal y de la privacidad (español e inglés) el NIF definitivo y los datos del Registro
+  Mercantil (hoja, tomo, folio e inscripción).

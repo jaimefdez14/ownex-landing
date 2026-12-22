@@ -44,7 +44,7 @@ const COPY = {
     cookies: "Preferencias de cookies",
     disclaimer:
       "Esta web tiene carácter informativo y no constituye una oferta de valores, asesoramiento financiero ni recomendación de inversión.",
-    rights: "© 2026 Ownex. Todos los derechos reservados.",
+    rights: "© 2026 Ownex Solutions, S.L. Todos los derechos reservados.",
     legalLabels: {
       notice: "Aviso legal",
       privacy: "Política de privacidad",
@@ -69,7 +69,7 @@ const COPY = {
     */
     disclaimer:
       "This website is for information purposes only and does not constitute an offer of securities, financial advice or an investment recommendation.",
-    rights: "© 2026 Ownex. All rights reserved.",
+    rights: "© 2026 Ownex Solutions, S.L. All rights reserved.",
     legalLabels: {
       notice: "Legal notice",
       privacy: "Privacy policy",
