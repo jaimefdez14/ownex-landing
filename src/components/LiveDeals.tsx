@@ -185,11 +185,12 @@ export function LiveDeals() {
           </Reveal>
         </div>
 
-        <ul className="stagger-children grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {/* 22/12/2026: en el movil se deslizan en horizontal, como los casos. */}
+        <ul className="stagger-children -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-3 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden">
           {t.deals.map((d, i) => {
             const Icon = d.icon;
             return (
-              <Reveal as="li" key={d.title} delay={i * 100} className="deal-card relative flex flex-col overflow-hidden rounded-xl">
+              <Reveal as="li" key={d.title} delay={i * 100} className="deal-card relative flex w-[88%] shrink-0 snap-start flex-col overflow-hidden rounded-xl sm:w-auto">
                 {/* Foto real del sector, con el titulo encima */}
                 <div className="relative aspect-[16/9] overflow-hidden bg-white/5">
                   <img
@@ -201,14 +202,17 @@ export function LiveDeals() {
                     className="deal-photo absolute inset-0 h-full w-full object-cover"
                   />
                   <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#0B0D0C] via-[#0B0D0C]/35 to-transparent" />
-                  <span className="absolute left-3 top-3 inline-flex items-center gap-[6px] rounded-full bg-black/55 px-2 py-[3px] text-[10px] uppercase tracking-[0.08em] text-white backdrop-blur-sm">
-                    <Icon aria-hidden="true" size={11} strokeWidth={2} />
-                    {d.sector}
-                  </span>
-                  <span className="absolute right-3 top-3 inline-flex items-center gap-[6px] rounded-full bg-black/55 px-2 py-[3px] text-[10px] uppercase tracking-[0.08em] backdrop-blur-sm" style={{ color: "#6EE7B7" }}>
-                    <span className="how-live h-[6px] w-[6px] rounded-full bg-emerald-400" />
-                    {t.phases[d.phase]}
-                  </span>
+                  {/* Sector y fase en una fila: en tarjetas estrechas el sector se corta, la fase no. */}
+                  <div className="absolute left-3 right-3 top-3 flex items-center justify-between gap-2">
+                    <span className="inline-flex min-w-0 items-center gap-[6px] rounded-full bg-black/55 px-2 py-[3px] text-[10px] uppercase tracking-[0.08em] text-white backdrop-blur-sm">
+                      <Icon aria-hidden="true" size={11} strokeWidth={2} className="shrink-0" />
+                      <span className="truncate">{d.sector}</span>
+                    </span>
+                    <span className="inline-flex shrink-0 items-center gap-[6px] rounded-full bg-black/55 px-2 py-[3px] text-[10px] uppercase tracking-[0.08em] backdrop-blur-sm" style={{ color: "#6EE7B7" }}>
+                      <span className="how-live h-[6px] w-[6px] rounded-full bg-emerald-400" />
+                      {t.phases[d.phase]}
+                    </span>
+                  </div>
                   <span className="absolute bottom-3 left-4 right-4 text-[17px] font-medium leading-tight text-white">{d.title}</span>
                 </div>
 
@@ -222,14 +226,14 @@ export function LiveDeals() {
                 </div>
 
                 {/* Fases */}
-                <ol className="relative mt-5 grid grid-cols-3 gap-2" aria-label={t.phases.join(", ")}>
+                <ol className="relative mt-5 grid grid-cols-3 gap-[6px] sm:gap-2" aria-label={t.phases.join(", ")}>
                   {t.phases.map((ph, k) => {
                     const done = k < d.phase;
                     const now = k === d.phase;
                     return (
                       <li key={ph} className="flex flex-col gap-2">
                         <span className={`h-1 rounded-full ${done ? "bg-emerald-400" : now ? "deal-phase-now bg-emerald-400" : "bg-white/15"}`} />
-                        <span className={`flex items-center gap-1 text-[12px] ${now ? "font-medium text-foreground" : done ? "text-text-secondary" : "text-text-tertiary"}`}>
+                        <span className={`flex items-center gap-1 whitespace-nowrap text-[11px] sm:text-[12px] ${now ? "font-medium text-foreground" : done ? "text-text-secondary" : "text-text-tertiary"}`}>
                           {done && <Check aria-hidden="true" size={12} strokeWidth={3} style={{ color: "#6EE7B7" }} />}
                           {now && <span className="how-live h-[6px] w-[6px] rounded-full bg-emerald-400" />}
                           {ph}
