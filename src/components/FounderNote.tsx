@@ -62,6 +62,13 @@ export function FounderNote() {
           </div>
 
           <div>
+            {/* 22/12/2026: comilla de apertura en verde, para que se lea como cita del fundador. */}
+            <span
+              aria-hidden="true"
+              className="mb-1 block select-none font-serif text-[64px] leading-[0.6] text-[#10B981] sm:text-[80px]"
+            >
+              “
+            </span>
             <blockquote
               id="founder-title"
               className="flex flex-col gap-4 text-balance text-[24px] font-medium leading-[1.2] tracking-[-0.02em] sm:text-[30px]"
