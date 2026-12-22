@@ -1140,8 +1140,10 @@ html:not(.js) .js-only {
   ocupa el mismo hueco del pie. Sin esto, en un iPhone los dos botones caen
   sobre la barra de gestos y el sistema se come el toque.
 */
+/* Desde el 22/12/2026 el aviso es una tarjeta que flota: el hueco de la barra de
+   gestos se le suma por fuera, como margen, y no por dentro. */
 .consent-banner {
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  margin-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 /*

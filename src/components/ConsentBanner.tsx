@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { Button } from "./ui/Button";
 import { readConsent, setConsent, subscribeConsent } from "../lib/consent";
 import { hasConsentedAnalytics } from "../lib/env";
 import { track } from "../lib/analytics";
@@ -15,14 +14,14 @@ import { LEGAL } from "../i18n/routes";
 const COPY = {
   es: {
     title: "Uso de cookies",
-    body: "Este sitio utiliza cookies propias y de terceros con fines analíticos, para medir su uso y mejorar el servicio. Solo se instalan si se aceptan. Más información en la",
+    body: "Usamos cookies propias y de terceros para medir el uso de la web, solo si las aceptas.",
     policy: "Política de cookies",
     reject: "Rechazar",
     accept: "Aceptar",
   },
   en: {
     title: "Use of cookies",
-    body: "This website uses its own and third-party cookies for analytics purposes, to measure usage and improve the service. They are only set if accepted. Further information is available in the",
+    body: "We use our own and third-party cookies to measure how the site is used, only if you accept.",
     policy: "Cookie policy",
     reject: "Reject",
     accept: "Accept",
@@ -54,6 +53,14 @@ const COPY = {
  *
  * SIN JAVASCRIPT NO SE PINTA, y es correcto: sin JavaScript tampoco se carga
  * PostHog, asi que no hay nada que consentir.
+ *
+ * TARJETA PEQUENA, NO FRANJA - 22/12/2026, peticion de Jaime. Antes era una
+ * franja oscura de lado a lado que en un movil tapaba la mitad inferior de la
+ * primera pantalla. Ahora es una tarjeta clara que flota abajo: de margen a
+ * margen en el telefono y de 380 px abajo a la izquierda desde `sm`, lejos del
+ * boton de contacto, que vive abajo a la derecha. El titulo "Uso de cookies"
+ * deja de pintarse y pasa a ser el nombre accesible del dialogo. Las cuatro
+ * reglas de arriba no cambian: dos botones identicos, sin muro, sin X.
  *
  * TAPA LA BARRA MOVIL. `MobileCtaBar` vive tambien abajo del todo, en `z-40`.
  * Este banner va en `z-50` y la cubre mientras haya una decision pendiente. Es
@@ -116,93 +123,73 @@ export function ConsentBanner() {
     track("consent_granted");
   };
 
+  /*
+    Los dos botones comparten ESTA cadena, letra por letra: es lo que garantiza
+    que rechazar pese lo mismo que aceptar. 44 px de alto en el telefono, que es
+    el minimo para el dedo, y 36 px con raton.
+  */
+  const boton =
+    "min-h-touch flex-1 rounded-md border border-border bg-background px-4 text-label font-medium " +
+    "text-foreground transition-colors duration-200 hover:border-foreground/40 " +
+    "max-sm:rounded-full sm:min-h-[36px] motion-reduce:transition-none";
+
   return (
     <div
       ref={panel}
       tabIndex={-1}
       role="dialog"
-      aria-labelledby="consent-title"
+      aria-label={t.title}
       aria-describedby="consent-body"
-      className="consent-banner theme-dark fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background/95 outline-none backdrop-blur-xl"
+      className="consent-banner theme-light fixed inset-x-3 bottom-3 z-50 animate-slide-in rounded-lg border border-border bg-card shadow-[0_1px_2px_rgb(14_15_12_/_6%),0_12px_32px_rgb(14_15_12_/_14%)] outline-none motion-reduce:animate-none sm:inset-x-auto sm:bottom-6 sm:left-6 sm:w-[380px]"
     >
-      <div className="shell py-5">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
-          <div className="max-w-measure">
-            <p id="consent-title" className="mb-1 text-label font-medium text-foreground">
-              {t.title}
-            </p>
-            {/*
-              PRIMERA CAPA A NIVEL DE FINALIDAD - 02/09/2026, decision de Jaime.
+      {/*
+        EL RELLENO VA EN ESTA CAJA, NO EN LA DE FUERA. La de fuera lleva
+        `theme-light` y es hermana de otro bloque `theme-light`, y la regla que
+        junta dos secciones del mismo tema (`.theme-light + .theme-light` en
+        index.css) le pone `padding-top: 0`. El texto quedaba pegado al borde.
+      */}
+      <div className="p-4">
+      {/*
+        PRIMERA CAPA A NIVEL DE FINALIDAD - 02/09/2026, decision de Jaime, y
+        acortada el 22/12/2026 al pasar a tarjeta.
 
-              Este texto ha bajado dos escalones en el mismo dia y conviene que
-              quede escrito por que, para que dentro de un mes no parezca que se
-              recorto por descuido.
+        Dice lo que la guia de la AEPD pide de la primera capa: quien pone las
+        cookies (propias y de terceros), para que (medir el uso), que no se
+        instalan sin un si, las dos respuestas y el enlace a la segunda capa. La
+        grabacion del recorrido es una TECNICA dentro de esa finalidad, no una
+        finalidad distinta, asi que vive en la politica de cookies, que la
+        describe entera en su apartado 3 y la anuncia ya en su entradilla.
 
-              Empezo contando el tratamiento entero: quien mide, donde se aloja,
-              que se graba y con que mascaras. Cuatro lineas en un movil que se
-              leian como una confesion. Se recorto a finalidad mas grabacion, y
-              Jaime siguio viendolo "demasiado claro y raro".
+        SE ADVIRTIO, y la advertencia sigue en pie: al quedarse en la finalidad,
+        TODO el peso recae en que la segunda capa este a un clic y sea explicita.
+        Si algun dia se toca el enlace de abajo, o la politica de cookies deja de
+        hablar claro de la grabacion en su primer parrafo, este aviso se queda
+        corto y hay que volver a subir el detalle aqui.
 
-              Ahora se queda en la FINALIDAD, que es lo que la guia de la AEPD
-              pide de la primera capa: quien pone las cookies (propias y de
-              terceros), para que (medir el uso), las dos respuestas, y el enlace
-              a la segunda capa. La grabacion del recorrido es una TECNICA dentro
-              de esa finalidad, no una finalidad distinta, asi que vive en la
-              politica de cookies, que la describe entera en su apartado 3 y la
-              anuncia ya en su entradilla.
+        LO QUE NO SE PUEDE HACER, y se planteo: juntar esto con unos terminos y
+        condiciones. El consentimiento tiene que ser especifico (art. 4.11 del
+        RGPD); un boton que acepta dos cosas a la vez no vale para ninguna.
+      */}
+      <p id="consent-body" className="text-[13px] font-normal leading-[19px] text-text-secondary">
+        {t.body}{" "}
+        <a
+          href={legal.cookies}
+          /* `whitespace-nowrap`: sin esto el enlace se parte y deja "de
+             cookies" solo en una segunda linea. Que salte entero. */
+          className="whitespace-nowrap text-foreground underline underline-offset-4"
+        >
+          {t.policy}
+        </a>
+      </p>
 
-              SE ADVIRTIO, y la advertencia sigue en pie: nombrar la grabacion
-              aqui era la opcion mas defendible, porque nadie discute un banner
-              que dice lo que hace. Al bajar a finalidad, TODO el peso recae en
-              que la segunda capa este a un clic y sea explicita. Si algun dia se
-              toca el enlace de abajo, o la politica de cookies deja de hablar
-              claro de la grabacion en su primer parrafo, este banner se queda
-              corto y hay que volver a subir el detalle aqui.
-
-              LO QUE NO SE PUEDE HACER, y se planteo: juntar esto con unos
-              terminos y condiciones. El consentimiento tiene que ser especifico
-              (art. 4.11 del RGPD); un boton que acepta dos cosas a la vez no
-              vale para ninguna. Ademas esta web no tiene terminos que aceptar:
-              es informativa, no un servicio contratable.
-            */}
-            <p id="consent-body" className="text-caption text-text-secondary">
-              {t.body}{" "}
-              <a
-                href={legal.cookies}
-                /* `whitespace-nowrap`: sin esto el enlace se parte y deja "de
-                   cookies" solo en una segunda linea. Que salte entero. */
-                className="whitespace-nowrap text-accent-ink underline underline-offset-4"
-              >
-                {t.policy}
-              </a>
-              .
-            </p>
-          </div>
-
-          {/*
-            `shrink-0` y el ancho fijo en escritorio: los dos botones tienen que
-            verse igual de grandes pase lo que pase con el texto de al lado. En
-            movil ocupan media fila cada uno, o sea tambien iguales.
-          */}
-          <div className="flex shrink-0 gap-3">
-            <Button
-              type="button"
-              variant="secondary"
-              onClick={() => setConsent("denied")}
-              className="flex-1 lg:w-36 lg:flex-none"
-            >
-              {t.reject}
-            </Button>
-            <Button
-              type="button"
-              variant="secondary"
-              onClick={accept}
-              className="flex-1 lg:w-36 lg:flex-none"
-            >
-              {t.accept}
-            </Button>
-          </div>
-        </div>
+      <div className="mt-3 flex gap-2">
+        <button type="button" onClick={() => setConsent("denied")} className={boton}>
+          {t.reject}
+        </button>
+        <button type="button" onClick={accept} className={boton}>
+          {t.accept}
+        </button>
+      </div>
       </div>
     </div>
   );
