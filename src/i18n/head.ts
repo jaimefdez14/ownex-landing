@@ -30,7 +30,7 @@ export const HEAD: Localized<HeadMeta> = {
     ogTitle: "Convierte a tu comunidad en inversores | Ownex",
     ogDescription:
       "Financia tu empresa con tu comunidad y ofrece a cada inversor ventajas de tu marca. Emisión y gestión de inversores en una sola plataforma.",
-    ogImage: "/og-image.png?v=2026-12-21",
+    ogImage: "/og-image.png?v=2026-12-23",
     ogImageAlt: "Ownex. Convierte a tu comunidad en inversores.",
   },
   en: {
@@ -40,7 +40,7 @@ export const HEAD: Localized<HeadMeta> = {
     ogTitle: "Turn your community into investors | Ownex",
     ogDescription:
       "Raise funding from your community and give every investor perks from your brand. Issuance and investor management in one platform.",
-    ogImage: "/og-image-en.png?v=2026-12-21",
+    ogImage: "/og-image-en.png?v=2026-12-23",
     ogImageAlt: "Ownex. Turn your community into investors.",
   },
 };
