@@ -4,6 +4,7 @@ import { DotField } from "./DotField";
 import { CapTableAnimation } from "./CapTableAnimation";
 import { RotatingWord } from "./RotatingWord";
 import { HeroPanelMockup, HeroRoundCard } from "./ProductMockups";
+import { HeroStage } from "./HeroStage";
 import { track } from "../lib/analytics";
 import { useCopy, type Localized } from "../i18n/locale";
 
@@ -352,12 +353,9 @@ export function HeroSection() {
               franja `HeroLiveStrip`, que contaba lo mismo en pequeno. Desde `lg` el
               panel sigue en su columna de la derecha.
             */}
-            <div
-              className="hero-in mb-7 hidden sm:block lg:hidden"
-              style={{ "--seq": "140ms" } as React.CSSProperties}
-            >
+            <HeroStage className="mb-7 hidden sm:block lg:hidden">
               <HeroPanelMockup />
-            </div>
+            </HeroStage>
             <div
               className="hero-in flex flex-wrap justify-center gap-[10px] sm:justify-start sm:gap-3"
               style={{ "--seq": "160ms" } as React.CSSProperties}
@@ -492,19 +490,12 @@ export function HeroSection() {
             primera pantalla, lo que importa es el titular, la promesa y los dos
             botones, y eso es justo lo que se recupera al quitarlo.
           */}
-          <div
-            className="hidden hero-in-panel lg:block lg:self-center"
-            style={{ "--seq": "140ms" } as React.CSSProperties}
-          >
-            {/*
-              Dos divs y no uno: `.figure-drift` ya usa la propiedad `animation`
-              de este elemento para el paralaje, y la entrada necesita la suya.
-              El envoltorio de fuera entra; el de dentro deriva con el scroll.
-            */}
-            <div className="figure-drift draw-on defer-paint-hero">
+          {/* El halo verde y el movimiento del panel viven en `HeroStage` (24/12/2026). */}
+          <HeroStage className="hidden lg:block lg:self-center">
+            <div className="draw-on defer-paint-hero">
               <HeroPanelMockup />
             </div>
-          </div>
+          </HeroStage>
 
           {/*
             LA FRANJA VIVA, SOLO HASTA `lg` - 29/08/2026. El porqué está en

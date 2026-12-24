@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Banknote, FileText, Gift, LayoutGrid, MessageSquare, Users } from "lucide-react";
 import { AnimatedNumber } from "./ui/AnimatedNumber";
+import { OwnexMark } from "./OwnexLogo";
 import { useLiveRound } from "../lib/useLiveRound";
 import { useCopy } from "../i18n/locale";
 import { useFormat } from "../i18n/format";
@@ -223,13 +224,14 @@ export function BrowserFrame({
   label,
   children,
   rail,
-  railInitial = "O",
+  railInitial,
   flush = false,
 }: {
   label: string;
   children: ReactNode;
   /** Índice del icono activo del rail; sin él, no hay rail. */
   rail?: number;
+  /** Inicial de la marca del emisor; sin ella, el rail lleva la C de Ownex. */
   railInitial?: string;
   flush?: boolean;
 }) {
@@ -286,7 +288,7 @@ export function BrowserFrame({
           {rail !== undefined && (
             <div className="hidden w-10 shrink-0 flex-col items-center gap-1 border-r border-mockup-line py-3 xl:flex">
               <span className="mb-2 flex h-[22px] w-[22px] items-center justify-center rounded-[4px] bg-mockup-ink text-[10px] font-semibold text-mockup-surface">
-                {railInitial}
+                {railInitial ?? <OwnexMark className="h-4 w-4" />}
               </span>
               {RAIL.map((Icon, i) => (
                 <span

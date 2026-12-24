@@ -2,6 +2,7 @@ import { useState } from "react";
 import { BadgeCheck, Banknote, Building2, Check, Fingerprint, Landmark, Network, Scale, ShieldCheck, ScrollText, Store, Users } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Reveal } from "./ui/Reveal";
+import { OwnexLogo, OwnexMark, OwnexWordmark } from "./OwnexLogo";
 import { useCopy } from "../i18n/locale";
 
 /**
@@ -387,7 +388,7 @@ export function EcosystemSection() {
               return (
                 isCenter ? (
                   /* Nodo de Ownex con imagen de marca (20/12/2026): pastilla verde profundo,
-                     logotipo con el punto en esmeralda y un halo que late despacio. */
+                     el logo en su version inversa y un halo que late despacio. */
                   <button
                     key={id}
                     type="button"
@@ -401,9 +402,7 @@ export function EcosystemSection() {
                   >
                     <span aria-hidden="true" className="hub-halo pointer-events-none absolute -inset-3 rounded-full border border-emerald-400/40" />
                     <span aria-hidden="true" className="hub-halo hub-halo-2 pointer-events-none absolute -inset-6 rounded-full border border-emerald-400/20" />
-                    <span className="relative text-[20px] font-medium tracking-[-0.03em]">
-                      Ownex<span className="text-emerald-300">.</span>
-                    </span>
+                    <OwnexLogo className="relative h-[20px] w-auto text-[#F4F5F1]" />
                   </button>
                 ) : (
                 <button
@@ -517,9 +516,8 @@ export function EcosystemSection() {
                     }`}
                   >
                     {isCenter ? (
-                      <span className="relative text-[15px] font-medium tracking-[-0.03em] text-white">
-                        Ownex<span className="text-emerald-300">.</span>
-                      </span>
+                      /* En 72 px no cabe el logo (minimo de 96), asi que va el nombre solo. */
+                      <OwnexWordmark className="relative h-auto w-[50px] text-[#F4F5F1]" />
                     ) : (
                       <Icon aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={1.75} />
                     )}
@@ -573,11 +571,22 @@ export function EcosystemSection() {
                       isOwnex ? "bg-white/15 text-white" : "bg-accent-soft text-on-accent-soft"
                     }`}
                   >
-                    <PanelIcon aria-hidden="true" size={22} strokeWidth={1.75} />
+                    {isOwnex ? (
+                      <OwnexMark className="h-7 w-7 text-[#F4F5F1]" />
+                    ) : (
+                      <PanelIcon aria-hidden="true" size={22} strokeWidth={1.75} />
+                    )}
                   </span>
                   <span className="min-w-0">
                     <span className={`block text-micro uppercase ${isOwnex ? "" : "text-accent-ink"}`} style={isOwnex ? { color: "#A7F3D0" } : undefined}>{node.short}</span>
-                    <span className={`block text-headline ${isOwnex ? "text-white" : "text-foreground"}`}>{node.name}</span>
+                    {isOwnex ? (
+                      <span className="flex h-9 items-center">
+                        <OwnexWordmark className="h-[22px] w-auto text-[#F4F5F1]" />
+                        <span className="sr-only">{node.name}</span>
+                      </span>
+                    ) : (
+                      <span className="block text-headline text-foreground">{node.name}</span>
+                    )}
                   </span>
                 </div>
                 <p className={`relative text-body ${isOwnex ? "text-white/80" : "text-text-secondary"}`}>{node.does}</p>

@@ -2697,6 +2697,68 @@ html.js .reveal.is-visible .case-bar { transform: scaleX(1); }
   }
 }
 
+/*
+  HALO DE LA PORTADA DESDE TABLETA - 24/12/2026 (`HeroStage.tsx`).
+
+  Dos focos que derivan a ritmos distintos (19 y 27 s), para que la luz no repita
+  nunca el mismo dibujo. Solo se anima `transform`, sin `filter: blur`: el
+  degradado ya es difuso y el desenfoque obligaria a rasterizar la capa entera.
+*/
+.halo-foco {
+  position: absolute;
+  border-radius: 9999px;
+}
+.halo-foco-1 {
+  inset: -28% -42%;
+  background: radial-gradient(closest-side, rgb(16 185 129 / 40%), rgb(16 185 129 / 17%) 55%, rgb(16 185 129 / 0%));
+}
+.halo-foco-2 {
+  inset: 12% -34% -34% 24%;
+  background: radial-gradient(closest-side, rgb(110 231 183 / 42%), rgb(110 231 183 / 15%) 55%, rgb(110 231 183 / 0%));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* La luz se enciende a la vez que entra el panel, no antes. */
+  .halo-entra { animation: halo-entra 900ms ease-out 140ms both; }
+  .halo-foco-1 { animation: halo-deriva-1 19s ease-in-out infinite alternate; }
+  .halo-foco-2 { animation: halo-deriva-2 27s ease-in-out infinite alternate; }
+}
+
+@keyframes halo-entra {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes halo-deriva-1 {
+  0%   { transform: translate3d(-4%, -3%, 0) scale(0.96); }
+  50%  { transform: translate3d(3%, 2%, 0) scale(1.06); }
+  100% { transform: translate3d(5%, -4%, 0) scale(1); }
+}
+@keyframes halo-deriva-2 {
+  0%   { transform: translate3d(8%, 4%, 0) scale(1); }
+  50%  { transform: translate3d(-22%, -10%, 0) scale(1.14); }
+  100% { transform: translate3d(-34%, -34%, 0) scale(0.94); }
+}
+
+@supports (animation-timeline: view()) {
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .fx-panel {
+      transform-origin: center top;
+      animation: fx-panel linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 640px;
+    }
+    .fx-halo-panel {
+      animation: fx-halo linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 900px;
+    }
+  }
+}
+
+@keyframes fx-panel {
+  50%  { opacity: 1; }
+  100% { transform: translateY(72px) scale(0.94); opacity: 0.3; }
+}
 @keyframes fx-halo {
   0%   { transform: translateY(0) scale(1); opacity: 1; }
   65%  { opacity: 0.75; }
