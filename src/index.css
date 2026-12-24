@@ -2776,3 +2776,120 @@ html.js .reveal.is-visible .case-bar { transform: scaleX(1); }
   from { transform: translateY(72px); }
   to   { transform: none; }
 }
+
+/* ============================================================================
+   FORMAS DE FINANCIARSE - 24/12/2026 (`FundingOptions.tsx`)
+
+   Tres tarjetas al pie de la portada. En telefono, una debajo de otra; en
+   tableta, dibujo a la izquierda y texto a la derecha; desde 1024px, tres
+   columnas. El estado de partida de la animacion solo existe con
+   `data-stage="before"`, que lo pone el JavaScript.
+   ========================================================================= */
+.fund { --fund-green: #047857; --fund-deep: #065f46; --fund-soft: #5b615a; color: #0e0f0c; text-align: left; }
+.fund-title { font-size: 20px; line-height: 26px; font-weight: 500; letter-spacing: -0.02em; }
+.fund-subtitle { margin: 2px 0 14px; font-size: 15px; line-height: 22px; font-weight: 300; color: var(--fund-soft); }
+.fund-grid { display: grid; gap: 12px; }
+.fund-card {
+  overflow: hidden;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(14 15 12 / 0.05), 0 18px 40px -20px rgb(14 15 12 / 0.18);
+}
+.fund-figure {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 158px;
+  padding: 0 24px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #e3f0e8, #f1f6f1);
+  font-size: 13px;
+  line-height: 18px;
+}
+.fund-text { padding: 16px 20px 20px; }
+.fund-text h3 { font-size: 20px; line-height: 26px; font-weight: 500; letter-spacing: -0.025em; }
+.fund-lead { margin-top: 4px; font-size: 15px; line-height: 20px; font-weight: 500; text-wrap: balance; }
+.fund-desc { margin-top: 4px; font-size: 14px; line-height: 20px; font-weight: 300; color: #454745; text-wrap: pretty; }
+
+.fund-obj { position: relative; width: 100%; max-width: 272px; }
+.fund-paper { position: relative; border-radius: 14px 14px 0 0; background: #fff; box-shadow: 0 10px 30px rgb(6 95 70 / 0.14); }
+.fund-figure span { color: var(--fund-soft); }
+.fund-figure em { font-style: normal; font-weight: 500; }
+.fund-figure .fund-green { display: flex; align-items: center; gap: 6px; color: var(--fund-deep); }
+.fund-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.fund-line { border-top: 1px solid #e6eae5; }
+.fund-ok { width: 16px; height: 16px; flex: none; color: var(--fund-green); }
+
+.fund-share .fund-paper { padding: 12px 16px 8px; }
+.fund-share .fund-line { padding-top: 8px; margin-bottom: 5px; }
+.fund-sheet { position: absolute; height: 60px; border-radius: 14px 14px 0 0; box-shadow: 0 10px 30px rgb(6 95 70 / 0.14); }
+.fund-sheet-1 { inset: -10px 12px auto; background: #f7faf7; }
+.fund-sheet-2 { inset: -20px 26px auto; background: #ecf3ed; }
+.fund-mark { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 8px; background: #0e0f0c; color: #fff; font-size: 11px; font-weight: 500; }
+.fund-amount { display: block; margin: 4px 0 8px; font-size: 20px; line-height: 24px; font-weight: 500; letter-spacing: -0.03em; }
+
+.fund-calendar { max-width: 280px; padding: 2px 16px 4px; }
+.fund-year { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid #eef1ed; }
+.fund-year:first-child { border-top: 0; }
+.fund-year span,
+.fund-year em { white-space: nowrap; }
+.fund-year em { margin-left: auto; }
+.fund-pending { width: 16px; height: 16px; flex: none; border-radius: 9999px; border: 2px solid #c4ccc3; }
+
+.fund-dial { padding: 10px 16px 6px; text-align: center; }
+.fund-dial svg { display: block; width: 136px; height: auto; margin: 0 auto 4px; overflow: visible; }
+.fund-dial .fund-line { padding-top: 7px; margin-bottom: 3px; }
+.fund-tick { stroke: #d3dad2; }
+.fund-tick-on { stroke: var(--fund-green); }
+.fund-tick-target { stroke: #0e0f0c; }
+.fund-dial-value { fill: #0e0f0c; }
+.fund-dial-note { fill: var(--fund-soft); }
+
+/* En telefono el calendario ensena los dos primeros anos y el ultimo. */
+@media (max-width: 639px) {
+  .fund-year:nth-child(3),
+  .fund-year:nth-child(4) { display: none; }
+}
+/* A 320px los dos botones de la portada ensanchan su columna; las tarjetas no la siguen. */
+@media (max-width: 359px) {
+  .fund { max-width: calc(100vw - 30px); }
+}
+
+@media (min-width: 640px) {
+  .fund-title { font-size: 24px; line-height: 30px; }
+  .fund-subtitle { margin: 4px 0 20px; font-size: 16px; line-height: 24px; }
+  .fund-card { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); align-items: center; }
+  .fund-figure { height: 248px; }
+  .fund-text { padding: 24px 28px 30px; }
+  .fund-text h3 { font-size: 24px; line-height: 30px; }
+  .fund-lead { margin-top: 8px; font-size: 16px; line-height: 22px; }
+  .fund-desc { margin-top: 6px; font-size: 15px; line-height: 22px; }
+  .fund-share .fund-paper { padding: 18px 18px 22px; }
+  .fund-share .fund-line { padding-top: 11px; margin-bottom: 9px; }
+  .fund-amount { margin: 18px 0 16px; font-size: 28px; line-height: 34px; }
+  .fund-calendar { padding: 8px 18px 10px; }
+  .fund-year { font-size: 14px; line-height: 20px; }
+  .fund-dial { padding: 16px 18px 12px; }
+  .fund-dial svg { width: 208px; margin: 6px auto 10px; }
+  .fund-dial .fund-line { padding-top: 11px; margin-bottom: 9px; }
+}
+
+@media (min-width: 1024px) {
+  .fund-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .fund-card { display: block; }
+}
+/* Entre 1024 y 1199px la columna no llega a 300px y el quinto ano no cabia en una linea. */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .fund-figure { padding: 0 16px; }
+  .fund-calendar { padding-inline: 14px; }
+  .fund-year { gap: 6px; font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fund[data-stage="before"] .fund-obj { transform: translateY(36px); }
+  .fund[data-stage="before"] .fund-ok { transform: scale(0); }
+  .fund[data-stage="play"] .fund-obj { transition: transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .fund[data-stage="play"] .fund-ok { transition: transform 350ms cubic-bezier(0.3, 1.6, 0.6, 1) 800ms; }
+  .fund[data-stage="play"] .fund-year:nth-child(2) .fund-ok { transition-delay: 1200ms; }
+  .fund-tick { transition: stroke 300ms ease calc(var(--k, 0) * 14ms); }
+}

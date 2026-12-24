@@ -1,12 +1,13 @@
-import { ArrowDown, ArrowRight, Banknote, Info, Layers, PieChart } from "lucide-react";
+import { ArrowDown, ArrowRight, Info } from "lucide-react";
 import { ButtonLink } from "./ui/Button";
 import { DotField } from "./DotField";
 import { CapTableAnimation } from "./CapTableAnimation";
+import { FundingOptions } from "./FundingOptions";
 import { RotatingWord } from "./RotatingWord";
 import { HeroPanelMockup, HeroRoundCard } from "./ProductMockups";
 import { HeroStage } from "./HeroStage";
 import { track } from "../lib/analytics";
-import { useCopy, type Localized } from "../i18n/locale";
+import { useCopy } from "../i18n/locale";
 
 /**
  * Hero (v2).
@@ -38,47 +39,6 @@ import { useCopy, type Localized } from "../i18n/locale";
  *    de monedas por el tono que se busca.
  */
 
-/*
-  LAS TRES TARJETAS, A LA MITAD - 29/08/2026.
-
-  Sumaban unas 90 palabras de cuerpo compitiendo con el titular DENTRO de la
-  primera pantalla. Tres párrafos de tres líneas, en gris, del mismo tamaño entre
-  sí y sin jerarquía entre ellos: en un sitio donde se decide en cinco segundos,
-  90 palabras no se leen, se saltan, y de paso empujan hacia abajo lo único que
-  sí se lee (el titular, la promesa y los botones).
-
-  Ahora cada una dice UNA cosa en una línea. No se ha perdido ningún hecho: los
-  dos que solo vivían aquí (el LTV y el CAC) siguen dichos, y "una sola línea en
-  el cap table" lo repiten la banda de cifras de debajo y la fila de confianza de
-  arriba. Lo que se ha ido es el relleno que los envolvía.
-*/
-/*
-  LA VERSION INGLESA - 16/09/2026. Las tres fichas conservan la FORMA que se peleo
-  aqui en espanol (una linea por ficha, causa y despues efecto separados por dos
-  puntos) porque esa forma es lo que hace que las tres se lean como un juego y no como
-  tres parrafos: el ingles traduce la frase, no la estructura.
-*/
-/*
-  TIPOS DE INSTRUMENTO - WEB NUEVA, 13/12/2026 (peticion de Fernando). Sustituyen
-  a "financiacion / fidelizacion / crecimiento": que se entienda de un vistazo que
-  hay varias formas de emitir. Antes vivia aqui la redaccion de Jaime del 31/08.
-*/
-const valuePropsCopy: Localized<{ label: string; title: string; desc: string }[]> = {
-  es: [
-    { label: "Acciones", title: "Socios con plenos derechos económicos", desc: "Acciones emitidas conforme a la Ley\u00a06/2023 en España e inscritas a nombre de cada titular." },
-    { label: "Deuda", title: "Financiación sin ceder capital", desc: "Préstamos u obligaciones con una rentabilidad fija para el inversor." },
-    { label: "Instrumentos híbridos", title: "Estructuras a medida", desc: "Remuneración variable según los objetivos que se fijen." },
-  ],
-  en: [
-    { label: "Equity", title: "Shareholders with full economic rights", desc: "Shares issued under Spain's Law\u00a06/2023 and recorded in each holder's name." },
-    { label: "Debt", title: "Funding without giving up equity", desc: "Loans or bonds with a fixed return for the investor." },
-    { label: "Hybrid instruments", title: "Tailored structures", desc: "Variable returns linked to the goals you set." },
-  ],
-};
-
-/* Los iconos no son copy: van por posicion, los mismos en los dos idiomas. */
-const valuePropIcons = [PieChart, Banknote, Layers];
-
 const COPY = {
   es: {
     eyebrow: "Levanta capital de miles de inversores",
@@ -91,7 +51,6 @@ const COPY = {
     lede: "Financia tu empresa con tu comunidad y ofrece a cada inversor ventajas exclusivas de tu marca. Ownex aporta la plataforma y coordina el proceso de principio a fin.",
     primary: "Contactar",
     secondary: "Ver cómo funciona",
-    cards: "Cómo puedes emitir",
     disclaimer: "Ownex no presta servicios financieros ni servicios de inversión.",
   },
   en: {
@@ -109,14 +68,12 @@ const COPY = {
     lede: "Fund your company with your community and give every investor exclusive perks from your brand. Ownex provides the platform and coordinates the process from start to finish.",
     primary: "Contact us",
     secondary: "See how it works",
-    cards: "How you can issue",
     disclaimer: "Ownex does not provide financial services or investment services.",
   },
 };
 
 export function HeroSection() {
   const t = useCopy(COPY);
-  const valueProps = useCopy(valuePropsCopy);
 
   return (
     <section
@@ -511,103 +468,13 @@ export function HeroSection() {
           */}
 
 
-          {/*
-            LAS TRES TARJETAS SE DESLIZAN EN TELEFONO - 31/08/2026, a peticion de
-            Jaime ("el hero en movil no me gusta": largo, tarjetas de mas, soso y
-            mal escalonado).
-
-            Medido a 375x812 antes de tocarlo: el hero medía 1253px, o sea 1,54
-            pantallas, y 537 de esos 1253 eran ESTAS TRES TARJETAS apiladas -- el
-            43 % del hero, mas que el titular, la entradilla y los dos botones
-            juntos. Con el hero desbordado, el `min-h-screen justify-center` de la
-            seccion no centraba nada: no habia hueco que repartir.
-
-            En horizontal las tres ocupan el alto de UNA (unos 200px en vez de
-            537), y la segunda asoma por el borde derecho, que es la senal de que
-            hay mas. Es exactamente el patron que Jaime ya pidio el 29/08 para los
-            articulos de Recursos ("no pueden estar apiladas verticalmente"), con
-            sus mismas medidas: 82 % del ancho, `snap-x` para que cada
-            deslizamiento pare en una tarjeta entera, y la tira bleedea a los
-            bordes (`-mx-4 px-4`, que es justo el relleno de `.shell` en telefono,
-            no los `-mx-5` de Recursos).
-
-            Desde `sm` no cambia nada: vuelve la retícula de tres columnas.
-
-            `pointer-events-auto` es obligatorio aqui y no un adorno. El bloque de
-            contenido del hero va con `pointer-events-none` para que el raton pueda
-            ATRAVESARLO hasta el `mousemove` de la retícula de puntos (ver arriba),
-            y una tira que no recibe eventos no se puede arrastrar. Se devuelve
-            solo por debajo de `sm`, donde vive el carrusel: alli no hay cursor que
-            mover, asi que la retícula no pierde nada. Desde `sm` se vuelve a
-            `none` y el escritorio queda igual que antes.
-          */}
-          {/*
-            `tabIndex` Y `aria-label` NO SON OPCIONALES EN ESTA TIRA, y es la
-            diferencia con el carrusel de Recursos, del que por lo demas se copia
-            todo.
-
-            Alli cada tarjeta contiene un enlace, asi que el tabulador entra en la
-            tarjeta 2 y el navegador la trae a la vista solo: la tira es operable
-            con teclado de forma gratuita. Aqui las tarjetas no llevan ningun
-            elemento interactivo dentro, asi que sin esto el tabulador salta por
-            encima de la tira entera y las tarjetas 2 y 3 quedan INALCANZABLES para
-            quien navega con teclado -- contenido escondido detras de un gesto que
-            solo existe con el dedo, o sea un 2.1.1 en toda regla.
-
-            Con `tabIndex={0}` la tira recibe foco y las flechas la desplazan, que
-            es el comportamiento nativo de cualquier contenedor con scroll. El
-            anillo de foco lo pone la regla global `:focus-visible`.
-
-            Desde `sm` la tira deja de tener scroll y el foco sobra, pero se queda:
-            quitarlo pide JavaScript midiendo el ancho, y una parada de tabulador
-            de mas al final del hero cuesta menos que esa maquinaria.
-          */}
           {/* 20/12/2026: el cap table animado sustituye a la curva de crecimiento. */}
           <div className="mt-10 lg:col-span-2 lg:mb-4 lg:mt-0">
             <CapTableAnimation />
           </div>
 
-          <ul
-            tabIndex={0}
-            aria-label={t.cards}
-            className="pointer-events-auto -mx-4 flex snap-x gap-3 overflow-x-auto scroll-px-4 px-4 pb-1 [-ms-overflow-style:none] [scrollbar-width:none] sm:pointer-events-none sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0 lg:relative lg:z-10 lg:col-span-2 [&::-webkit-scrollbar]:hidden"
-          >
-            {valueProps.map(({ label, title, desc }, index) => {
-              const Icon = valuePropIcons[index];
-              return (
-              <li
-                key={label}
-                className="glass-card glass-card-ambient w-[82%] shrink-0 snap-start p-4 sm:w-auto sm:shrink"
-              >
-                <div className="mb-4 flex items-center gap-3">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-accent-soft">
-                    <Icon aria-hidden="true" size={14} className="text-accent-ink" />
-                  </span>
-                  <span className="text-micro uppercase text-text-tertiary">{label}</span>
-                </div>
-                {/*
-                  EL TITULO ERA MAS PEQUENO QUE SU PROPIA DESCRIPCION - 31/08/2026.
-
-                  `text-label` son 13px y `text-caption-lg` son 14px: en telefono la
-                  descripcion se pintaba UN PIXEL MAS GRANDE que el titulo que la
-                  encabeza. Solo lo salvaba el peso (500 contra 300), y eso no basta:
-                  la tarjeta se leia como un parrafo con una linea en negrita encima,
-                  que es justo la falta de jerarquia que se noto de un vistazo.
-
-                  Desde `sm` no pasaba: alli la descripcion baja a `text-caption`
-                  (12px) y el orden se restablece solo. Asi que el arreglo va donde
-                  esta el fallo -- solo por debajo de `sm` -- y sube el titulo a
-                  `text-title` (20px/500), que en una tarjeta de 82 % de ancho es el
-                  escalon que la convierte en una tarjeta de verdad y no en un aviso.
-                */}
-                <p className="mb-2 text-title leading-tight text-foreground sm:text-label sm:leading-snug">
-                  {title}
-                </p>
-                <p className="text-caption-lg text-text-secondary sm:text-caption">{desc}</p>
-              </li>
-              );
-            })}
-          </ul>
+          {/* 24/12/2026: acciones, deuda e hibridos, con lo que recibe el inversor en cada caso. */}
+          <FundingOptions className="lg:relative lg:z-10 lg:col-span-2" />
           </div>
         </div>
       </div>
