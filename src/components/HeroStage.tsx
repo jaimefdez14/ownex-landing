@@ -8,7 +8,7 @@ import { cn } from "../lib/cn";
  * luz a tamano de escritorio, con tres movimientos:
  *
  *  1. Dos focos que derivan despacio, solo con CSS (`.halo-foco`).
- *  2. El halo se acerca al cursor con inercia y el panel se inclina hasta 2 grados.
+ *  2. El halo se acerca al cursor con inercia, sin bajar nunca del panel, y el panel se inclina hasta 2 grados.
  *  3. Al bajar, el panel se queda enganchado un instante y se apaga (`.fx-panel`).
  *
  * El halo va FUERA del bloque que entra con `hero-in-panel` y con `z` negativo: una
@@ -19,7 +19,7 @@ import { cn } from "../lib/cn";
  * halo quieto. El bucle se para solo en cuanto alcanza al cursor.
  */
 
-const HALO_SHIFT = 44;
+const HALO_SHIFT = 24;
 const MAX_TILT = 2;
 
 export function HeroStage({ children, className, seq = "140ms" }: { children: ReactNode; className?: string; seq?: string }) {
@@ -46,7 +46,7 @@ export function HeroStage({ children, className, seq = "140ms" }: { children: Re
         now.x = target.x;
         now.y = target.y;
       }
-      halo.style.transform = `translate3d(${now.x * HALO_SHIFT}px, ${now.y * HALO_SHIFT}px, 0)`;
+      halo.style.transform = `translate3d(${now.x * HALO_SHIFT}px, ${Math.min(now.y, 0) * HALO_SHIFT}px, 0)`;
       tilt.style.transform =
         now.x === 0 && now.y === 0
           ? ""

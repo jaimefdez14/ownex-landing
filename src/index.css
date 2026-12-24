@@ -2709,12 +2709,12 @@ html.js .reveal.is-visible .case-bar { transform: scaleX(1); }
   border-radius: 9999px;
 }
 .halo-foco-1 {
-  inset: -28% -42%;
-  background: radial-gradient(closest-side, rgb(16 185 129 / 40%), rgb(16 185 129 / 17%) 55%, rgb(16 185 129 / 0%));
+  inset: -15% -23% 4%;
+  background: radial-gradient(closest-side, rgb(16 185 129 / 40%), rgb(16 185 129 / 22%) 62%, rgb(16 185 129 / 0%));
 }
 .halo-foco-2 {
-  inset: 12% -34% -34% 24%;
-  background: radial-gradient(closest-side, rgb(110 231 183 / 42%), rgb(110 231 183 / 15%) 55%, rgb(110 231 183 / 0%));
+  inset: 14% -20% 6% 40%;
+  background: radial-gradient(closest-side, rgb(110 231 183 / 42%), rgb(110 231 183 / 20%) 60%, rgb(110 231 183 / 0%));
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -2728,15 +2728,16 @@ html.js .reveal.is-visible .case-bar { transform: scaleX(1); }
   from { opacity: 0; }
   to   { opacity: 1; }
 }
+/* La deriva va hacia los lados y hacia arriba. La luz nunca baja del panel. */
 @keyframes halo-deriva-1 {
-  0%   { transform: translate3d(-4%, -3%, 0) scale(0.96); }
-  50%  { transform: translate3d(3%, 2%, 0) scale(1.06); }
-  100% { transform: translate3d(5%, -4%, 0) scale(1); }
+  0%   { transform: translate3d(-3%, 0, 0) scale(0.96); }
+  50%  { transform: translate3d(2%, -2%, 0) scale(1.03); }
+  100% { transform: translate3d(4%, -3%, 0) scale(1); }
 }
 @keyframes halo-deriva-2 {
-  0%   { transform: translate3d(8%, 4%, 0) scale(1); }
-  50%  { transform: translate3d(-22%, -10%, 0) scale(1.14); }
-  100% { transform: translate3d(-34%, -34%, 0) scale(0.94); }
+  0%   { transform: translate3d(4%, 0, 0) scale(1); }
+  50%  { transform: translate3d(-24%, -12%, 0) scale(1.06); }
+  100% { transform: translate3d(-50%, -26%, 0) scale(0.96); }
 }
 
 @supports (animation-timeline: view()) {
@@ -2747,14 +2748,18 @@ html.js .reveal.is-visible .case-bar { transform: scaleX(1); }
       animation-timeline: scroll(root block);
       animation-range: 0px 640px;
     }
+    /* Al bajar solo se apaga, sin desplazarse como el del telefono. */
     .fx-halo-panel {
-      animation: fx-halo linear both;
+      animation: fx-halo-panel linear both;
       animation-timeline: scroll(root block);
-      animation-range: 0px 900px;
+      animation-range: 0px 420px;
     }
   }
 }
 
+@keyframes fx-halo-panel {
+  to { opacity: 0; }
+}
 @keyframes fx-panel {
   50%  { opacity: 1; }
   100% { transform: translateY(72px) scale(0.94); opacity: 0.3; }
