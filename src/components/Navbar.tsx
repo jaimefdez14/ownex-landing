@@ -139,7 +139,7 @@ export function Navbar() {
   }, [open]);
 
   const onCta = () => {
-    track("cta_click", { location: "nav", label: "Agendar una llamada" });
+    track("cta_click", { location: "nav", label: "Contactar" });
     setOpen(false);
   };
 
@@ -160,7 +160,7 @@ export function Navbar() {
             <OwnexLogo className="h-[22px] w-auto" />
           </a>
 
-          <ul className="hidden items-center gap-7 md:flex">
+          <ul className="hidden items-center gap-7 lg:flex">
             {links.map((link) => {
               const isActive = activeSection === link.href.slice(1);
               return (
@@ -228,7 +228,7 @@ export function Navbar() {
               aria-controls="menu-movil"
               aria-label={open ? t.close : t.open}
               onClick={() => setOpen((value) => !value)}
-              className="js-only inline-flex min-h-touch w-12 items-center justify-center rounded-md text-foreground md:hidden"
+              className="js-only inline-flex min-h-touch w-12 items-center justify-center rounded-md text-foreground lg:hidden"
             >
               {open ? <X aria-hidden="true" size={20} /> : <Menu aria-hidden="true" size={20} />}
             </button>
@@ -252,7 +252,7 @@ export function Navbar() {
         id="menu-movil"
         ref={panelRef}
         hidden={!open}
-        className="theme-light fixed inset-x-0 bottom-0 top-16 z-[60] bg-background md:hidden"
+        className="theme-light fixed inset-x-0 bottom-0 top-16 z-[60] bg-background lg:hidden"
       >
         <ul className="shell flex flex-col gap-2 py-8">
           {links.map((link) => (

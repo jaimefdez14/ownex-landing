@@ -377,7 +377,8 @@ const COPY = {
 /* Etiquetas "Pronto" y "Add-on" (20/12/2026): sustituyen a los parentesis. */
 function SoonTag({ label }: { label: string }) {
   return (
-    <span className="inline-flex items-center rounded-full px-2 py-[1px] text-micro uppercase" style={{ backgroundColor: "#FEF3C7", color: "#92400E" }}>
+    <span className="inline-flex items-center gap-[6px] rounded-full bg-mockup-badge px-[9px] py-[2px] text-[12px] font-medium leading-4 text-mockup-ink">
+      <span aria-hidden="true" className="h-[6px] w-[6px] shrink-0 rounded-full bg-warning" />
       {label}
     </span>
   );
@@ -603,26 +604,22 @@ export function PricingSection({ standalone = false }: { standalone?: boolean } 
 
           <div className="theme-dark flex flex-col gap-5 bg-background p-6 text-foreground sm:p-10" aria-live="polite">
             <dl className="flex flex-col gap-5">
-              <div>
-                <div className="flex items-baseline justify-between gap-4">
-                  <dt className="text-body text-foreground">{t.emissionFee}</dt>
-                  <dd className="text-title font-medium tabular">
-                    <AnimatedNumber value={calc.emission} format={f.euros} animateOnMount={false} />
-                  </dd>
-                </div>
-                <p className="mt-1 text-caption text-text-tertiary">{t.emissionNote}</p>
+              <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4">
+                <dt className="text-body text-foreground">{t.emissionFee}</dt>
+                <dd className="text-title font-medium tabular">
+                  <AnimatedNumber value={calc.emission} format={f.euros} animateOnMount={false} />
+                </dd>
+                <dd className="col-span-2 mt-1 text-caption text-text-tertiary">{t.emissionNote}</dd>
               </div>
-              <div>
-                <div className="flex items-baseline justify-between gap-4">
-                  <dt className="text-body text-foreground">
-                    <span className="mr-1 text-text-tertiary">+</span>
-                    {t.thirdFee}
-                  </dt>
-                  <dd className="whitespace-nowrap text-title font-medium text-text-secondary tabular">
-                    {f.int(calc.third.low)} {t.to} {f.euros(calc.third.high)}
-                  </dd>
-                </div>
-                <p className="mt-1 text-caption text-text-tertiary">{t.thirdNote}</p>
+              <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4">
+                <dt className="text-body text-foreground">
+                  <span className="mr-1 text-text-tertiary">+</span>
+                  {t.thirdFee}
+                </dt>
+                <dd className="whitespace-nowrap text-title font-medium text-text-secondary tabular">
+                  {f.int(calc.third.low)} {t.to} {f.euros(calc.third.high)}
+                </dd>
+                <dd className="col-span-2 mt-1 text-caption text-text-tertiary">{t.thirdNote}</dd>
               </div>
             </dl>
             <div className="border-t border-border pt-5">
@@ -733,7 +730,7 @@ export function PricingSection({ standalone = false }: { standalone?: boolean } 
           </h3>
           <p className="mt-2 text-body text-text-secondary">{t.afterSub}</p>
         </Reveal>
-        <ul className="stagger-children -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-4 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden">
+        <ul tabIndex={0} className="stagger-children -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-4 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden">
           {PLANS.map((p, i) => {
             const c = t.plans[p.id];
             const star = p.id === "plus";
@@ -816,7 +813,7 @@ export function PricingSection({ standalone = false }: { standalone?: boolean } 
               {t.compareOpen}
               <ChevronDown aria-hidden="true" size={16} className="shrink-0 transition-transform duration-200 group-open:rotate-180" />
             </summary>
-            <div className="overflow-x-auto border-t border-border">
+            <div tabIndex={0} role="region" aria-label={t.compareOpen} className="overflow-x-auto border-t border-border">
               <table className="w-full min-w-[520px] border-collapse text-left">
                 <thead>
                   <tr className="text-micro uppercase text-text-tertiary">

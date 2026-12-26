@@ -48,6 +48,8 @@ export type AnalyticsEvent =
   | "form_submit_success"
   | "form_submit_error"
   | "calendar_click"
+  /* Alta en las comunicaciones por email (26/12/2026). */
+  | "subscribe_success"
   | "calculator_interaction"
   /* Atajo de la calculadora para salir del estado de cobertura insuficiente. */
   | "calculator_shortcut"

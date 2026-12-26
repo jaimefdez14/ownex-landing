@@ -443,11 +443,13 @@ function AvatarStack({
 }
 
 /** Punto verde con pulso: el estado "esto está pasando ahora". */
-function LivePulse() {
+export function LivePulse({ onInk = false }: { onInk?: boolean } = {}) {
+  /* Sobre la pildora de tinta (26/12/2026) el punto pasa al verde del tema oscuro. */
+  const dot = onInk ? "bg-mockup-inverse-accent" : "bg-mockup-accent";
   return (
     <span className="relative flex h-[6px] w-[6px] shrink-0">
-      <span className="absolute inset-0 animate-ping rounded-full bg-mockup-accent opacity-50 motion-reduce:animate-none" />
-      <span className="relative h-[6px] w-[6px] rounded-full bg-mockup-accent" />
+      <span className={`absolute inset-0 animate-ping rounded-full opacity-50 motion-reduce:animate-none ${dot}`} />
+      <span className={`relative h-[6px] w-[6px] rounded-full ${dot}`} />
     </span>
   );
 }
@@ -511,8 +513,8 @@ export function HeroPanelMockup() {
           </span>
           <span className="text-mk-label text-mockup-ink">{t.brand}</span>
         </div>
-        <span className="flex items-center gap-2 rounded-[4px] bg-mockup-accent-soft px-2 py-[3px] text-mk-micro font-semibold text-mockup-accent">
-          <LivePulse />
+        <span className="flex items-center gap-[7px] rounded-full bg-mockup-inverse px-[10px] py-[3px] text-mk-micro font-semibold text-mockup-inverse-ink">
+          <LivePulse onInk />
           {t.roundOpen}
         </span>
       </div>
@@ -710,8 +712,8 @@ export function HeroRoundCard() {
           </span>
           <span className="truncate text-[15px] font-medium leading-5 text-mockup-ink">{t.brand}</span>
         </span>
-        <span className="flex shrink-0 items-center gap-[6px] rounded-[6px] bg-mockup-accent-soft px-[9px] py-1 text-[13px] font-medium leading-[18px] text-mockup-accent">
-          <LivePulse />
+        <span className="flex shrink-0 items-center gap-[7px] rounded-full bg-mockup-inverse px-3 py-1 text-[13px] font-medium leading-[18px] text-mockup-inverse-ink">
+          <LivePulse onInk />
           {t.roundOpen}
         </span>
       </div>
@@ -734,7 +736,7 @@ export function HeroRoundCard() {
         <span>{f.euros(ronda.objetivo)}</span>
       </div>
 
-      <div className="mt-4 flex items-center justify-between gap-3 border-t border-mockup-line pt-[14px]">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-mockup-line pt-[14px]">
         <span className="flex min-w-0 items-center gap-[10px]">
           <span className="flex shrink-0">
             {CARAS.slice(0, 3).map((cara, index) => (
@@ -864,7 +866,8 @@ export function WorkspaceMockup() {
           leen como un desbordamiento, no como una cabecera. Un estado siempre va
           en una linea; el que cede es el titulo.
         */}
-        <span className="shrink-0 whitespace-nowrap rounded-[4px] bg-mockup-accent-soft px-2 py-[3px] text-mk-micro font-semibold text-mockup-accent">
+        <span className="flex shrink-0 items-center gap-[7px] whitespace-nowrap rounded-full bg-mockup-inverse px-[10px] py-[3px] text-mk-micro font-semibold text-mockup-inverse-ink">
+          <LivePulse onInk />
           {t.offeringOpen}
         </span>
       </div>
@@ -1052,7 +1055,8 @@ export function OwnerHubMockup() {
       <div className="mt-2 rounded-sm bg-mockup-raised p-3 lg:mt-3 lg:p-4">
         <div className="flex items-center justify-between">
           <p className="text-mk-label text-mockup-ink">{t.poll}</p>
-          <span className="rounded-[4px] bg-mockup-accent-soft px-2 py-[3px] text-mk-micro font-semibold text-mockup-accent">
+          <span className="inline-flex items-center gap-[6px] rounded-full bg-mockup-badge px-[9px] py-[3px] text-mk-micro font-medium text-mockup-ink">
+            <span aria-hidden="true" className="h-[6px] w-[6px] shrink-0 rounded-full bg-mockup-accent" />
             {t.participated}
           </span>
         </div>
@@ -1221,13 +1225,8 @@ export function BrandPanelMockup() {
             </span>
             <span className="flex shrink-0 items-center gap-2">
               <AnimatedNumber value={holder.amount} format={f.euros} className="text-mk-caption tabular text-mockup-muted" />
-              <span
-                className={
-                  holder.kyc === "verificado"
-                    ? "rounded-[4px] bg-mockup-accent-soft px-2 py-[3px] text-mk-micro font-semibold text-mockup-accent"
-                    : "rounded-[4px] bg-mockup-badge px-2 py-[3px] text-mk-micro font-semibold text-mockup-muted"
-                }
-              >
+              <span className="inline-flex items-center gap-[6px] rounded-full bg-mockup-badge px-[9px] py-[3px] text-mk-micro font-medium text-mockup-ink">
+                <span aria-hidden="true" className={`h-[6px] w-[6px] shrink-0 rounded-full ${holder.kyc === "verificado" ? "bg-mockup-accent" : "bg-warning"}`} />
                 {holder.kyc === "verificado" ? t.verified : t.pending}
               </span>
             </span>
@@ -1245,7 +1244,7 @@ export function BrandPanelMockup() {
       <div className="mt-2 rounded-sm border border-mockup-line bg-mockup-surface p-3 shadow-[0_1px_2px_rgb(14_15_12_/_0.05)] lg:mt-3 lg:p-4">
         <div className="flex items-center justify-between">
           <p className="text-mk-micro text-mockup-muted">{t.activeBenefit}</p>
-          <span className="flex items-center gap-2 rounded-[4px] bg-mockup-accent-soft px-2 py-[3px] text-mk-micro font-semibold text-mockup-accent">
+          <span className="inline-flex items-center gap-[6px] rounded-full bg-mockup-badge px-[9px] py-[3px] text-mk-micro font-medium text-mockup-ink">
             <LivePulse />
             {t.active}
           </span>

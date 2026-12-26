@@ -224,7 +224,7 @@ function PerkGallery() {
         <h3 className="text-headline text-foreground">{p.title}</h3>
         <p className="mt-2 text-body text-text-secondary">{p.sub}</p>
       </Reveal>
-      <ul className="stagger-children -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-6 [&::-webkit-scrollbar]:hidden">
+      <ul tabIndex={0} className="stagger-children -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-6 [&::-webkit-scrollbar]:hidden">
         {p.items.map((item, i) => {
           const { icon: Icon, color } = PERK_EXAMPLES[i];
           return (

@@ -36,15 +36,15 @@ const COPY = {
     eyebrow: "Contacto",
     titleA: "Hablemos.",
     titleB: "Nosotros nos encargamos del resto.",
-    body: "Déjanos tus datos y una persona del equipo se pondrá en contacto contigo para coordinarlo todo.",
+    body: "Déjanos tus datos y te escribimos. Al enviarlos también puedes agendar una llamada.",
     home: "Ownex, ir al inicio",
     sections: "Secciones del sitio",
     legal: "Información legal",
-    contact: "Contacto",
+    contact: "Contactar",
     cookies: "Preferencias de cookies",
     disclaimer:
-      "Esta web tiene carácter informativo y no constituye una oferta de valores, asesoramiento financiero ni recomendación de inversión.",
-    rights: "© 2026 Ownex Solutions, S.L. Todos los derechos reservados.",
+      "Ownex es un software de Ownex Solutions, S.L. No presta servicios de inversión ni asesoramiento jurídico o financiero, no busca ni coloca inversores, no custodia valores ni fondos y no es ESI, EAF, ERIR, entidad de crédito ni plataforma de financiación participativa. Las funciones reguladas las ejercen las entidades autorizadas que intervienen en cada emisión. Esta web es informativa y no constituye una oferta de valores ni una recomendación de inversión.",
+    rights: "© 2026 Ownex Solutions, S.L.",
     legalLabels: {
       notice: "Aviso legal",
       privacy: "Política de privacidad",
@@ -55,11 +55,11 @@ const COPY = {
     eyebrow: "Contact",
     titleA: "Let's talk.",
     titleB: "We'll take care of the rest.",
-    body: "Leave us your details and someone from the team will get in touch to coordinate everything.",
+    body: "Leave us your details and we'll write to you. Once they are sent, you can also schedule a call.",
     home: "Ownex, back to the top",
     sections: "Site sections",
     legal: "Legal information",
-    contact: "Contact",
+    contact: "Contact us",
     cookies: "Cookie preferences",
     /*
       El aviso de que la web no es una oferta de valores es obligatorio en Espana y
@@ -68,8 +68,8 @@ const COPY = {
       no adjetivos, asi que se nombran una a una igual que en espanol.
     */
     disclaimer:
-      "This website is for information purposes only and does not constitute an offer of securities, financial advice or an investment recommendation.",
-    rights: "© 2026 Ownex Solutions, S.L. All rights reserved.",
+      "Ownex is software by Ownex Solutions, S.L. It does not provide investment services or legal or financial advice, does not seek or place investors, does not hold securities or funds in custody, and is not an investment firm (ESI), a financial advisory firm (EAF), a registration entity (ERIR), a credit institution or a crowdfunding platform. Regulated functions are carried out by the authorised entities involved in each issuance. This website is for information only and is not an offer of securities or an investment recommendation.",
+    rights: "© 2026 Ownex Solutions, S.L.",
     legalLabels: {
       notice: "Legal notice",
       privacy: "Privacy policy",
@@ -100,7 +100,7 @@ export function ContactSection() {
       className="section-padding spotlight bg-background theme-dark"
     >
       <div className="shell">
-        <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16 lg:has-[iframe]:grid-cols-1">
           <div>
             <Reveal as="p" className="rule-grow label-caps mb-5">
               {t.eyebrow}
@@ -119,49 +119,6 @@ export function ContactSection() {
             <Reveal as="p" delay={140} className="mb-4 max-w-md text-body-lg text-text-secondary">
               {t.body}
             </Reveal>
-
-
-            {/*
-              EL SEGUNDO CARRIL - 29/08/2026.
-
-              Hasta ahora la pagina tenia NUEVE llamadas a la accion y ocho
-              apuntaban aqui, al mismo formulario: una llamada de 30 minutos.
-              La novena (el segundo boton del hero) lleva al simulador. O sea
-              que quien llega al cierre y todavia no quiere hablar con nadie no
-              tenia adonde ir, y esa es la mayoria: alguien que acaba de leer
-              sobre abrir su cap table a sus clientes normalmente quiere leer
-              antes de agendar nada.
-
-              La llamada SIGUE siendo la accion principal, y a proposito: son
-              6 a 10 semanas y unos costes fijos que se pagan antes de captar
-              un euro, asi que la venta necesita una conversacion, y Ownex
-              necesita cualificar (tamaño de comunidad, si esta levantando
-              ronda), cosas que una secuencia de correos hace peor y tres
-              semanas mas tarde. Esto no compite con el formulario de al lado:
-              recoge a quien ya lo ha descartado.
-
-              Y no inventa ningun entregable nuevo. El desglose YA existe y ya
-              se envia: es lo que ofrece el simulador a cambio del correo (ver
-              `CalculatorSection`, `origen: "calculadora"`). Aqui solo se dice
-              en voz alta que existe, en el punto donde hace falta. Por eso el
-              enlace lleva al simulador en vez de abrir un segundo formulario:
-              un entregable, un sitio, y el desglose sale con los numeros de
-              quien lo pide en lugar de ser un generico.
-
-              DONDE VA. Es un hijo mas de la retícula, no un bloque dentro de la
-              columna de texto, y eso resuelve el orden en los dos diseños con
-              una sola maqueta:
-
-                telefono   una columna, asi que cae DETRAS del formulario. Es
-                           el orden que toca: primero la accion principal, y la
-                           salida despues. Metido en la columna de texto se
-                           leia antes que el formulario, o sea ofreciendo la
-                           puerta de atras antes de haber pedido nada.
-                `lg`       dos columnas: el formulario ocupa la fila 1 de la
-                           derecha y esto cae en la fila 2 de la IZQUIERDA, o
-                           sea justo debajo del texto de la seccion, que es
-                           donde estaba.
-            */}
           </div>
 
           {/*
@@ -184,9 +141,9 @@ export function FooterCTA() {
   const t = useCopy(COPY);
   const page = usePage();
   const home = useCopy(HOME);
-  /* En la pagina de la calculadora las anclas de la landing no existen: se
+  /* En las paginas sueltas (calculadora y reserva) las anclas de la landing no existen: se
      enlazan con su ruta delante para volver a la portada. */
-  const prefix = page === "calculator" ? home : "";
+  const prefix = page === "home" ? "" : home;
   const links = useCopy(navLinks).map((l) => (l.href.startsWith("#") ? { ...l, href: prefix + l.href } : l));
   const legalPaths = useCopy(LEGAL);
 
@@ -203,7 +160,7 @@ export function FooterCTA() {
         <div className="shell py-12">
           <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
             <div className="flex items-center gap-4">
-              <a href={page === "calculator" ? home : "#hero"} className="inline-flex min-h-touch items-center" aria-label={t.home}>
+              <a href={page === "home" ? "#hero" : home} className="inline-flex min-h-touch items-center" aria-label={t.home}>
                 <OwnexLogo className="h-[20px] w-auto text-foreground" />
               </a>
 
@@ -248,7 +205,7 @@ export function FooterCTA() {
 
           <div className="mt-8 space-y-4 border-t border-border pt-8">
             <nav aria-label={t.legal}>
-              <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+              <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 md:justify-start">
                 {legalLinks.map((link) => (
                   <li key={link.href}>
                     <a
@@ -290,11 +247,9 @@ export function FooterCTA() {
             </nav>
 
             {/* TODO(jaime): redaccion pendiente de validar con el despacho. */}
-            <p className="mx-auto max-w-measure text-center text-caption text-text-tertiary">
-              {t.disclaimer}
+            <p className="max-w-[960px] text-caption text-text-tertiary">
+              {t.disclaimer} <span className="whitespace-nowrap">{t.rights}</span>
             </p>
-
-            <p className="text-center text-caption text-text-tertiary">{t.rights}</p>
           </div>
         </div>
       </div>

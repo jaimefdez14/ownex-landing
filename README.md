@@ -179,14 +179,15 @@ Copia `.env.example` a `.env`. Ninguna es obligatoria para compilar: lo que falt
 | `VITE_POSTHOG_KEY` / `VITE_POSTHOG_HOST` | Analítica, host europeo. Sin clave no hay medición **ni banner de consentimiento**. |
 | `VITE_CONTACT_EMAIL` | Correo de respaldo en el mensaje de fallo del formulario. |
 | `VITE_LINKEDIN_URL`, `VITE_SITE_URL` | Perfil y dominio definitivo. |
-| `RESEND_API_KEY`, `LEAD_FROM_EMAIL`, `NOTIFY_EMAIL` | Solo servidor: los dos correos del circuito de lead. |
-| `LEAD_REGISTRY_WEBHOOK` | Registro de leads. Opcional. |
+| `VITE_CALENDAR_URL` | Agenda de citas de Google. Sin ella, el formulario termina en su mensaje de siempre. |
+| `MAILCHIMP_API_KEY`, `MAILCHIMP_SERVER_PREFIX`, `MAILCHIMP_AUDIENCE_ID` | Solo servidor: donde se guarda el contacto. |
+| `LEAD_REGISTRY_WEBHOOK` | Solo servidor: hoja de solicitudes y aviso por correo (`docs/aviso-solicitudes.gs`). Opcional. |
 
 ## El hub de recursos
 
 Los artículos NO son parte de esta aplicación de React. Son HTML estático en
 `public/articulos/`, con su propia hoja (`public/articulos/articulos.css`), su propia cabecera
-y su propio pie, y sin una sola línea de JavaScript. La landing prerenderiza UNA sola página
+y su propio pie. Su único JavaScript es `captacion.js`, para la suscripción por email. La landing prerenderiza UNA sola página
 (`scripts/prerender.mjs` inyecta el HTML dentro de `dist/index.html`), así que meter los
 artículos dentro obligaría a montar enrutado y prerenderizado por ruta para conseguir
 exactamente lo que un fichero HTML ya da gratis: una URL propia, indexable y servida entera al

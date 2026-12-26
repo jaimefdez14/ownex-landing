@@ -585,7 +585,7 @@ img, svg { display: block; max-width: 100%; height: auto; }
 /* ============================================================ PIE */
 
 .foot { border-top: 1px solid var(--line); background: var(--ground); }
-.foot-in { padding: 48px 0; }
+.foot-in { padding-block: 48px; }
 .foot-top { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 24px; }
 @media (min-width: 768px) { .foot-top { flex-direction: row; } }
 .foot nav ul {
@@ -602,7 +602,8 @@ img, svg { display: block; max-width: 100%; height: auto; }
 .foot nav a.is-accent:hover { color: var(--accent-hover); }
 .foot nav a[aria-current="page"] { color: var(--fg); }
 .foot-bottom { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 32px; }
-.foot-note { max-width: 68ch; margin: 0 auto; text-align: center; font-size: 12px; line-height: 18px; color: var(--fg-3); }
+.foot-note { max-width: 960px; margin: 16px 0 0; font-size: 12px; line-height: 18px; color: var(--fg-3); }
+@media (min-width: 768px) { .foot-bottom nav ul { justify-content: flex-start; } }
 
 /*
   Llamadas a la accion dentro del articulo (21/12/2026). Una linea discreta bajo
@@ -626,3 +627,47 @@ img, svg { display: block; max-width: 100%; height: auto; }
 .cta-inline-btn:hover { filter: brightness(0.92); }
 .cta-inline-btn:focus-visible { outline: 2px solid var(--sheet-accent); outline-offset: 3px; }
 .prose a.cta-inline-btn, .prose a.cta-inline-btn:hover { color: #fff; text-decoration: none; }
+
+/* ── Suscripcion por email (26/12/2026) ─────────────────────────────────────
+   Detras de la llamada, que sigue siendo la accion principal del articulo. */
+.sub-band { padding: 0 0 56px; }
+@media (min-width: 768px) { .sub-band { padding: 0 0 72px; } }
+/* En el indice va directamente tras la lista, sin la banda de cierre en medio. */
+main + .sub-band { padding-top: 56px; }
+.sub-card {
+  display: grid; gap: 16px; padding: 20px;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--card);
+}
+@media (min-width: 860px) {
+  .sub-card { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 48px; padding: 24px 32px; }
+}
+.sub-card h2 { font-size: 20px; line-height: 26px; font-weight: 500; letter-spacing: -0.015em; color: var(--fg); margin: 0 0 4px; }
+.sub-card p { font-size: 15px; line-height: 22px; color: var(--fg-2); }
+.sub-form[hidden], .sub-ok[hidden] { display: none; }
+/* Email y boton en una linea; el resto, debajo a todo el ancho. */
+.sub-form { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.sub-form > .sub-permiso, .sub-form > .sub-error, .sub-form > .sub-legal { grid-column: 1 / -1; }
+.sub-form .sub-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sub-form input[type="email"] {
+  width: 100%; min-height: 44px; padding: 0 16px; font: inherit; font-size: 16px;
+  color: var(--fg); background: var(--ground); border: 1px solid var(--fg-3); border-radius: 8px;
+}
+.sub-form input[aria-invalid] { outline: 2px solid #f87171; outline-offset: 1px; }
+.sub-form input:focus-visible, .sub-form button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sub-permiso { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; padding-top: 6px; font-size: 13px; line-height: 20px; color: var(--fg-2); cursor: pointer; }
+.sub-permiso input { flex: none; width: 20px; height: 20px; accent-color: var(--accent); }
+.sub-form button { grid-area: 1 / 2; min-height: 44px; border: 0; font: inherit; font-weight: 500; cursor: pointer; }
+.sub-form button:disabled { opacity: 0.6; cursor: default; }
+.sub-form .sub-error { font-size: 14px; line-height: 21px; color: #fca5a5; }
+.sub-form .sub-error:empty { display: none; }
+.sub-form .sub-legal { font-size: 12px; line-height: 18px; color: var(--fg-3); }
+.sub-form .sub-legal a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 359px) {
+  .sub-form { grid-template-columns: minmax(0, 1fr); }
+  .sub-form button { grid-area: auto; }
+}
+.sub-trap { position: absolute; left: -9999px; }
+.sub-ok { align-self: center; outline: none; }
+.sub-ok p + p { margin-top: 4px; }
+.sub-ok .btn { margin-top: 12px; }
+.sub-ok strong { display: block; font-size: 16px; line-height: 24px; font-weight: 500; color: var(--fg); }

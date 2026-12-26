@@ -45,6 +45,28 @@ export const HEAD: Localized<HeadMeta> = {
   },
 };
 
+/** Pagina de reserva (26/12/2026). */
+export const BOOKING_HEAD: Localized<HeadMeta> = {
+  es: {
+    title: "Agendar una llamada | Ownex",
+    description:
+      "Agenda 30 minutos por videollamada con Ownex para ver el instrumento, el coste y los plazos de una emisión a tu comunidad.",
+    ogTitle: "Agenda una llamada con Ownex",
+    ogDescription: "30 minutos por videollamada para ver el instrumento, el coste y los plazos de tu emisión.",
+    ogImage: HEAD.es.ogImage,
+    ogImageAlt: HEAD.es.ogImageAlt,
+  },
+  en: {
+    title: "Schedule a call | Ownex",
+    description:
+      "Schedule 30 minutes by video with Ownex to go over the instrument, the cost and the timings of an issuance to your community.",
+    ogTitle: "Schedule a call with Ownex",
+    ogDescription: "30 minutes by video to go over the instrument, the cost and the timings of your issuance.",
+    ogImage: HEAD.en.ogImage,
+    ogImageAlt: HEAD.en.ogImageAlt,
+  },
+};
+
 /** Pagina suelta de la calculadora de costes de emision (21/12/2026). */
 export const CALC_HEAD: Localized<HeadMeta> = {
   es: {

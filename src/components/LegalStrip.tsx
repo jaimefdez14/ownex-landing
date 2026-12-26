@@ -150,10 +150,10 @@ export function LegalStrip() {
                 </p>
               </div>
               <img
-                src="/partners/ramon-y-cajal.png"
+                src="/partners/ramon-y-cajal.webp"
                 alt=""
-                width={720}
-                height={600}
+                width={240}
+                height={200}
                 loading="lazy"
                 className="h-14 w-auto shrink-0 opacity-90 sm:h-16"
               />

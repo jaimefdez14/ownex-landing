@@ -1,4 +1,13 @@
 import { useEffect } from "react";
+import { CALCULATOR } from "../i18n/routes";
+import { localeFromPath } from "../i18n/locale";
+
+/** Anclas de la web anterior que siguen en enlaces ya publicados (26/12/2026). */
+const OLD_ANCHORS: Record<string, string> = {
+  problem: "value",
+  framework: "how",
+  examples: "platform",
+};
 
 /**
  * Aterrizaje en un ancla al ENTRAR en la pagina (`ownex.co/#contact`).
@@ -57,7 +66,12 @@ export function useHashLanding() {
       id = raw;
     }
 
-    const target = document.getElementById(id);
+    if (id === "calculator") {
+      window.location.replace(CALCULATOR[localeFromPath(window.location.pathname)]);
+      return;
+    }
+
+    const target = document.getElementById(id) ?? document.getElementById(OLD_ANCHORS[id] ?? "");
     if (!target) return;
 
     /* `scroll-margin-top` (80px, en `index.css`) lo respeta `scrollIntoView`. */

@@ -24,6 +24,7 @@ import { useSpotlight } from "./lib/useSpotlight";
 import { initAnalytics, track, sourceProperties } from "./lib/analytics";
 import { LocaleProvider, useCopy, type Locale } from "./i18n/locale";
 import { PageProvider, usePage, type PageKind } from "./lib/page";
+import { BookingPage } from "./components/BookingPage";
 import { CalculatorHeader } from "./components/CalculatorHeader";
 
 /**
@@ -81,7 +82,7 @@ function Page() {
         {skip}
       </a>
 
-      {page === "calculator" ? (
+      {page !== "home" ? (
         <CalculatorHeader />
       ) : (
         <>
@@ -106,7 +107,9 @@ function Page() {
           (ver RequestModal). Fuera del recorrido, sin borrar: el desajuste, la
           tesis, las cifras, el marco de producto y la calculadora de capital.
         */}
-        {page === "calculator" ? (
+        {page === "booking" ? (
+          <BookingPage />
+        ) : page === "calculator" ? (
           /* Pagina suelta para prospects (21/12/2026): solo la calculadora de costes. */
           <PricingSection standalone />
         ) : (
@@ -139,8 +142,12 @@ function Page() {
       </main>
 
       <FooterCTA />
-      <MobileCtaBar />
-      <RequestModal />
+      {page === "booking" ? null : (
+        <>
+          <MobileCtaBar />
+          <RequestModal />
+        </>
+      )}
       <ConsentBanner />
       <JsonLd />
       {/*

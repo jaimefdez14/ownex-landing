@@ -1,16 +1,19 @@
 import { createContext, useContext, type ReactNode } from "react";
-import { CALCULATOR } from "../i18n/routes";
+import { BOOKING, CALCULATOR, HOME } from "../i18n/routes";
 
 /**
- * Que documento se esta pintando: la landing o la pagina suelta de la calculadora
- * de costes (21/12/2026). Lo leen los componentes compartidos (pie, conmutador de
+ * Que documento se esta pintando: la landing, la pagina suelta de la calculadora
+ * de costes (21/12/2026) o la de reserva (26/12/2026). Lo leen los componentes compartidos (pie, conmutador de
  * idioma) para que sus enlaces apunten a la pagina correcta.
  */
-export type PageKind = "home" | "calculator";
+export type PageKind = "home" | "calculator" | "booking";
+
+export const PAGE_ROUTES = { home: HOME, calculator: CALCULATOR, booking: BOOKING };
 
 export function pageFromPath(pathname: string): PageKind {
   const clean = pathname.endsWith("/") ? pathname : `${pathname}/`;
-  return clean === CALCULATOR.es || clean === CALCULATOR.en ? "calculator" : "home";
+  if (clean === CALCULATOR.es || clean === CALCULATOR.en) return "calculator";
+  return clean === BOOKING.es || clean === BOOKING.en ? "booking" : "home";
 }
 
 const PageContext = createContext<PageKind>("home");

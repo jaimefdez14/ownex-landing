@@ -500,7 +500,7 @@ export function EcosystemSection() {
                   type="button"
                   onClick={() => setSelected(id)}
                   aria-pressed={on}
-                  aria-label={t.nodes[id].name}
+                  aria-label={isCenter ? t.nodes[id].name : undefined}
                   className="absolute -translate-x-1/2 -translate-y-1/2"
                   style={{ left: `${pos.x}%`, top: `${(pos.y / RADIAL_H) * 100}%` }}
                 >

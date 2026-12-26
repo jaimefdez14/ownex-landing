@@ -1,9 +1,14 @@
-import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Plus, Send } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
+import { ArrowRight, Send } from "lucide-react";
 import { Button } from "./ui/Button";
-import { Field, TextareaField } from "./ui/Field";
-import { env, contactEmail, hasContactEmail } from "../lib/env";
-import { track, sourceProperties } from "../lib/analytics";
+import { Field } from "./ui/Field";
+import { PermissionCheckbox } from "./ui/PermissionCheckbox";
+import { BookingStep } from "./BookingStep";
+import { BookingSteps } from "./BookingSteps";
+import { ScheduleCall } from "./ScheduleCall";
+import { contactEmail, hasContactEmail, showsCalendar } from "../lib/env";
+import { isEmail, sendLead } from "../lib/lead";
+import { track } from "../lib/analytics";
 import { useCopy, useLocale, type Localized } from "../i18n/locale";
 import { LEGAL } from "../i18n/routes";
 
@@ -20,140 +25,122 @@ import { LEGAL } from "../i18n/routes";
  * envios instantaneos, validacion con mensajes propios, estado de fallo y aviso
  * interno mas correo de confirmacion desde `api/lead.ts`.
  *
- * Se conserva ademas el campo "Compañía", que el original no tenia: es el dato
- * que cualifica al lead y el que usan el asunto del aviso interno y el correo
- * de confirmacion. El mensaje, en cambio, es opcional: no aporta lo mismo a
- * todo el mundo y no debe ser una barrera para enviar el formulario.
+ * Se conserva ademas el campo de empresa, que el original no tenia: es el dato
+ * que cualifica al lead y el que usa el asunto del aviso interno.
+ *
+ * DOS RECORRIDOS - 26/12/2026. Los mismos tres datos en los dos.
+ *
+ *   contact   La ventana y la seccion de contacto. Al enviar, confirma y ofrece
+ *             agendar una llamada, que es opcional.
+ *   call      La pagina de reserva. Los datos son el paso 1 y el calendario, el 2.
+ *
+ * Sin `VITE_CALENDAR_URL` no hay calendario en ninguno de los dos.
  */
 
-type FieldName = "nombre" | "apellido" | "email" | "marca" | "mensaje";
+type FieldName = "nombre" | "email" | "marca";
 type Errors = Partial<Record<FieldName, string>>;
 
-/*
-  Un mensaje por campo, y cada uno dice PARA QUE sirve el dato.
-
-  Hasta el 26/08/2026 los cuatro campos obligatorios compartian una unica
-  constante, "Este campo es obligatorio.", asi que enviar el formulario vacio
-  soltaba cuatro avisos identicos que no decian nada. Y ocurre en el punto de
-  mayor friccion del embudo: alguien que acaba de intentar convertir y ha
-  fallado. Un error que explica por que se pide el dato convierte mejor que uno
-  que solo senala la casilla.
-*/
-/* Espacio duro: el §4.1 lo exige antes de € y % en el copy espanol. */
-const NB = " ";
-
 type Copy = {
-  missing: Record<Exclude<FieldName, "mensaje" | "apellido">, string>;
+  missing: Record<FieldName, string>;
   emailInvalid: string;
-  tooLong: string;
   network: string;
   sentTitle: string;
   sentBody: string;
+  contactTitle: string;
+  contactBody: string;
+  send: string;
+  reply: string;
+  cookies: string;
   nameLabel: string;
-  namePlaceholder: string;
   emailLabel: string;
   emailPlaceholder: string;
   companyLabel: string;
-  companyPlaceholder: string;
-  details: string;
-  messageLabel: string;
-  messagePlaceholder: string;
   submit: string;
-  reply: string;
   consentBefore: string;
   consentLink: string;
 };
 
-// TODO(jaime): sin correo de contacto confirmado no se puede publicar la direccion
-// de respaldo, asi que el mensaje de fallo cae en su version corta.
 const COPY: Localized<Copy> = {
   es: {
     missing: {
-      nombre: "Dinos tu nombre y apellido para la llamada.",
-      email: "Necesitamos tu correo: ahí te confirmamos la cita.",
-      marca: "¿De qué negocio hablamos?",
+      nombre: "Indica tu nombre.",
+      email: "Indica tu email.",
+      marca: "Indica tu empresa.",
     },
-    emailInvalid: "Ese correo no parece válido. Revísalo y volvemos a intentarlo.",
-    tooLong: "El mensaje admite 2000 caracteres como máximo.",
+    emailInvalid: "El email no es válido.",
     network: hasContactEmail
-      ? `No se ha podido enviar el formulario. Puedes reintentarlo o escribir directamente a ${contactEmail}.`
-      : "No se ha podido enviar el formulario. Puedes reintentarlo en unos minutos.",
-    sentTitle: "Mensaje enviado.",
-    sentBody: "Te contactaremos en breve.",
-    nameLabel: "Nombre y apellido",
-    namePlaceholder: "Tu nombre y apellido",
+      ? `No se ha podido enviar. Inténtalo de nuevo o escribe a ${contactEmail}.`
+      : "No se ha podido enviar. Inténtalo de nuevo.",
+    sentTitle: "Solicitud recibida.",
+    sentBody: "Te escribiremos para fijar la hora.",
+    contactTitle: "Mensaje enviado.",
+    contactBody: "Te contactaremos en breve. Si lo prefieres, agenda ya una llamada de 30 minutos.",
+    send: "Enviar",
+    reply: "Respondemos en 24 horas laborables.",
+    cookies: "La hora se reserva en Google Calendar, que usa sus propias cookies.",
+    nameLabel: "Nombre y apellidos",
     emailLabel: "Email",
-    emailPlaceholder: "tu@empresa.com",
-    companyLabel: "Compañía",
-    companyPlaceholder: "Nombre de tu compañía",
-    details: "Añadir detalles sobre tu compañía (opcional)",
-    messageLabel: "Sector, tamaño de tu comunidad y ronda que valoras",
-    messagePlaceholder: `Marca de moda, 12.000 clientes recurrentes, valorando 300.000${NB}€`,
-    submit: "Enviar",
-    reply: "Te respondemos en 24 horas laborables.",
-    consentBefore: "Ownex Solutions, S.L. trata estos datos para atender tu solicitud. Puedes acceder a ellos, rectificarlos, suprimirlos y ejercer el resto de tus derechos en privacidad@ownex.co. Más información en la",
+    emailPlaceholder: "nombre@empresa.com",
+    companyLabel: "Empresa",
+    submit: showsCalendar ? "Elegir hora" : "Solicitar llamada",
+    consentBefore:
+      "Ownex Solutions, S.L. trata tus datos para gestionar esta solicitud. Puedes ejercer tus derechos en privacidad@ownex.co. Más información en la",
     consentLink: "política de privacidad",
   },
   en: {
-    /*
-      Cada error dice PARA QUE sirve el dato, igual que en espanol: es la correccion
-      del 26/08 y vale en los dos idiomas, porque ocurre en el punto de mayor friccion
-      del embudo (alguien que acaba de intentar convertir y ha fallado).
-    */
     missing: {
-      nombre: "Tell us your first and last name for the call.",
-      email: "We need your email: that's where we confirm the call.",
-      marca: "Which business are we talking about?",
+      nombre: "Enter your name.",
+      email: "Enter your email.",
+      marca: "Enter your company.",
     },
-    emailInvalid: "That email doesn't look right. Check it and we'll try again.",
-    tooLong: "The message takes 2,000 characters at most.",
+    emailInvalid: "The email is not valid.",
     network: hasContactEmail
-      ? `The form couldn't be sent. You can try again or write directly to ${contactEmail}.`
-      : "The form couldn't be sent. You can try again in a few minutes.",
-    sentTitle: "Message sent.",
-    sentBody: "We'll be in touch shortly.",
-    nameLabel: "Full name",
-    namePlaceholder: "Your first and last name",
-    emailLabel: "Email",
-    emailPlaceholder: "you@company.com",
-    companyLabel: "Company",
-    companyPlaceholder: "Your company name",
-    details: "Add details about your company (optional)",
-    messageLabel: "Sector, size of your community and the round you're considering",
-    messagePlaceholder: "Fashion brand, 12,000 recurring customers, considering €300,000",
-    submit: "Send",
+      ? `It couldn't be sent. Try again or write to ${contactEmail}.`
+      : "It couldn't be sent. Try again.",
+    sentTitle: "Request received.",
+    sentBody: "We'll write to you to set a time.",
+    contactTitle: "Message sent.",
+    contactBody: "We'll be in touch shortly. If you prefer, schedule a 30-minute call now.",
+    send: "Send",
     reply: "We reply within 24 working hours.",
-    consentBefore: "Ownex Solutions, S.L. processes this data to handle your request. You can access, rectify or erase it and exercise your other rights at privacidad@ownex.co. More information in the",
+    cookies: "The time is booked in Google Calendar, which uses its own cookies.",
+    nameLabel: "Full name",
+    emailLabel: "Email",
+    emailPlaceholder: "name@company.com",
+    companyLabel: "Company",
+    submit: showsCalendar ? "Pick a time" : "Request a call",
+    consentBefore:
+      "Ownex Solutions, S.L. processes your data to handle this request. You can exercise your rights at privacidad@ownex.co. More information in the",
     consentLink: "privacy policy",
   },
 };
-
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function validate(values: Record<FieldName, string>, copy: Copy, field?: FieldName): Errors {
   const all: Errors = {};
 
   if (values.nombre.trim().length < 2) all.nombre = copy.missing.nombre;
   if (values.email.trim().length === 0) all.email = copy.missing.email;
-  else if (!emailPattern.test(values.email.trim())) all.email = copy.emailInvalid;
+  else if (!isEmail(values.email)) all.email = copy.emailInvalid;
   if (values.marca.trim().length < 2) all.marca = copy.missing.marca;
-  if (values.mensaje.length > 2000) all.mensaje = copy.tooLong;
 
   if (!field) return all;
   return all[field] ? { [field]: all[field] } : {};
 }
 
-export function LeadForm() {
+export function LeadForm({ flow = "contact" }: { flow?: "contact" | "call" }) {
   const t = useCopy(COPY);
   const legal = useCopy(LEGAL);
   const locale = useLocale();
+  /* La portada tiene dos copias (ventana y seccion): sin prefijo compartirian ids. */
+  const id = useId();
   const [values, setValues] = useState<Record<FieldName, string>>({
     nombre: "",
-    apellido: "",
     email: "",
     marca: "",
-    mensaje: "",
   });
+  const [news, setNews] = useState(false);
+  const isCall = flow === "call";
+  const [scheduling, setScheduling] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -167,6 +154,7 @@ export function LeadForm() {
   }, []);
 
   useEffect(() => {
+    /* Con calendario, el foco lo toma `BookingStep`. */
     if (status === "sent") successRef.current?.focus();
   }, [status]);
 
@@ -199,34 +187,23 @@ export function LeadForm() {
     if (Object.keys(found).length > 0) {
       setErrors(found);
       const firstField = Object.keys(found)[0];
-      form.querySelector<HTMLElement>(`#${firstField}`)?.focus();
+      form.querySelector<HTMLElement>(`[name="${firstField}"]`)?.focus();
       return;
     }
 
     setStatus("sending");
 
     try {
-      const response = await fetch(env.formEndpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          nombre: values.nombre.trim().split(/\s+/)[0],
-          apellido: values.nombre.trim().split(/\s+/).slice(1).join(" "),
-          email: values.email.trim(),
-          marca: values.marca.trim(),
-          mensaje: values.mensaje.trim(),
-          /*
-            EL IDIOMA VIAJA CON EL LEAD - 16/09/2026. No es un dato de analitica: es
-            en que idioma hay que CONTESTARLE. Entra como etiqueta en la audiencia
-            (ver `api/lead.ts`), asi que una campana puede segmentarse por idioma sin
-            tocar nada mas.
-          */
-          idioma: locale,
-          ...sourceProperties(),
-        }),
+      const [nombre, ...apellido] = values.nombre.trim().split(/\s+/);
+      await sendLead({
+        origen: isCall ? "reserva" : "contacto",
+        nombre,
+        apellido: apellido.join(" "),
+        email: values.email.trim(),
+        marca: values.marca.trim(),
+        novedades: news,
+        locale,
       });
-
-      if (!response.ok) throw new Error(String(response.status));
 
       setStatus("sent");
       track("form_submit_success");
@@ -237,20 +214,29 @@ export function LeadForm() {
     }
   };
 
+  if (status === "sent" && showsCalendar && (isCall || scheduling)) return <BookingStep steps={isCall} />;
+
   if (status === "sent") {
     return (
       <div ref={successRef} role="status" tabIndex={-1} className="glass-card p-10 text-center">
         <span className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-md bg-accent-soft">
           <Send aria-hidden="true" size={20} className="text-accent-ink" />
         </span>
-        <h3 className="mb-2 text-title text-foreground">{t.sentTitle}</h3>
-        <p className="text-body text-text-secondary">{t.sentBody}</p>
+        <h3 className="mb-2 text-title text-foreground">
+          {showsCalendar || !isCall ? t.contactTitle : t.sentTitle}
+        </h3>
+        <p className="text-body text-text-secondary">
+          {showsCalendar ? t.contactBody : isCall ? t.sentBody : t.reply}
+        </p>
+        {showsCalendar ? <ScheduleCall onOpen={() => setScheduling(true)} /> : null}
       </div>
     );
   }
 
   return (
-    <form noValidate onSubmit={onSubmit} onFocus={onFirstFocus} className="glass-card space-y-5 p-8 md:p-10">
+    <form noValidate onSubmit={onSubmit} onFocus={onFirstFocus} className="glass-card space-y-5 p-5 sm:p-8 md:p-10">
+      {isCall && showsCalendar ? <BookingSteps current={1} /> : null}
+
       {/*
         UN CAMPO, NO DOS - 26/08/2026. "Nombre" y "Apellido" eran dos casillas
         separadas, y con ellas el formulario pedia cinco datos para agendar una
@@ -262,9 +248,9 @@ export function LeadForm() {
         rellena el nombre completo de una vez.
       */}
       <Field
-        id="nombre"
+        id={`${id}-nombre`}
+        name="nombre"
         label={t.nameLabel}
-        placeholder={t.namePlaceholder}
         autoComplete="name"
         maxLength={160}
         value={values.nombre}
@@ -274,7 +260,8 @@ export function LeadForm() {
       />
 
       <Field
-        id="email"
+        id={`${id}-email`}
+        name="email"
         label={t.emailLabel}
         type="email"
         inputMode="email"
@@ -288,9 +275,9 @@ export function LeadForm() {
       />
 
       <Field
-        id="marca"
+        id={`${id}-marca`}
+        name="marca"
         label={t.companyLabel}
-        placeholder={t.companyPlaceholder}
         autoComplete="organization"
         maxLength={160}
         value={values.marca}
@@ -300,35 +287,10 @@ export function LeadForm() {
       />
 
       {/*
-        El mensaje pasa a estar plegado. Es opcional y casi nadie lo rellena,
-        pero ocupaba cuatro filas en medio del camino y hacia que el formulario
-        pareciera largo antes de empezarlo. Quien tenga algo que contar lo abre;
-        el resto ve tres campos y un boton.
+        Opcional y sin marcar: publicidad por correo solo con permiso expreso
+        (art. 21 de la Ley 34/2002). Contestar a la solicitud no depende de ella.
       */}
-      <details className="group">
-        <summary className="inline-flex min-h-touch cursor-pointer list-none items-center gap-2 text-caption text-text-secondary transition-colors hover:text-foreground">
-          <Plus
-            aria-hidden="true"
-            size={14}
-            className="text-accent-ink transition-transform group-open:rotate-45 motion-reduce:transition-none"
-          />
-          {t.details}
-        </summary>
-        <div className="mt-4">
-          <TextareaField
-            id="mensaje"
-            label={t.messageLabel}
-            optional
-            rows={4}
-            maxLength={2000}
-            placeholder={t.messagePlaceholder}
-            value={values.mensaje}
-            onChange={setValue("mensaje")}
-            onBlur={onBlurField("mensaje")}
-            error={errors.mensaje}
-          />
-        </div>
-      </details>
+      <PermissionCheckbox id={`${id}-permiso`} checked={news} onChange={setNews} />
 
       {/* Campo trampa. Invisible para una persona, tentador para un robot. */}
       <input
@@ -340,19 +302,12 @@ export function LeadForm() {
         className="absolute -left-[9999px]"
       />
 
-      {/*
-        "Agendar la llamada", no "Obtener más información". Todo lo que lleva
-        hasta aqui (la barra de navegacion, el hero, la seccion intermedia, la
-        barra fija de movil y el propio titular de esta seccion) promete una
-        llamada de 30 minutos; el boton que cierra ese recorrido prometia otra
-        cosa distinta y mas vaga. Un unico verbo de principio a fin.
-      */}
       <Button type="submit" size="lg" fullWidth loading={status === "sending"}>
-        {t.submit}
+        {isCall ? t.submit : t.send}
         <ArrowRight aria-hidden="true" size={16} />
       </Button>
 
-      <p className="text-caption text-text-tertiary">{t.reply}</p>
+      <p className="text-caption text-text-tertiary">{isCall && showsCalendar ? t.cookies : t.reply}</p>
 
       {/*
         Deber de informacion en el punto de recogida (RGPD art. 13). Faltaba: el

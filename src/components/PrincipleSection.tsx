@@ -12,7 +12,7 @@ const COPY = {
     titleA: "Tu mayor activo ya está construido.",
     titleB: "¿Lo activamos?",
     body: "Fidelizar a los clientes es hoy una prioridad para cualquier negocio de consumo. Convertirlos en inversores es la principal forma de lograrlo, haciéndoles partícipes del negocio e incentivando su retención y apuesta por el crecimiento de la compañía.",
-    cta: "Agendar una llamada",
+    cta: "Contactar",
   },
   en: {
     eyebrow: "The Ownex thesis",
@@ -24,7 +24,7 @@ const COPY = {
     */
     titleB: "Shall we activate it?",
     body: "Customer loyalty is now a priority for every consumer business. Turning customers into investors is the main way to earn it, making them part of the business and strengthening both their retention and their commitment to the company's growth.",
-    cta: "Book a call",
+    cta: "Contact us",
   },
 };
 
@@ -219,7 +219,7 @@ export function PrincipleSection() {
               size="lg"
               /* Sin acento: la tesis es blanco sobre negro (`brand/BRAND.md` §9.1, regla 1). */
               variant="cta-outline"
-              onClick={() => track("cta_click", { location: "mid", label: "Agendar una llamada" })}
+              onClick={() => track("cta_click", { location: "mid", label: "Contactar" })}
             >
               {t.cta}
               <ArrowRight aria-hidden="true" size={16} />

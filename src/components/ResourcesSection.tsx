@@ -1,5 +1,6 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Reveal } from "./ui/Reveal";
+import { SubscribeForm } from "./SubscribeForm";
 import { track } from "../lib/analytics";
 import { HUB_RECURSOS, RECURSOS_DESTACADOS, TOTAL_RECURSOS } from "../data/articulos";
 import { useCopy } from "../i18n/locale";
@@ -158,6 +159,8 @@ export function ResourcesSection() {
             <ArrowRight aria-hidden="true" size={16} />
           </a>
         </Reveal>
+
+        <SubscribeForm />
       </div>
     </section>
   );

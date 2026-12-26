@@ -26,11 +26,13 @@ const COPY = {
   es: {
     button: "Contactar",
     title: "Contacta con nosotros.",
+    body: "Déjanos tus datos y te escribimos.",
     close: "Cerrar",
   },
   en: {
-    button: "Contact",
+    button: "Contact us",
     title: "Contact us.",
+    body: "Leave us your details and we'll write to you.",
     close: "Close",
   },
 };
@@ -89,7 +91,7 @@ export function RequestModal() {
       <dialog
         ref={ref}
         aria-labelledby="request-title"
-        className="request-dialog theme-light w-[min(640px,calc(100vw-24px))] rounded-xl bg-background p-0 text-foreground"
+        className="request-dialog group theme-light w-[min(640px,calc(100vw-24px))] has-[iframe]:w-[min(1040px,calc(100vw-24px))] rounded-xl bg-background p-0 text-foreground"
         onClick={(event) => {
           if (event.target === ref.current) ref.current?.close();
         }}
@@ -100,6 +102,8 @@ export function RequestModal() {
               <h2 id="request-title" className="display-section text-[28px] text-foreground sm:text-[34px]">
                 {t.title}
               </h2>
+              {/* Solo mientras se rellena: al enviar ya no hay datos que dejar. */}
+              <p className="mt-2 hidden text-body text-text-secondary group-has-[form]:block">{t.body}</p>
             </div>
             <button
               type="button"

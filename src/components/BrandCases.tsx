@@ -322,7 +322,7 @@ export function BrandCases() {
           </a>
         </Reveal>
 
-        <ul className="stagger-children -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-3 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden">
+        <ul tabIndex={0} className="stagger-children -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-3 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden">
           {ORDEN.map((idx, i) => {
             const c = t.cases[idx];
             const b = BRANDS[idx];
@@ -382,23 +382,21 @@ export function BrandCases() {
                     <p className="label-caps mb-1">{t.funds}</p>
                     <p className="min-h-[40px] text-[14px] leading-[20px] text-foreground">{c.funds}</p>
                   </div>
-                  <dl className="rounded-md bg-card-hover p-3">
-                    <div className="grid grid-cols-2 gap-3">
-                      <div>
-                        <dt className="label-caps mb-1">{t.amountLabel}</dt>
-                        <dd className="text-[16px] font-medium leading-tight text-foreground tabular">{c.amount}</dd>
-                      </div>
-                      <div>
-                        <dt className="label-caps mb-1">{t.instrumentLabel}</dt>
-                        <dd>
-                          <span className="inline-block rounded border border-border bg-background px-2 py-[2px] text-micro uppercase text-text-secondary">
-                            {c.instrument}
-                          </span>
-                        </dd>
-                      </div>
+                  <dl className="grid grid-cols-2 gap-3 rounded-md bg-card-hover p-3">
+                    <div>
+                      <dt className="label-caps mb-1 max-[359px]:tracking-[0.06em]">{t.amountLabel}</dt>
+                      <dd className="text-[16px] font-medium leading-tight text-foreground tabular">{c.amount}</dd>
                     </div>
-                    <div className="mt-3 border-t border-border pt-3">
-                      <dt className="label-caps mb-1">{t.termsLabel}</dt>
+                    <div>
+                      <dt className="label-caps mb-1 max-[359px]:tracking-[0.06em]">{t.instrumentLabel}</dt>
+                      <dd>
+                        <span className="inline-block rounded border border-border bg-background px-2 py-[2px] text-micro uppercase text-text-secondary">
+                          {c.instrument}
+                        </span>
+                      </dd>
+                    </div>
+                    <div className="col-span-2 border-t border-border pt-3">
+                      <dt className="label-caps mb-1 max-[359px]:tracking-[0.06em]">{t.termsLabel}</dt>
                       <dd className="min-h-[40px] text-[14px] leading-[20px] text-foreground">{c.terms}</dd>
                     </div>
                   </dl>

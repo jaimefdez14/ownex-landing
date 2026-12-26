@@ -258,8 +258,8 @@ function StageVisual({ index, t, active = true }: { index: number; t: T; active?
               </span>
               <span className="text-mk-label text-mockup-ink">{t.brand}</span>
             </span>
-            <span className="flex items-center gap-1 rounded-[4px] bg-mockup-accent-soft px-2 py-[3px] text-mk-micro font-semibold text-mockup-accent">
-              <span className="h-[6px] w-[6px] rounded-full bg-mockup-accent" />
+            <span className="flex items-center gap-[7px] rounded-full bg-mockup-inverse px-[10px] py-[3px] text-mk-micro font-semibold text-mockup-inverse-ink">
+              <span className="h-[6px] w-[6px] rounded-full bg-mockup-inverse-accent" />
               {t.portalOpen}
             </span>
           </div>

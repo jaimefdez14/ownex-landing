@@ -25,7 +25,7 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const distIndex = resolve(root, "dist/index.html");
 
-const { render, HEAD, CALC_HEAD, HOME, CALCULATOR, OG_LOCALE, env } = await import(resolve(root, "dist-ssr/entry-server.js"));
+const { render, HEAD, CALC_HEAD, BOOKING_HEAD, HOME, CALCULATOR, BOOKING, OG_LOCALE, env } = await import(resolve(root, "dist-ssr/entry-server.js"));
 
 const template = readFileSync(distIndex, "utf8");
 
@@ -107,16 +107,23 @@ for (const locale of LOCALES) {
   console.log(`Prerenderizado listo (${locale}): ${target.replace(root + "/", "")}`);
 }
 
-/* Pagina suelta de la calculadora de costes, en /calculadora/ y /en/cost-calculator/. */
-for (const locale of LOCALES) {
-  const page = withHead(template, locale, CALC_HEAD, CALCULATOR).replace(
-    '<div id="root"></div>',
-    `<div id="root">${render(locale, "calculator")}</div>`,
-  );
-  const target = resolve(root, `dist${CALCULATOR[locale]}index.html`);
-  mkdirSync(dirname(target), { recursive: true });
-  writeFileSync(target, page);
-  console.log(`Prerenderizado listo (calculadora, ${locale}): ${target.replace(root + "/", "")}`);
+/* Paginas sueltas: calculadora de costes y reserva de llamada, cada una en sus dos idiomas. */
+const PAGES = [
+  { page: "calculator", heads: CALC_HEAD, paths: CALCULATOR },
+  { page: "booking", heads: BOOKING_HEAD, paths: BOOKING },
+];
+
+for (const { page: kind, heads, paths } of PAGES) {
+  for (const locale of LOCALES) {
+    const page = withHead(template, locale, heads, paths).replace(
+      '<div id="root"></div>',
+      `<div id="root">${render(locale, kind)}</div>`,
+    );
+    const target = resolve(root, `dist${paths[locale]}index.html`);
+    mkdirSync(dirname(target), { recursive: true });
+    writeFileSync(target, page);
+    console.log(`Prerenderizado listo (${kind}, ${locale}): ${target.replace(root + "/", "")}`);
+  }
 }
 
 rmSync(resolve(root, "dist-ssr"), { recursive: true, force: true });

@@ -19,6 +19,16 @@
       "permanent": true
     },
     {
+      "source": "/reservar",
+      "destination": "/reservar/",
+      "permanent": true
+    },
+    {
+      "source": "/en/book",
+      "destination": "/en/book/",
+      "permanent": true
+    },
+    {
       "source": "/en/cost-calculator",
       "destination": "/en/cost-calculator/",
       "permanent": true

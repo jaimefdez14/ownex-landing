@@ -60,8 +60,21 @@ function indicesDeDirectorio(): PluginOption {
   };
 }
 
+/** En `vite dev` no hay funciones de Vercel. Acepta el envio sin mandarlo a ningun sitio. */
+function leadDePrueba(): PluginOption {
+  return {
+    name: "ownex-lead-de-prueba",
+    configureServer(server) {
+      server.middlewares.use("/api/lead", (_req, res) => {
+        res.setHeader("Content-Type", "application/json");
+        res.end(JSON.stringify({ ok: true }));
+      });
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), indicesDeDirectorio()],
+  plugins: [react(), indicesDeDirectorio(), leadDePrueba()],
   server: {
     port: Number(process.env.PORT) || 5188,
   },

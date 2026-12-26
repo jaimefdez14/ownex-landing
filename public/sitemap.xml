@@ -42,6 +42,24 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://ownex.co/reservar/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ownex.co/reservar/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ownex.co/en/book/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ownex.co/reservar/" />
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ownex.co/en/book/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ownex.co/reservar/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ownex.co/en/book/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ownex.co/reservar/" />
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://ownex.co/articulos/</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://ownex.co/articulos/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://ownex.co/en/articles/" />

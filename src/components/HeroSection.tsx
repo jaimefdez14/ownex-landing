@@ -177,7 +177,7 @@ export function HeroSection() {
             en pildora y DESPUES la ficha de la ronda a escala de telefono, con un
             halo verde detras. Desde `sm` no cambia nada.
           */}
-          <div className="max-w-[920px] text-center sm:text-left">
+          <div className="min-w-0 max-w-[920px] text-center sm:text-left">
             {/*
               EL ROTULO CUALIFICA, NO CATEGORIZA - 29/08/2026.
 
@@ -321,7 +321,7 @@ export function HeroSection() {
                 href="#contact"
                 size="lg"
                 className="max-sm:min-h-[48px] max-sm:rounded-full max-sm:px-[18px] max-sm:text-[16px]"
-                onClick={() => track("cta_click", { location: "hero", label: "Agendar una llamada" })}
+                onClick={() => track("cta_click", { location: "hero", label: "Contactar" })}
               >
                 {t.primary}
                 <ArrowRight aria-hidden="true" size={16} />

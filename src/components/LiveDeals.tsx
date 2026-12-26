@@ -186,7 +186,7 @@ export function LiveDeals() {
         </div>
 
         {/* 22/12/2026: en el movil se deslizan en horizontal, como los casos. */}
-        <ul className="stagger-children -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-3 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden">
+        <ul tabIndex={0} className="stagger-children -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-3 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden">
           {t.deals.map((d, i) => {
             const Icon = d.icon;
             return (
@@ -226,14 +226,14 @@ export function LiveDeals() {
                 </div>
 
                 {/* Fases */}
-                <ol className="relative mt-5 grid grid-cols-3 gap-[6px] sm:gap-2" aria-label={t.phases.join(", ")}>
+                <ol className="relative mt-5 grid grid-cols-3 gap-[6px] max-[359px]:grid-cols-[auto_auto_auto] sm:gap-2" aria-label={t.phases.join(", ")}>
                   {t.phases.map((ph, k) => {
                     const done = k < d.phase;
                     const now = k === d.phase;
                     return (
                       <li key={ph} className="flex flex-col gap-2">
                         <span className={`h-1 rounded-full ${done ? "bg-emerald-400" : now ? "deal-phase-now bg-emerald-400" : "bg-white/15"}`} />
-                        <span className={`flex items-center gap-1 whitespace-nowrap text-[11px] sm:text-[12px] ${now ? "font-medium text-foreground" : done ? "text-text-secondary" : "text-text-tertiary"}`}>
+                        <span className={`flex items-center gap-1 whitespace-nowrap text-[11px] max-[359px]:text-[10px] max-[359px]:tracking-[-0.02em] sm:text-[12px] ${now ? "font-medium text-foreground" : done ? "text-text-secondary" : "text-text-tertiary"}`}>
                           {done && <Check aria-hidden="true" size={12} strokeWidth={3} style={{ color: "#6EE7B7" }} />}
                           {now && <span className="how-live h-[6px] w-[6px] rounded-full bg-emerald-400" />}
                           {ph}
@@ -248,12 +248,12 @@ export function LiveDeals() {
                   {d.facts.map((fact) => {
                     const FIcon = fact.icon;
                     return (
-                      <div key={fact.label} className="flex items-start gap-3">
-                        <FIcon aria-hidden="true" size={14} className="mt-[2px] shrink-0 text-text-tertiary" />
-                        <div className="min-w-0">
-                          <dt className="text-[10px] uppercase tracking-[0.08em] text-text-tertiary">{fact.label}</dt>
-                          <dd className="text-[14px] leading-snug text-foreground">{fact.value}</dd>
-                        </div>
+                      <div key={fact.label} className="relative pl-[26px]">
+                        <dt className="text-[10px] uppercase tracking-[0.08em] text-text-tertiary">
+                          <FIcon aria-hidden="true" size={14} className="absolute left-0 top-[2px]" />
+                          {fact.label}
+                        </dt>
+                        <dd className="text-[14px] leading-snug text-foreground">{fact.value}</dd>
                       </div>
                     );
                   })}

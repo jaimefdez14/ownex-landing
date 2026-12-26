@@ -5,7 +5,7 @@ import { useCopy } from "../i18n/locale";
 
 const COPY = {
   es: { cta: "Contactar" },
-  en: { cta: "Contact" },
+  en: { cta: "Contact us" },
 };
 
 /**

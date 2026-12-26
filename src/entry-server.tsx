@@ -3,8 +3,8 @@ import { App } from "./App";
 import type { Locale } from "./i18n/locale";
 import type { PageKind } from "./lib/page";
 
-export { HEAD, CALC_HEAD } from "./i18n/head";
-export { HOME, CALCULATOR, OG_LOCALE } from "./i18n/routes";
+export { HEAD, CALC_HEAD, BOOKING_HEAD } from "./i18n/head";
+export { HOME, CALCULATOR, BOOKING, OG_LOCALE } from "./i18n/routes";
 export { env } from "./lib/env";
 
 /**

@@ -170,8 +170,8 @@ function StepVisual({ index, on, t }: { index: number; on: boolean; t: (typeof C
     return (
       <div>
         <div className="mb-2 flex items-center justify-between text-caption">
-          <span className="flex items-center gap-2 text-text-secondary">
-            <span className={cn("h-2 w-2 rounded-full", on ? "how-live bg-emerald-400" : "bg-border")} />
+          <span className={cn("flex items-center gap-[7px] rounded-full px-[10px] py-[3px] font-medium transition-colors duration-500", on ? "bg-mockup-inverse text-mockup-inverse-ink" : "bg-mockup-badge text-mockup-muted")}>
+            <span className={cn("h-[6px] w-[6px] rounded-full", on ? "how-live bg-mockup-inverse-accent" : "bg-mockup-dot")} />
             {t.round}
           </span>
           <span className="font-medium text-foreground tabular">{on ? "74\u00a0%" : "0\u00a0%"}</span>
@@ -245,7 +245,7 @@ export function HowItWorks() {
           </Reveal>
         </div>
 
-        <ol ref={trackRef} className="relative grid gap-4 pl-12 lg:grid-cols-4 lg:gap-5 lg:pl-0 lg:pt-14">
+        <ol ref={trackRef} className="relative grid grid-cols-[minmax(0,1fr)] gap-4 pl-12 lg:grid-cols-4 lg:gap-5 lg:pl-0 lg:pt-14">
           {/* Carril de la linea: vertical en movil, horizontal desde lg */}
           <span aria-hidden="true" className="absolute bottom-6 left-[19px] top-6 w-[2px] rounded-full bg-border lg:bottom-auto lg:left-6 lg:right-6 lg:top-[19px] lg:h-[2px] lg:w-auto" />
           <span
