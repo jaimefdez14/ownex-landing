@@ -24,7 +24,7 @@ export type HeadMeta = {
 
 export const HEAD: Localized<HeadMeta> = {
   es: {
-    title: "Ownex | Convierte a tu comunidad en inversores",
+    title: "Financia tu empresa con tu comunidad de clientes | Ownex",
     description:
       "Emisión de acciones o deuda y gestión de inversores en una sola plataforma. Financia tu empresa con tu comunidad, conforme a la Ley 6/2023.",
     ogTitle: "Convierte a tu comunidad en inversores | Ownex",
@@ -34,7 +34,7 @@ export const HEAD: Localized<HeadMeta> = {
     ogImageAlt: "Ownex. Convierte a tu comunidad en inversores.",
   },
   en: {
-    title: "Ownex | Turn your community into investors",
+    title: "Fund your company with your customer community | Ownex",
     description:
       "Equity or debt issuance and investor management in one platform. Raise funding from your community under Spain's Law 6/2023.",
     ogTitle: "Turn your community into investors | Ownex",
