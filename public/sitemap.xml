@@ -258,54 +258,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ownex.co/aviso-legal.html</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://ownex.co/aviso-legal.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://ownex.co/en/legal-notice.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ownex.co/aviso-legal.html" />
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  <url>
-    <loc>https://ownex.co/en/legal-notice.html</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://ownex.co/aviso-legal.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://ownex.co/en/legal-notice.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ownex.co/aviso-legal.html" />
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  <url>
-    <loc>https://ownex.co/privacidad.html</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://ownex.co/privacidad.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://ownex.co/en/privacy.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ownex.co/privacidad.html" />
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  <url>
-    <loc>https://ownex.co/en/privacy.html</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://ownex.co/privacidad.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://ownex.co/en/privacy.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ownex.co/privacidad.html" />
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  <url>
-    <loc>https://ownex.co/cookies.html</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://ownex.co/cookies.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://ownex.co/en/cookies.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ownex.co/cookies.html" />
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  <url>
-    <loc>https://ownex.co/en/cookies.html</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://ownex.co/cookies.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://ownex.co/en/cookies.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ownex.co/cookies.html" />
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  <url>
     <loc>https://ownex.co/articulos/tokenizar-valores-en-espana.html</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://ownex.co/articulos/tokenizar-valores-en-espana.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://ownex.co/en/articles/tokenised-securities-in-spain.html" />
