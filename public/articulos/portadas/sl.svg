@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Una sociedad limitada con un camino cerrado y cuatro abiertos">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#132D24" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#0E0F0C" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="600" fill="#0E0F0C"/>
+  <rect width="1200" height="600" fill="url(#g)"/>
+  <g fill="#8C918A" fill-opacity=".22" stroke="#8C918A" stroke-opacity=".6" stroke-width="2">
+    <rect x="180" y="210" width="84" height="84" rx="8"/><rect x="276" y="210" width="84" height="84" rx="8"/>
+    <rect x="180" y="306" width="84" height="84" rx="8"/><rect x="276" y="306" width="84" height="84" rx="8"/>
+  </g>
+  <g fill="none" stroke-width="2.5" stroke-linecap="round">
+    <path d="M384 300 H 712" stroke="#8C918A" stroke-opacity=".55" stroke-dasharray="2 12"/>
+    <path d="M384 262 C 520 262, 560 120, 860 120" stroke="#10B981"/>
+    <path d="M384 282 C 540 282, 600 220, 860 220" stroke="#10B981"/>
+    <path d="M384 318 C 540 318, 600 380, 860 380" stroke="#10B981"/>
+    <path d="M384 338 C 520 338, 560 480, 860 480" stroke="#10B981"/>
+  </g>
+  <path d="M736 284 l32 32 M768 284 l-32 32" stroke="#8C918A" stroke-width="4" stroke-linecap="round"/>
+  <g fill="#0E0F0C" stroke="#10B981" stroke-width="3">
+    <circle cx="884" cy="120" r="22"/><circle cx="884" cy="220" r="22"/><circle cx="884" cy="380" r="22"/><circle cx="884" cy="480" r="22"/>
+  </g>
+  <g fill="#10B981"><circle cx="884" cy="120" r="8"/><circle cx="884" cy="220" r="8"/><circle cx="884" cy="380" r="8"/><circle cx="884" cy="480" r="8"/></g>
+</svg>

@@ -25,6 +25,7 @@ npm install && npm run build && npm run preview
 | `npm run check:copy` | Comprobaciones automáticas de vocabulario y microtipografía. |
 | `npm run lighthouse` | Informe de Lighthouse en móvil. |
 | `npm run og` | Regenera las dos tarjetas sociales (`og-image.png` y `og-image-en.png`). |
+| `npm run og:articulos` | Genera la imagen de compartir de cada artículo, con su título y su ilustración. Con un texto detrás, solo los que lo contengan. |
 
 ## Dos idiomas: español en `/` e inglés en `/en/`
 
@@ -234,13 +235,14 @@ plazas de un ayuntamiento de Girona. Se buscan y se verifican, siempre.
 El único artículo sin bloque de fuentes es el de venture capital: no hace ninguna afirmación
 normativa, es análisis.
 
-**Si añades un artículo**, hay cuatro sitios que tocar y ninguno es automático (decisión
+**Si añades un artículo**, hay cinco pasos y ninguno es automático (decisión
 consciente: no hay pipeline de contenido en el repo):
 
 1. `public/articulos/<slug>.html`, copiando la estructura de cualquiera de los diez.
 2. La tarjeta en `public/articulos/index.html`, dentro de la rejilla de su categoría.
 3. `public/sitemap.xml`.
 4. `src/data/articulos.ts`, **solo si** quieres que salga en las tres tarjetas de la landing.
+5. `npm run og:articulos -- <slug>` para su imagen de compartir, en español y en inglés.
 
 El vocabulario prohibido del §0 no aplica dentro de `public/articulos/` (ver la excepción en
 `scripts/check-copy.mjs`): quien busca "equity crowdfunding" usa esa palabra y no se le puede

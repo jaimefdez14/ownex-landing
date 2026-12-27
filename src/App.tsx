@@ -8,6 +8,7 @@ import { LiveDeals } from "./components/LiveDeals";
 import { EcosystemSection } from "./components/EcosystemSection";
 import { FAQSection } from "./components/FAQSection";
 import { LegalStrip } from "./components/LegalStrip";
+import { CostBreakdown } from "./components/CostBreakdown";
 import { PricingSection } from "./components/PricingSection";
 import { ResourcesSection } from "./components/ResourcesSection";
 import { RequestModal } from "./components/RequestModal";
@@ -111,7 +112,11 @@ function Page() {
           <BookingPage />
         ) : page === "calculator" ? (
           /* Pagina suelta para prospects (21/12/2026): solo la calculadora de costes. */
-          <PricingSection standalone />
+          <>
+            <PricingSection standalone />
+            {/* 27/12/2026: cada partida explicada en texto, debajo de la cifra. */}
+            <CostBreakdown />
+          </>
         ) : (
         <>
         <div id="value">

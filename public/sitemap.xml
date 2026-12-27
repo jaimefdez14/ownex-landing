@@ -365,4 +365,22 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://ownex.co/articulos/sl-tokenizar-participaciones.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ownex.co/articulos/sl-tokenizar-participaciones.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ownex.co/en/articles/can-an-sl-tokenise-its-shares.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ownex.co/articulos/sl-tokenizar-participaciones.html" />
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ownex.co/en/articles/can-an-sl-tokenise-its-shares.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ownex.co/articulos/sl-tokenizar-participaciones.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ownex.co/en/articles/can-an-sl-tokenise-its-shares.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ownex.co/articulos/sl-tokenizar-participaciones.html" />
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

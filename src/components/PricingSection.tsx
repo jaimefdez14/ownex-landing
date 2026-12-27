@@ -401,6 +401,9 @@ function AddonTag({ label }: { label: string }) {
 export function PricingSection({ standalone = false }: { standalone?: boolean } = {}) {
   const t = useCopy(COPY);
   const sa = useCopy(STANDALONE);
+  /* En la pagina suelta el titulo es h1, asi que lo de dentro sube un nivel. */
+  const StepHeading = standalone ? "h2" : "h3";
+  const CalcHeading = standalone ? "h3" : "h4";
   const f = FORMATS[useLocale()];
   const [amountIdx, setAmountIdx] = useState(6);
   const [invIdx, setInvIdx] = useState(2);
@@ -441,10 +444,10 @@ export function PricingSection({ standalone = false }: { standalone?: boolean } 
 
         {/* ── 1. Emision: cuatro tramos con nombre ── */}
         <Reveal className="mb-5 max-w-[720px]">
-          <h3 className="flex items-baseline gap-3 text-headline text-foreground">
+          <StepHeading className="flex items-baseline gap-3 text-headline text-foreground">
             <span className="text-label font-semibold text-accent-ink tabular">{t.stepOne}</span>
             {t.emissionTitle}
-          </h3>
+          </StepHeading>
           <p className="mt-2 text-body text-text-secondary">{t.emissionSub}</p>
         </Reveal>
         {/*
@@ -532,7 +535,7 @@ export function PricingSection({ standalone = false }: { standalone?: boolean } 
         <Reveal className="mt-6 grid overflow-hidden rounded-xl border border-border lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)]">
           <div className="flex flex-col gap-8 p-6 sm:p-10">
             <div>
-              <h4 className="text-headline text-foreground">{t.calcTitle}</h4>
+              <CalcHeading className="text-headline text-foreground">{t.calcTitle}</CalcHeading>
               {t.calcSub && <p className="mt-2 text-body text-text-secondary">{t.calcSub}</p>}
             </div>
 
@@ -724,10 +727,10 @@ export function PricingSection({ standalone = false }: { standalone?: boolean } 
 
         {/* ── 2. Despues de la emision: tres planes ── */}
         <Reveal className="mb-5 mt-12 max-w-[720px] border-t border-border pt-10 sm:mt-20 sm:pt-16">
-          <h3 className="flex items-baseline gap-3 text-headline text-foreground">
+          <StepHeading className="flex items-baseline gap-3 text-headline text-foreground">
             <span className="text-label font-semibold text-accent-ink tabular">{t.stepTwo}</span>
             {t.afterTitle}
-          </h3>
+          </StepHeading>
           <p className="mt-2 text-body text-text-secondary">{t.afterSub}</p>
         </Reveal>
         <ul tabIndex={0} className="stagger-children -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-4 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden">
