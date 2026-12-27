@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Mesas de un restaurante vistas desde arriba, algunas marcadas como propias">
+  <defs>
+    <radialGradient id="g16" cx=".5" cy=".5" r=".65">
+      <stop offset="0" stop-color="#132D24" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#0E0F0C" stop-opacity="0"/>
+    </radialGradient>
+    <g id="mesa"><circle r="58"/><circle r="34"/></g>
+    <g id="sillas"><circle cy="-86" r="15"/><circle cy="86" r="15"/><circle cx="-86" r="15"/><circle cx="86" r="15"/></g>
+  </defs>
+  <rect width="1200" height="600" fill="#0E0F0C"/>
+  <rect width="1200" height="600" fill="url(#g16)"/>
+  <g fill="#161814" stroke="#5B615A" stroke-width="2.5">
+    <use href="#mesa" x="250" y="170"/><use href="#mesa" x="950" y="170"/><use href="#mesa" x="484" y="430"/><use href="#mesa" x="950" y="430"/>
+    <use href="#sillas" x="250" y="170"/><use href="#sillas" x="950" y="170"/><use href="#sillas" x="484" y="430"/><use href="#sillas" x="950" y="430"/>
+  </g>
+  <g fill="#132D24" stroke="#10B981" stroke-width="3">
+    <use href="#mesa" x="600" y="170"/><use href="#mesa" x="250" y="430"/><use href="#mesa" x="716" y="430"/>
+  </g>
+  <g fill="#10B981">
+    <use href="#sillas" x="600" y="170"/><use href="#sillas" x="250" y="430"/><use href="#sillas" x="716" y="430"/>
+  </g>
+</svg>

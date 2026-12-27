@@ -118,7 +118,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://ownex.co/articulos/que-es-el-equity-crowdfunding.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://ownex.co/en/articles/what-is-equity-crowdfunding.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ownex.co/articulos/que-es-el-equity-crowdfunding.html" />
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -127,7 +127,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://ownex.co/articulos/que-es-el-equity-crowdfunding.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://ownex.co/en/articles/what-is-equity-crowdfunding.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ownex.co/articulos/que-es-el-equity-crowdfunding.html" />
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -226,7 +226,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://ownex.co/articulos/cuanto-puede-invertir-tu-comunidad.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://ownex.co/en/articles/how-much-can-your-community-invest.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ownex.co/articulos/cuanto-puede-invertir-tu-comunidad.html" />
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -235,7 +235,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://ownex.co/articulos/cuanto-puede-invertir-tu-comunidad.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://ownex.co/en/articles/how-much-can-your-community-invest.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ownex.co/articulos/cuanto-puede-invertir-tu-comunidad.html" />
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -379,6 +379,42 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://ownex.co/articulos/sl-tokenizar-participaciones.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://ownex.co/en/articles/can-an-sl-tokenise-its-shares.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ownex.co/articulos/sl-tokenizar-participaciones.html" />
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ownex.co/articulos/financiar-un-restaurante-con-clientes.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ownex.co/articulos/financiar-un-restaurante-con-clientes.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ownex.co/en/articles/fund-a-restaurant-with-your-customers.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ownex.co/articulos/financiar-un-restaurante-con-clientes.html" />
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ownex.co/en/articles/fund-a-restaurant-with-your-customers.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ownex.co/articulos/financiar-un-restaurante-con-clientes.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ownex.co/en/articles/fund-a-restaurant-with-your-customers.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ownex.co/articulos/financiar-un-restaurante-con-clientes.html" />
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ownex.co/articulos/rondas-abiertas-a-la-comunidad-en-espana.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ownex.co/articulos/rondas-abiertas-a-la-comunidad-en-espana.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ownex.co/en/articles/community-rounds-in-spain.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ownex.co/articulos/rondas-abiertas-a-la-comunidad-en-espana.html" />
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ownex.co/en/articles/community-rounds-in-spain.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ownex.co/articulos/rondas-abiertas-a-la-comunidad-en-espana.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ownex.co/en/articles/community-rounds-in-spain.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ownex.co/articulos/rondas-abiertas-a-la-comunidad-en-espana.html" />
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
