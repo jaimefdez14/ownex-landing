@@ -178,6 +178,7 @@ Copia `.env.example` a `.env`. Ninguna es obligatoria para compilar: lo que falt
 |---|---|
 | `VITE_FORM_ENDPOINT` | Destino del formulario. Por defecto `/api/lead`. |
 | `VITE_POSTHOG_KEY` / `VITE_POSTHOG_HOST` | Analítica, host europeo. Sin clave no hay medición **ni banner de consentimiento**. |
+| `?equipo=1` en la dirección | No es una variable. Abierto una vez en un navegador del equipo, ese dispositivo deja de contar en toda la web, artículos incluidos; `?equipo=0` lo deshace (`src/lib/teamDevice.ts`). |
 | `VITE_CONTACT_EMAIL` | Correo de respaldo en el mensaje de fallo del formulario. |
 | `VITE_LINKEDIN_URL`, `VITE_SITE_URL` | Perfil y dominio definitivo. |
 | `VITE_CALENDAR_URL` | Agenda de citas de Google. Sin ella, el formulario termina en su mensaje de siempre. |
@@ -188,7 +189,7 @@ Copia `.env.example` a `.env`. Ninguna es obligatoria para compilar: lo que falt
 
 Los artículos NO son parte de esta aplicación de React. Son HTML estático en
 `public/articulos/`, con su propia hoja (`public/articulos/articulos.css`), su propia cabecera
-y su propio pie. Su único JavaScript es `captacion.js`, para la suscripción por email. La landing prerenderiza UNA sola página
+y su propio pie. Su único JavaScript es `captacion.js`, para la suscripción por email, y `medicion.js`, que carga Vercel Web Analytics salvo en los dispositivos del equipo. La landing prerenderiza UNA sola página
 (`scripts/prerender.mjs` inyecta el HTML dentro de `dist/index.html`), así que meter los
 artículos dentro obligaría a montar enrutado y prerenderizado por ruta para conseguir
 exactamente lo que un fichero HTML ya da gratis: una URL propia, indexable y servida entera al
