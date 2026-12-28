@@ -3,6 +3,7 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 import { App } from "./App";
 import { localeFromPath } from "./i18n/locale";
 import { pageFromPath } from "./lib/page";
+import { applyTeamLink } from "./lib/teamDevice";
 import "./index.css";
 
 /**
@@ -23,6 +24,8 @@ document.documentElement.classList.add("js");
 const locale = localeFromPath(window.location.pathname);
 const page = pageFromPath(window.location.pathname);
 document.documentElement.lang = locale;
+
+applyTeamLink();
 
 const container = document.getElementById("root");
 

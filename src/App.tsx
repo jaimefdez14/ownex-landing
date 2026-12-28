@@ -16,6 +16,7 @@ import { ContactSection, FooterCTA } from "./components/FooterCTA";
 import { FounderNote } from "./components/FounderNote";
 import { MobileCtaBar } from "./components/MobileCtaBar";
 import { ConsentBanner } from "./components/ConsentBanner";
+import { TeamNotice } from "./components/TeamNotice";
 import { JsonLd } from "./components/JsonLd";
 import { Analytics } from "@vercel/analytics/react";
 import { useHashLanding } from "./lib/useHashLanding";
@@ -23,6 +24,7 @@ import { useReveal } from "./lib/useReveal";
 import { useSectionView } from "./lib/useSectionView";
 import { useSpotlight } from "./lib/useSpotlight";
 import { initAnalytics, track, sourceProperties } from "./lib/analytics";
+import { isTeamDevice } from "./lib/teamDevice";
 import { LocaleProvider, useCopy, type Locale } from "./i18n/locale";
 import { PageProvider, usePage, type PageKind } from "./lib/page";
 import { BookingPage } from "./components/BookingPage";
@@ -154,6 +156,7 @@ function Page() {
         </>
       )}
       <ConsentBanner />
+      <TeamNotice />
       <JsonLd />
       {/*
         ANALITICA DE VERCEL - va FUERA del consentimiento, a proposito.
@@ -175,8 +178,11 @@ function Page() {
         `track()` con propiedades de una persona, o se sube a un plan que
         identifique visitantes, deja de valer y hay que meterlo bajo el
         consentimiento como PostHog. Ver `lib/consent.ts`.
+
+        En los dispositivos del equipo no se monta, asi que ni se descarga el script
+        (ver `lib/teamDevice.ts`). No pinta nada, y la hidratacion no se entera.
       */}
-      <Analytics />
+      {isTeamDevice() ? null : <Analytics />}
     </>
   );
 }

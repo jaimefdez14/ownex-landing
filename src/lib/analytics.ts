@@ -33,6 +33,7 @@
 
 import { env } from "./env";
 import { readConsent, subscribeConsent } from "./consent";
+import { isTeamDevice } from "./teamDevice";
 
 type Props = Record<string, unknown>;
 
@@ -419,6 +420,13 @@ function unload() {
 export function initAnalytics() {
   if (!isBrowser()) return;
 
+  /* En un dispositivo del equipo no se carga nada, tampoco si acepta el banner, y se
+     borra el identificador que hubiera de antes. Ver `teamDevice.ts`. */
+  if (isTeamDevice()) {
+    wipeStoredIdentifiers();
+    return;
+  }
+
   if (readConsent() === "granted") {
     load();
     loadGoogle();
@@ -442,7 +450,7 @@ export function initAnalytics() {
 }
 
 export function track(event: AnalyticsEvent, props?: Props) {
-  if (!isBrowser()) return;
+  if (!isBrowser() || isTeamDevice()) return;
 
   /*
     EL IDIOMA VA EN CADA EVENTO - 16/09/2026. Los rotulos que se mandan (`label`) se

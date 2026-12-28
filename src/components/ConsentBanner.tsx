@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { readConsent, setConsent, subscribeConsent } from "../lib/consent";
 import { hasConsentedAnalytics } from "../lib/env";
+import { isTeamDevice } from "../lib/teamDevice";
 import { track } from "../lib/analytics";
 import { useCopy } from "../i18n/locale";
 import { LEGAL } from "../i18n/routes";
@@ -91,7 +92,8 @@ export function ConsentBanner() {
     */
     if (!hasConsentedAnalytics) return;
 
-    setOpen(readConsent() === null);
+    /* A un dispositivo del equipo no se le mide, asi que tampoco se le pregunta. */
+    setOpen(readConsent() === null && !isTeamDevice());
 
     return subscribeConsent((state) => {
       setOpen(state === null);
