@@ -25,7 +25,7 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const distIndex = resolve(root, "dist/index.html");
 
-const { render, HEAD, CALC_HEAD, BOOKING_HEAD, HOME, CALCULATOR, BOOKING, OG_LOCALE, env } = await import(resolve(root, "dist-ssr/entry-server.js"));
+const { render, HEAD, CALC_HEAD, BOOKING_HEAD, INST_HEAD, HOME, CALCULATOR, BOOKING, INSTITUTIONAL, OG_LOCALE, env } = await import(resolve(root, "dist-ssr/entry-server.js"));
 
 const template = readFileSync(distIndex, "utf8");
 
@@ -107,10 +107,11 @@ for (const locale of LOCALES) {
   console.log(`Prerenderizado listo (${locale}): ${target.replace(root + "/", "")}`);
 }
 
-/* Paginas sueltas: calculadora de costes y reserva de llamada, cada una en sus dos idiomas. */
+/* Paginas sueltas: calculadora de costes, reserva de llamada e Institutional, cada una en sus dos idiomas. */
 const PAGES = [
   { page: "calculator", heads: CALC_HEAD, paths: CALCULATOR },
   { page: "booking", heads: BOOKING_HEAD, paths: BOOKING },
+  { page: "institutional", heads: INST_HEAD, paths: INSTITUTIONAL },
 ];
 
 for (const { page: kind, heads, paths } of PAGES) {

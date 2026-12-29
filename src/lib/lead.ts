@@ -7,11 +7,12 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export const isEmail = (value: string) => EMAIL.test(value.trim());
 
 type Lead = {
-  origen: "contacto" | "reserva" | "boletin";
+  origen: "contacto" | "reserva" | "boletin" | "institucional";
   email: string;
   nombre?: string;
   apellido?: string;
   marca?: string;
+  mensaje?: string;
   novedades: boolean;
   locale: Locale;
 };

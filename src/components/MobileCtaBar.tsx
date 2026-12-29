@@ -15,9 +15,8 @@ const COPY = {
  * llegar al formulario desde la mitad de la página era abrir el menú (que
  * además estaba roto, ver `Navbar.tsx`) o seguir bajando hasta el final. Entre
  * los botones del hero y el formulario de contacto hay unas catorce pantallas
- * de scroll sin una sola llamada a la acción a mano. En escritorio eso no pasa
- * porque el botón vive siempre en la barra de navegación; en móvil ese botón no
- * cabe, así que se baja al pie, que es donde está el pulgar.
+ * de scroll sin una sola llamada a la acción a mano. En escritorio, el botón
+ * flotante equivalente lo pone `RequestModal`.
  *
  * Tres decisiones deliberadas:
  *
@@ -31,10 +30,12 @@ const COPY = {
  *    `.mobile-cta-bar` en index.css), o el botón queda debajo de la barra de
  *    gestos.
  *
+ * En Institutional sale en todos los anchos y en azul: alli no hay `RequestModal`.
+ *
  * Sin JavaScript no se pinta, y no pasa nada: es un atajo, no la única vía. El
  * formulario sigue estando al final de la página y en el menú.
  */
-export function MobileCtaBar() {
+export function MobileCtaBar({ institutional = false }: { institutional?: boolean }) {
   const t = useCopy(COPY);
   const [visible, setVisible] = useState(false);
 
@@ -83,9 +84,11 @@ export function MobileCtaBar() {
       data-source="mobile_fab"
       tabIndex={visible ? undefined : -1}
       aria-hidden={!visible}
-      onClick={() => track("cta_click", { location: "mobile_bar", label: "Contactar" })}
+      onClick={() => track("cta_click", { location: institutional ? "institutional_bar" : "mobile_bar", label: "Contactar" })}
       style={{ bottom: "calc(16px + env(safe-area-inset-bottom, 0px))" }}
-      className={`js-only fixed right-4 z-40 inline-flex h-10 items-center gap-2 rounded-full bg-emerald-400 px-4 text-caption font-medium text-on-accent shadow-[0_8px_24px_-10px_rgba(4,120,87,0.6)] transition-all duration-300 active:scale-[0.98] motion-reduce:transition-none md:hidden ${
+      className={`js-only fixed right-4 z-40 inline-flex h-10 items-center gap-2 rounded-full px-4 text-caption font-medium transition-all duration-300 active:scale-[0.98] motion-reduce:transition-none ${
+        institutional ? "bg-[#0B1F3A] text-white shadow-[0_8px_24px_-8px_rgba(11,31,58,0.6)] ring-1 ring-white/20" : "bg-emerald-400 text-on-accent shadow-[0_8px_24px_-10px_rgba(4,120,87,0.6)] md:hidden"
+      } ${
         visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
       }`}
     >

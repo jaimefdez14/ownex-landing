@@ -29,6 +29,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const CARDS = [
   { source: "scripts/assets/og-image.html", target: "public/og-image.png" },
   { source: "scripts/assets/og-image-en.html", target: "public/og-image-en.png" },
+  { source: "scripts/assets/og-institucional.html", target: "public/og-institucional.png" },
+  { source: "scripts/assets/og-institucional-en.html", target: "public/og-institutional-en.png" },
 ];
 
 /* Rutas habituales del navegador, de mas a menos preferida. */

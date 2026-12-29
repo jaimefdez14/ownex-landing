@@ -20,6 +20,9 @@ export const CALCULATOR: Localized<string> = { es: "/calculadora/", en: "/en/cos
 /** Pagina de reserva, para enlazar desde articulos, correos y redes. */
 export const BOOKING: Localized<string> = { es: "/reservar/", en: "/en/book/" };
 
+/** Ownex Institutional: financiacion de grandes proyectos, sin componente de comunidad. */
+export const INSTITUTIONAL: Localized<string> = { es: "/institucional/", en: "/en/institutional/" };
+
 export const RESOURCES_HUB: Localized<string> = { es: "/articulos/", en: "/en/articles/" };
 
 export const LEGAL: Localized<{ notice: string; privacy: string; cookies: string }> = {

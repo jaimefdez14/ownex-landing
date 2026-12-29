@@ -58,6 +58,13 @@ const TIER_LOOK = [
 /* Alturas de la escalera (solo desde lg) y relleno de la barra de capacidad. */
 const TIER_HEIGHT = ["lg:min-h-[250px]", "lg:min-h-[285px]", "lg:min-h-[320px]", "lg:min-h-[355px]"];
 const TIER_BAR = ["12%", "30%", "55%", "100%"];
+/* Ownex Institutional: los tres tramos desde Move, en la paleta azul de la vertical. */
+const INST_LOOK = [
+  { bg: "var(--plan-1, linear-gradient(160deg, #E7EDF4 0%, #C9D7E8 100%))", ink: "#0B1F3A", muted: "#3B4E66", chip: "#FFFFFFAA", mark: "var(--plan-1-mark, #3A6EA51F)", track: "var(--plan-1-track, #3A6EA530)", bar: "var(--plan-1-bar, #2C5784)", ring: "#0B1F3A" },
+  { bg: "var(--plan-2, linear-gradient(160deg, #3A6EA5 0%, #2C5784 100%))", ink: "#FFFFFF", muted: "var(--plan-2-ink, #DCE6F2)", chip: "#FFFFFF2E", mark: "#FFFFFF1F", track: "#FFFFFF33", bar: "var(--plan-2-bar, #FFFFFF)", ring: "#0B1F3A" },
+  { bg: "linear-gradient(160deg, #163056 0%, #0B1F3A 100%)", ink: "#FFFFFF", muted: "var(--plan-3-ink, #B3C9E2)", chip: "#FFFFFF24", mark: "#FFFFFF17", track: "#FFFFFF26", bar: "var(--plan-3-bar, #9BB8D8)", ring: "var(--plan-3-bar, #9BB8D8)" },
+] as const;
+const INST_BAR = ["30%", "55%", "100%"];
 
 /*
   ESTIMACION DE TERCEROS - 20/12/2026. Lo que el emisor paga aparte, directamente
@@ -111,6 +118,59 @@ const INVESTORS = [
 
 const TIER_NAME_PLAIN: Record<TierId, string> = { S: "Start", M: "Move", L: "Launch", XL: "Explore" };
 
+
+/* Ownex Institutional (24/12/2026): mismos planes, sin lenguaje de comunidad. */
+const INST_COPY = {
+  es: {
+    titleMuted: "Una suscripción para gestionar a los inversores después.",
+    lede: "Sin porcentajes sobre el importe suscrito.",
+    apartNote: "Se abonan directamente a cada entidad y ya están incluidos en la estimación de la calculadora. No hay ningún otro gasto.",
+    note: "Incluye la cuota de Ownex y los gastos de terceros: no hay ningún otro coste para emitir. El add-on de lanzamiento es opcional. Precios sin IVA.",
+    taglines: ["Tu primera emisión", "Para crecer", "Grandes proyectos", "Grandes proyectos"],
+    afterSub: "Mensual, para gestionar a tus inversores hasta el vencimiento.",
+    plus: {
+      pitch: "Información periódica para tus inversores.",
+      features: [
+        "1 comunicación al mes, para mantener a los inversores al tanto de todo",
+        "1 pieza de información financiera al trimestre (reporting periódico a inversores)",
+        "Portal del inversor personalizado, con opción de conceder privilegios o beneficios a los inversores",
+        "Gestión de la SPV (en su caso)",
+      ],
+    },
+    elite: { pitch: "Todo Ownex, también lo que viene.", features: ["Múltiples emisiones simultáneas|star", "Mercado secundario|soon"] },
+    matrix: {
+      partners: "Portal del inversor personalizado, con privilegios o beneficios",
+      loyalty: "1 comunicación a los inversores al mes",
+      reporting: "1 pieza de información financiera al trimestre",
+    },
+    addon: "Plan de lanzamiento y landing page a medida::Te ayudamos a diseñar la estrategia, los materiales y la página de la emisión para que tu empresa capte por sí misma la inversión de sus inversores.|addon",
+  },
+  en: {
+    titleMuted: "A subscription to manage your investors afterwards.",
+    lede: "No percentage of the amount subscribed.",
+    apartNote: "Payable directly to each entity and already included in the calculator's estimate. There are no other costs.",
+    note: "Includes the Ownex fee and third-party costs: there is no other cost to issue. The launch add-on is optional. Prices exclude VAT.",
+    taglines: ["Your first issuance", "To grow", "Large projects", "Large projects"],
+    afterSub: "Monthly, to manage your investors until maturity.",
+    plus: {
+      pitch: "Regular reporting for your investors.",
+      features: [
+        "1 investor update a month, to keep investors informed",
+        "1 financial reporting piece a quarter (periodic investor reporting)",
+        "Customised investor portal, with the option to grant privileges or benefits to investors",
+        "SPV management (where applicable)",
+      ],
+    },
+    elite: { pitch: "All of Ownex, including what comes next.", features: ["Multiple simultaneous issuances|star", "Secondary market|soon"] },
+    matrix: {
+      partners: "Customised investor portal, with privileges or benefits",
+      loyalty: "1 investor update a month",
+      reporting: "1 financial reporting piece a quarter",
+    },
+    addon: "Launch plan and custom landing page::We help you design the strategy, materials and issuance page so your company raises the investment from investors itself.|addon",
+  },
+};
+const INST_HIDDEN_ROWS = ["clv", "listing"];
 
 const STANDALONE = {
   es: {
@@ -398,20 +458,50 @@ function AddonTag({ label }: { label: string }) {
  * envia a prospects. Cambia la cabecera y quita los planes de despues de la
  * emision; desde el 21/12/2026 tambien muestra los planes recurrentes.
  */
-export function PricingSection({ standalone = false }: { standalone?: boolean } = {}) {
-  const t = useCopy(COPY);
+export function PricingSection({
+  standalone = false,
+  institutional = false,
+}: { standalone?: boolean; institutional?: boolean } = {}) {
+  /* Ownex Institutional (23/12/2026): desde el tramo Move (1 M€ minimo), en azul. */
+  const tiers = institutional ? TIERS.slice(1) : TIERS;
+  const amounts = institutional ? AMOUNTS.filter((a) => a >= 1_000_000) : AMOUNTS;
+  const looks = institutional ? INST_LOOK : TIER_LOOK;
+  const heights = institutional ? TIER_HEIGHT.slice(1) : TIER_HEIGHT;
+  const bars = institutional ? INST_BAR : TIER_BAR;
+  const base = useCopy(COPY);
+  const ic = useCopy(INST_COPY);
+  const t = institutional
+    ? {
+        ...base,
+        titleMuted: ic.titleMuted,
+        lede: ic.lede,
+        apartNote: ic.apartNote,
+        note: ic.note,
+        taglines: ic.taglines,
+        afterSub: ic.afterSub,
+        matrix: { ...base.matrix, ...ic.matrix },
+        includedList: base.includedList.map((item) => (item.endsWith("|addon") ? ic.addon : item)),
+        legal: [base.legal[0]],
+        plans: {
+          ...base.plans,
+          plus: { ...base.plans.plus, ...ic.plus },
+          elite: { ...base.plans.elite, ...ic.elite },
+        },
+      }
+    : base;
+  const matrix = institutional ? MATRIX.filter((r) => !INST_HIDDEN_ROWS.includes(r.key)) : MATRIX;
   const sa = useCopy(STANDALONE);
   /* En la pagina suelta el titulo es h1, asi que lo de dentro sube un nivel. */
   const StepHeading = standalone ? "h2" : "h3";
   const CalcHeading = standalone ? "h3" : "h4";
   const f = FORMATS[useLocale()];
-  const [amountIdx, setAmountIdx] = useState(6);
+  const [amountIdx, setAmountIdx] = useState(institutional ? 3 : 6);
   const [invIdx, setInvIdx] = useState(2);
 
-  const amount = AMOUNTS[amountIdx];
+  const amount = amounts[amountIdx];
   const investors = INVESTORS[invIdx];
   const calc = useMemo(() => {
-    const tier = TIERS.find((x) => amount <= x.max) ?? TIERS[TIERS.length - 1];
+    const tier = tiers.find((x) => amount <= x.max) ?? tiers[tiers.length - 1];
     const extra = Math.max(0, investors - tier.included);
     const emission = tier.fee + Math.round(extra * EXTRA);
     const third = thirdParty(amount);
@@ -457,23 +547,29 @@ export function PricingSection({ standalone = false }: { standalone?: boolean } 
           una barra indica hasta donde llega cada tramo. Pulsar un tramo lleva la
           calculadora a su importe maximo.
         */}
-        <ul className="stagger-children grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4 lg:items-end">
-          {TIERS.map((tier, i) => {
+        <ul className={cn("stagger-children grid gap-2 sm:gap-3 lg:items-end", institutional ? "grid-cols-1 sm:grid-cols-3" : "grid-cols-2 lg:grid-cols-4")}>
+          {tiers.map((tier, i) => {
             const on = tier === calc.tier;
-            const look = TIER_LOOK[i];
+            const look = looks[i];
             return (
               <Reveal as="li" key={tier.id} delay={i * 80} className="relative">
                 <button
                   type="button"
                   onClick={() => {
-                    setAmountIdx(AMOUNTS.indexOf(tier.max));
+                    setAmountIdx(amounts.indexOf(tier.max));
                     track("pricing_calc", { amount: tier.max, investors, tier: tier.id });
                   }}
                   aria-pressed={on}
                   className={cn(
                     "tier-card group relative flex h-full w-full flex-col overflow-hidden rounded-xl p-4 text-left transition-all duration-300 hover:-translate-y-1 sm:p-6",
-                    TIER_HEIGHT[i],
-                    on ? "shadow-[0_24px_48px_-20px_rgba(6,78,59,0.7)]" : "shadow-[0_12px_32px_-20px_rgba(6,78,59,0.5)]",
+                    heights[i],
+                    institutional
+                      ? on
+                        ? "shadow-[0_24px_48px_-20px_rgba(11,31,58,0.7)]"
+                        : "shadow-[0_12px_32px_-20px_rgba(11,31,58,0.5)]"
+                      : on
+                        ? "shadow-[0_24px_48px_-20px_rgba(6,78,59,0.7)]"
+                        : "shadow-[0_12px_32px_-20px_rgba(6,78,59,0.5)]",
                   )}
                   style={{ background: look.bg, color: look.ink }}
                 >
@@ -505,7 +601,7 @@ export function PricingSection({ standalone = false }: { standalone?: boolean } 
                     <span className="mt-2 block h-1 overflow-hidden rounded-full" style={{ backgroundColor: look.track }}>
                       <span
                         className="tier-bar block h-full rounded-full"
-                        style={{ width: TIER_BAR[i], backgroundColor: look.bar }}
+                        style={{ width: bars[i], backgroundColor: look.bar }}
                       />
                     </span>
                     <span className="mt-4 block text-[28px] font-medium leading-none tracking-[-0.03em] tabular sm:text-[38px]">
@@ -547,7 +643,7 @@ export function PricingSection({ standalone = false }: { standalone?: boolean } 
               <input
                 type="range"
                 min={0}
-                max={AMOUNTS.length - 1}
+                max={amounts.length - 1}
                 step={1}
                 value={amountIdx}
                 aria-valuetext={f.euros(amount)}
@@ -577,7 +673,7 @@ export function PricingSection({ standalone = false }: { standalone?: boolean } 
 
             {/* Tramo resultante, bien visible (20/12/2026): mismo color que su tarjeta de arriba. */}
             {(() => {
-              const look = TIER_LOOK[TIERS.indexOf(calc.tier)];
+              const look = looks[tiers.indexOf(calc.tier)];
               return (
                 <div
                   key={calc.tier.id}
@@ -634,7 +730,7 @@ export function PricingSection({ standalone = false }: { standalone?: boolean } 
                 {t.between} {f.euros(calc.low)} {t.and} {f.euros(calc.high)}
               </p>
             </div>
-            <p className="text-caption text-text-secondary">{amountIdx === AMOUNTS.length - 1 ? t.over : t.note}</p>
+            <p className="text-caption text-text-secondary">{amountIdx === amounts.length - 1 ? t.over : t.note}</p>
             <p className="text-caption text-text-secondary">
               {t.thenPlan} <span className="font-medium text-foreground">{f.euros(PLANS[0].month)}{t.perMonth}</span>
             </p>
@@ -673,7 +769,7 @@ export function PricingSection({ standalone = false }: { standalone?: boolean } 
                 return (
                   <li
                     key={item}
-                    className={cn("flex items-start gap-3 text-body text-foreground", addon && "sm:col-span-2 sm:items-center")}
+                    className={cn("flex items-start gap-3 text-body text-foreground", addon && "sm:col-span-2", addon && !item.includes("::") && "sm:items-center")}
                   >
                     <span
                       className={cn(
@@ -683,10 +779,21 @@ export function PricingSection({ standalone = false }: { standalone?: boolean } 
                     >
                       {addon ? <Plus aria-hidden="true" size={12} strokeWidth={3} /> : <Check aria-hidden="true" size={12} strokeWidth={3} />}
                     </span>
-                    <span className={cn(addon && "flex flex-wrap items-center gap-2 sm:flex-nowrap sm:whitespace-nowrap")}>
-                      {item}
-                      {addon && <AddonTag label={t.addon} />}
-                    </span>
+                    {addon && item.includes("::") ? (
+                      /* Add-on con explicacion (Institutional): titulo y etiqueta, y debajo el detalle. */
+                      <span className="flex flex-col gap-1">
+                        <span className="flex flex-wrap items-center gap-2">
+                          {item.split("::")[0]}
+                          <AddonTag label={t.addon} />
+                        </span>
+                        <span className="text-caption text-text-secondary">{item.split("::")[1]}</span>
+                      </span>
+                    ) : (
+                      <span className={cn(addon && "flex flex-wrap items-center gap-2 sm:flex-nowrap sm:whitespace-nowrap")}>
+                        {item}
+                        {addon && <AddonTag label={t.addon} />}
+                      </span>
+                    )}
                   </li>
                 );
               })}
@@ -831,7 +938,7 @@ export function PricingSection({ standalone = false }: { standalone?: boolean } 
                   </tr>
                 </thead>
                 <tbody>
-                  {MATRIX.map((row) => (
+                  {matrix.map((row) => (
                     <tr key={row.key} className="border-t border-border">
                       <th scope="row" className="px-5 py-3 text-body font-normal text-text-secondary">
                         {(() => {

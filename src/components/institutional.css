@@ -1,0 +1,103 @@
+/* Ownex Institutional, version corta (27/12/2026). Todo va bajo .is para no tocar el resto de la web. */
+/* Azul marino con bronce solo como detalle (28/12/2026). `.inst-vars` envuelve la pagina entera,
+   cabecera y pie incluidos. */
+.inst-vars {
+  --sun: #d8be94; --data: #a17c45; --due: #8d99a6; --panel: #f8f6f1; --panel-ink: #4f4a42; --mark: #4a5a6e;
+  --slice-d: #d8be94; --slice-l: #a17c45;
+  --phase-1: #0b1f3a; --phase-2: #4a5a6e; --phase-3: #a17c45; --phase-4: #c9d1d9;
+  --dusk: linear-gradient(155deg, #0b1f3a 0%, #22354d 55%, #3f5269 100%);
+  --plan-1: linear-gradient(160deg, #f1f3f6 0%, #dfe4ea 100%); --plan-1-bar: #a17c45; --plan-1-mark: #0b1f3a14; --plan-1-track: #0b1f3a24;
+  --plan-2: linear-gradient(160deg, #4a5a6e 0%, #33445a 100%); --plan-2-ink: #e3e7ec; --plan-2-bar: #d8be94;
+  --plan-3-ink: #c5cdd6; --plan-3-bar: #d8be94;
+}
+.inst-vars, .inst-vars .theme-light, .inst-vars .theme-light-alt {
+  --c-accent: 128 98 47; --c-accent-hover: 107 81 37; --c-accent-strong: 128 98 47; --c-accent-ink: 107 81 37;
+  --c-accent-soft: 243 237 226; --c-accent-soft-ink: 107 81 37; --c-mk-accent: 107 81 37; --c-mk-accent-soft: 246 242 234; --c-eyebrow: 107 81 37;
+  --c-foreground: 11 31 58; --c-text-secondary: 79 91 105; --c-text-tertiary: 90 104 120; --c-border: 214 220 227;
+}
+.inst-vars .theme-dark {
+  --c-background: 11 31 58; --c-card: 19 42 72; --c-card-hover: 25 50 86; --c-border: 40 64 98; --c-on-accent: 11 31 58;
+  --c-eyebrow: 216 190 148; --c-accent: 216 190 148; --c-accent-hover: 228 207 172; --c-accent-strong: 216 190 148;
+  --c-accent-ink: 216 190 148; --c-accent-soft: 40 54 74; --c-accent-soft-ink: 228 207 172;
+  --c-foreground: 255 255 255; --c-text-secondary: 197 205 214; --c-text-tertiary: 170 181 194;
+}
+.inst-vars .elite-card { background: linear-gradient(160deg, #1b304c 0%, #0b1f3a 100%); box-shadow: inset 0 0 0 1px rgb(216 190 148 / 40%), 0 24px 48px -24px rgb(11 31 58 / 70%); }
+.inst-vars .included-card { background: #fff; }
+.inst-vars .excluded-card { background: var(--panel); }
+.inst-vars .excluded-card > p { border-color: rgb(var(--c-border)); }
+/* Precios con menos aire entre bloques que en la portada. Solo en esta pagina. */
+.inst-vars #pricing { padding-block: 48px 24px; }
+.inst-vars #pricing > .shell > div:first-child { margin-bottom: 28px; }
+.inst-vars #pricing > .shell > .border-t.max-w-\[720px\] { margin-top: 32px; padding-top: 32px; }
+@media (min-width: 640px) {
+  .inst-vars #pricing { padding-block: 72px 40px; }
+  .inst-vars #pricing > .shell > div:first-child { margin-bottom: 32px; }
+  .inst-vars #pricing > .shell > .border-t.max-w-\[720px\] { margin-top: 44px; padding-top: 40px; }
+}
+@media (max-width: 359px) { .inst-vars footer .flex.items-center.gap-4 { flex-wrap: wrap; justify-content: center; } }
+/* Movil: el carrusel respeta el margen, los deslizadores se tocan bien y nada baja de 12 px. */
+.inst-vars #pricing ul.snap-x { scroll-padding-inline: 16px; }
+.inst-vars .is-form label { font-size: 14px; line-height: 1.35; letter-spacing: 0; text-transform: none; font-weight: 500; }
+@media (max-width: 1023px) {
+  .inst-vars #pricing .text-micro { font-size: 12px; letter-spacing: .06em; }
+  .inst-vars .pricing-range { height: 44px; margin-block: -8px; }
+  .inst-vars .pricing-range::-webkit-slider-thumb { width: 28px; height: 28px; margin-top: -12px; }
+  .inst-vars .pricing-range::-moz-range-thumb { width: 28px; height: 28px; }
+  /* Una linea que baja del bloque de Ownex y entra en cada tarjeta. */
+  .is-branch > li { position: relative; }
+  .is-branch > li::before { content: ""; position: absolute; left: -20px; top: 50%; width: 20px; height: 1.5px; background: var(--data); }
+  .is-branch > li::after { content: ""; position: absolute; left: -20px; top: -12px; bottom: 0; width: 1.5px; background: var(--data); }
+  .is-branch > li:last-child::after { bottom: 50%; }
+}
+.is { --ink: #0b1f3a; color: var(--ink); background: #fff; }
+.is ::selection { background: var(--sun); color: var(--ink); }
+.is :focus-visible { outline: 2px solid var(--sun); outline-offset: 3px; }
+
+/* Portada */
+.is-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .9s ease; }
+.is-photo[data-on="true"] { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .is-photo[data-on="true"] { animation: is-zoom 16s ease-out both; }
+  .is-in { animation: is-lift .9s cubic-bezier(.2, .7, .2, 1) both; }
+  .is-swap { animation: is-swap .4s ease-out both; }
+  .is-in-2 { animation-delay: .12s; }
+  .is-in-3 { animation-delay: .24s; }
+  @supports (animation-timeline: view()) {
+    .is-up { animation: is-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  }
+}
+@keyframes is-zoom { from { transform: scale(1.07); } to { transform: none; } }
+/* El titular solo se desplaza: nunca depende de la animacion para verse. */
+@keyframes is-lift { from { transform: translateY(24px); } to { transform: none; } }
+@keyframes is-swap { from { opacity: 0; } to { opacity: 1; } }
+@keyframes is-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) { .is-photo { transition: none; } }
+
+/* Plataforma */
+.is-dusk { background: var(--dusk); }
+.is-form button[type="submit"] { background: var(--ink); }
+.is-form button[type="submit"]:hover { background: #1b3a63; }
+/* Tras enviar: la misma llamada opcional que en ownex.co, con los colores de esta pagina. */
+.is-form:has(> [role="status"]) { align-self: start; }
+.is-form .glass-card { padding: 0; border: 0; background: none; box-shadow: none; }
+.is-form a.bg-emerald-400 { background: var(--ink); color: #fff; box-shadow: none; }
+.is-form a.bg-emerald-400:hover { background: #1b3a63; }
+.is-form .bg-accent-soft { background: #E7EDF4; }
+.is-form .text-accent-ink { color: var(--ink); }
+.is-form input[type="checkbox"] { accent-color: var(--ink); }
+/* El calendario de Google necesita todo el ancho para enseñar dias y horas a la vez. */
+@media (min-width: 1024px) {
+  .is-contact:has(iframe) { grid-template-columns: minmax(0, 1fr); }
+  .is-contact:has(iframe) > * { grid-column: 1; grid-row: auto; }
+}
+
+/* iPhone 17: pantalla de 402 x 874 puntos, a escala */
+.is-tel { position: relative; width: 432px; height: 904px; border-radius: 77px; background: linear-gradient(90deg, #5d6064 0, #2a2c2f 1.2%, #3b3e42 50%, #2a2c2f 98.8%, #5d6064 100%); box-shadow: 0 60px 90px -30px rgba(11, 31, 58, .55); transform-origin: 0 0; transform: scale(var(--s)); }
+.is-tel::before { content: ""; position: absolute; inset: 3.5px; border-radius: 73.5px; background: #050506; }
+.is-tel-view { position: absolute; left: 15px; top: 15px; width: 402px; height: 874px; border-radius: 62px; overflow: hidden; background: #fff; }
+.is-tel-isle { position: absolute; left: 138px; top: 14px; width: 126px; height: 37px; border-radius: 19px; background: #050506; z-index: 2; }
+.is-tel-home { position: absolute; left: 129px; bottom: 8px; width: 144px; height: 5px; border-radius: 3px; background: #0e0f0c; }
+.is-tel-box { --s: .62; width: calc(432px * var(--s)); height: calc(904px * var(--s)); }
+@media (max-width: 1023px) { .is-tel-box { --s: .66; } }
+@media (min-width: 1280px) { .is-tel-box { --s: .7; } }

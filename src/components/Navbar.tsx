@@ -7,6 +7,7 @@ import { cn } from "../lib/cn";
 import { useActiveSection } from "../lib/useActiveSection";
 import { useCopy, type Localized } from "../i18n/locale";
 import { OwnexLogo } from "./OwnexLogo";
+import { ProductLink } from "./ProductLink";
 
 /*
   "Recursos" apunta al ANCLA de la seccion, no a `/articulos/`, y es a proposito.
@@ -69,23 +70,6 @@ export function Navbar() {
   const links = useCopy(NAV);
   const t = useCopy(COPY);
   const [scrolled, setScrolled] = useState(false);
-  /*
-    DOS BOTONES IDENTICOS EN LA MISMA PANTALLA SE ANULAN - 29/08/2026.
-
-    Sobre el hero, la barra decia "Agendar una llamada" a 60px del boton del hero,
-    que dice exactamente lo mismo. Dos llamadas a la accion con el mismo rotulo y
-    el mismo destino no suman: reparten la atencion y le quitan al de abajo la
-    condicion de UNICO siguiente paso, que es de donde saca su fuerza.
-
-    No se esconde, que seria perder una via de conversion: mientras el hero manda,
-    la barra baja el tono a enlace (sin marco, en gris) y deja el boton al hero;
-    en cuanto el hero sale de pantalla, y con el su boton, recupera su marco y
-    vuelve a ser el unico sitio donde pulsar.
-
-    El umbral es el mismo 60 % de la altura de ventana que usa `MobileCtaBar` para
-    aparecer, y a proposito: son la misma decision en dos anchos distintos.
-  */
-  const [pastHero, setPastHero] = useState(false);
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -96,7 +80,6 @@ export function Navbar() {
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 20);
-      setPastHero(window.scrollY > window.innerHeight * 0.6);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -160,7 +143,7 @@ export function Navbar() {
             <OwnexLogo className="h-[22px] w-auto" />
           </a>
 
-          <ul className="hidden items-center gap-7 lg:flex">
+          <ul className="hidden items-center gap-4 lg:flex xl:gap-7">
             {links.map((link) => {
               const isActive = activeSection === link.href.slice(1);
               return (
@@ -182,7 +165,7 @@ export function Navbar() {
                         la zona pulsable. "FAQ" medi­a 23px de ancho, y el minimo
                         de 24x24 de la WCAG 2.2 (§2.5.8) no lo cumplia por uno.
                       */
-                      "inline-flex min-h-touch items-center gap-2 px-1 -mx-1 text-caption transition-colors hover:text-foreground",
+                      "inline-flex min-h-touch items-center gap-2 whitespace-nowrap px-1 -mx-1 text-caption transition-colors hover:text-foreground",
                       isActive ? "text-foreground" : "text-text-secondary",
                     )}
                   >
@@ -209,17 +192,7 @@ export function Navbar() {
             */}
             <LanguageSwitch />
 
-            <ButtonLink
-              href="#contact"
-              variant={pastHero ? "secondary" : "quiet"}
-              size="sm"
-              onClick={onCta}
-              /* La transicion entre los dos estados ya la da el `base` del boton,
-                 que anima `border-color` y `color`. */
-              className="hidden md:inline-flex"
-            >
-              {t.cta}
-            </ButtonLink>
+            <ProductLink to="institutional" className="hidden md:inline-flex" />
 
             <button
               ref={triggerRef}
@@ -270,6 +243,9 @@ export function Navbar() {
             <ButtonLink href="#contact" size="lg" fullWidth onClick={onCta}>
               {t.cta}
             </ButtonLink>
+          </li>
+          <li className="pt-6">
+            <ProductLink to="institutional" wide />
           </li>
         </ul>
       </div>

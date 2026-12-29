@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { ArrowRight, Send } from "lucide-react";
 import { Button } from "./ui/Button";
-import { Field } from "./ui/Field";
+import { Field, TextareaField } from "./ui/Field";
 import { PermissionCheckbox } from "./ui/PermissionCheckbox";
 import { BookingStep } from "./BookingStep";
 import { BookingSteps } from "./BookingSteps";
@@ -36,6 +36,18 @@ import { LEGAL } from "../i18n/routes";
  *
  * Sin `VITE_CALENDAR_URL` no hay calendario en ninguno de los dos.
  */
+
+/** Institutional añade un campo opcional sobre el activo y la operacion. */
+const INSTITUTIONAL_COPY = {
+  es: {
+    label: "Activo, importe, plazo e inversores previos",
+    placeholder: "Nave logística arrendada, 5\u00a0M€ a cinco años, 300 inversores en operaciones anteriores",
+  },
+  en: {
+    label: "Asset, amount, term and previous investors",
+    placeholder: "Leased logistics building, €5M over five years, 300 investors in previous deals",
+  },
+};
 
 type FieldName = "nombre" | "email" | "marca";
 type Errors = Partial<Record<FieldName, string>>;
@@ -127,8 +139,13 @@ function validate(values: Record<FieldName, string>, copy: Copy, field?: FieldNa
   return all[field] ? { [field]: all[field] } : {};
 }
 
-export function LeadForm({ flow = "contact" }: { flow?: "contact" | "call" }) {
+export function LeadForm({
+  flow = "contact",
+  institutional = false,
+}: { flow?: "contact" | "call"; institutional?: boolean }) {
   const t = useCopy(COPY);
+  const it = useCopy(INSTITUTIONAL_COPY);
+  const [message, setMessage] = useState("");
   const legal = useCopy(LEGAL);
   const locale = useLocale();
   /* La portada tiene dos copias (ventana y seccion): sin prefijo compartirian ids. */
@@ -196,11 +213,13 @@ export function LeadForm({ flow = "contact" }: { flow?: "contact" | "call" }) {
     try {
       const [nombre, ...apellido] = values.nombre.trim().split(/\s+/);
       await sendLead({
-        origen: isCall ? "reserva" : "contacto",
+        /* Etiqueta el contacto en la audiencia y en el registro. */
+        origen: institutional ? "institucional" : isCall ? "reserva" : "contacto",
         nombre,
         apellido: apellido.join(" "),
         email: values.email.trim(),
         marca: values.marca.trim(),
+        ...(message.trim() ? { mensaje: message.trim() } : {}),
         novedades: news,
         locale,
       });
@@ -234,7 +253,7 @@ export function LeadForm({ flow = "contact" }: { flow?: "contact" | "call" }) {
   }
 
   return (
-    <form noValidate onSubmit={onSubmit} onFocus={onFirstFocus} className="glass-card space-y-5 p-5 sm:p-8 md:p-10">
+    <form noValidate onSubmit={onSubmit} onFocus={onFirstFocus} className={institutional ? "max-w-[640px] space-y-5" : "glass-card space-y-5 p-5 sm:p-8 md:p-10"}>
       {isCall && showsCalendar ? <BookingSteps current={1} /> : null}
 
       {/*
@@ -285,6 +304,21 @@ export function LeadForm({ flow = "contact" }: { flow?: "contact" | "call" }) {
         onBlur={onBlurField("marca")}
         error={errors.marca}
       />
+
+      {institutional ? (
+        <div className="[&_textarea]:w-full">
+          <TextareaField
+            id={`${id}-mensaje`}
+            label={it.label}
+            optional
+            rows={4}
+            maxLength={2000}
+            placeholder={it.placeholder}
+            value={message}
+            onChange={(event) => setMessage(event.target.value)}
+          />
+        </div>
+      ) : null}
 
       {/*
         Opcional y sin marcar: publicidad por correo solo con permiso expreso

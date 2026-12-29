@@ -29,6 +29,8 @@ import { LocaleProvider, useCopy, type Locale } from "./i18n/locale";
 import { PageProvider, usePage, type PageKind } from "./lib/page";
 import { BookingPage } from "./components/BookingPage";
 import { CalculatorHeader } from "./components/CalculatorHeader";
+import { InstitutionalHeader, InstitutionalPage } from "./components/InstitutionalPage";
+import { InstitutionalTeaser } from "./components/InstitutionalTeaser";
 
 /**
  * La pagina entera, en el idioma que dicte la URL (ver `i18n/locale.tsx`). El
@@ -70,7 +72,7 @@ function Page() {
   }, []);
 
   return (
-    <>
+    <div className={page === "institutional" ? "inst-vars contents" : "contents"}>
       {/*
         El salto va a `#main`, no a `#hero`. El rotulo dice "Saltar al contenido"
         y `<main>` ES el contenido: `#hero` es solo su primera seccion, asi que
@@ -85,7 +87,9 @@ function Page() {
         {skip}
       </a>
 
-      {page !== "home" ? (
+      {page === "institutional" ? (
+        <InstitutionalHeader />
+      ) : page !== "home" ? (
         <CalculatorHeader />
       ) : (
         <>
@@ -110,7 +114,9 @@ function Page() {
           (ver RequestModal). Fuera del recorrido, sin borrar: el desajuste, la
           tesis, las cifras, el marco de producto y la calculadora de capital.
         */}
-        {page === "booking" ? (
+        {page === "institutional" ? (
+          <InstitutionalPage />
+        ) : page === "booking" ? (
           <BookingPage />
         ) : page === "calculator" ? (
           /* Pagina suelta para prospects (21/12/2026): solo la calculadora de costes. */
@@ -137,6 +143,7 @@ function Page() {
           <LiveDeals />
           <BrandCases />
         </div>
+        <InstitutionalTeaser />
         <PricingSection />
         <FounderNote />
         <ContactSection />
@@ -149,7 +156,10 @@ function Page() {
       </main>
 
       <FooterCTA />
-      {page === "booking" ? null : (
+      {/* Institutional lleva a su propio formulario, sin ventana. */}
+      {page === "booking" ? null : page === "institutional" ? (
+        <MobileCtaBar institutional />
+      ) : (
         <>
           <MobileCtaBar />
           <RequestModal />
@@ -183,6 +193,6 @@ function Page() {
         (ver `lib/teamDevice.ts`). No pinta nada, y la hidratacion no se entera.
       */}
       {isTeamDevice() ? null : <Analytics />}
-    </>
+    </div>
   );
 }

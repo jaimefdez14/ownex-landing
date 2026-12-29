@@ -1,7 +1,9 @@
 import { faqItems } from "../data/faq";
 import { env } from "../lib/env";
 import { useCopy, useLocale } from "../i18n/locale";
-import { HOME } from "../i18n/routes";
+import { HOME, INSTITUTIONAL } from "../i18n/routes";
+import { usePage } from "../lib/page";
+import { useInstitutional } from "./institutionalCopy";
 
 /**
  * Datos estructurados: Organization y FAQPage.
@@ -23,7 +25,11 @@ const LANGUAGE_TAG = { es: "es-ES", en: "en-GB" };
 
 export function JsonLd() {
   const locale = useLocale();
-  const items = useCopy(faqItems);
+  /* Institutional declara las preguntas que enseña, no las de la portada. */
+  const inst = usePage() === "institutional";
+  const homeItems = useCopy(faqItems);
+  const { t } = useInstitutional();
+  const items = inst ? t.faq.items.map(([question, answer]) => ({ question, answer })) : homeItems;
   const description = useCopy(ORG_DESCRIPTION);
 
   const data = [
@@ -48,7 +54,7 @@ export function JsonLd() {
       "@context": "https://schema.org",
       "@type": "FAQPage",
       inLanguage: LANGUAGE_TAG[locale],
-      url: `${env.siteUrl.replace(/\/$/, "")}${HOME[locale]}`,
+      url: `${env.siteUrl.replace(/\/$/, "")}${(inst ? INSTITUTIONAL : HOME)[locale]}`,
       mainEntity: items.map((item) => ({
         "@type": "Question",
         name: item.question,

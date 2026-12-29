@@ -4,7 +4,7 @@ import { clearConsent } from "../lib/consent";
 import { hasConsentedAnalytics } from "../lib/env";
 import { Reveal } from "./ui/Reveal";
 import { useCopy, type Localized } from "../i18n/locale";
-import { CALCULATOR, HOME, LEGAL, RESOURCES_HUB } from "../i18n/routes";
+import { CALCULATOR, HOME, INSTITUTIONAL, LEGAL, RESOURCES_HUB } from "../i18n/routes";
 import { usePage } from "../lib/page";
 import { OwnexLogo } from "./OwnexLogo";
 
@@ -19,6 +19,7 @@ const navLinks: Localized<{ href: string; label: string }[]> = {
     { href: "#faq", label: "Preguntas" },
     { href: RESOURCES_HUB.es, label: "Recursos" },
     { href: CALCULATOR.es, label: "Calculadora de costes de emisión" },
+    { href: INSTITUTIONAL.es, label: "Ownex Institutional" },
   ],
   en: [
     { href: "#legal", label: "Regulation" },
@@ -28,6 +29,25 @@ const navLinks: Localized<{ href: string; label: string }[]> = {
     { href: "#faq", label: "FAQ" },
     { href: RESOURCES_HUB.en, label: "Resources" },
     { href: CALCULATOR.en, label: "Issuance cost calculator" },
+    { href: INSTITUTIONAL.en, label: "Ownex Institutional" },
+  ],
+};
+
+/* Institutional enlaza a sus propias secciones. */
+const instLinks: Localized<{ href: string; label: string }[]> = {
+  es: [
+    { href: "#regulacion", label: "Regulación" },
+    { href: "#sectores", label: "Sectores" },
+    { href: "#proceso", label: "Proceso" },
+    { href: "#pricing", label: "Precio" },
+    { href: "#preguntas", label: "Preguntas frecuentes" },
+  ],
+  en: [
+    { href: "#regulacion", label: "Regulation" },
+    { href: "#sectores", label: "Sectors" },
+    { href: "#proceso", label: "Process" },
+    { href: "#pricing", label: "Pricing" },
+    { href: "#preguntas", label: "FAQ" },
   ],
 };
 
@@ -144,7 +164,10 @@ export function FooterCTA() {
   /* En las paginas sueltas (calculadora y reserva) las anclas de la landing no existen: se
      enlazan con su ruta delante para volver a la portada. */
   const prefix = page === "home" ? "" : home;
-  const links = useCopy(navLinks).map((l) => (l.href.startsWith("#") ? { ...l, href: prefix + l.href } : l));
+  const inst = page === "institutional";
+  const ownLinks = useCopy(instLinks);
+  const homeLinks = useCopy(navLinks).map((l) => (l.href.startsWith("#") ? { ...l, href: prefix + l.href } : l));
+  const links = inst ? ownLinks : homeLinks;
   const legalPaths = useCopy(LEGAL);
 
   const legalLinks = [
@@ -160,8 +183,9 @@ export function FooterCTA() {
         <div className="shell py-12">
           <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
             <div className="flex items-center gap-4">
-              <a href={page === "home" ? "#hero" : home} className="inline-flex min-h-touch items-center" aria-label={t.home}>
-                <OwnexLogo className="h-[20px] w-auto text-foreground" />
+              <a href={page === "home" || inst ? "#hero" : home} className="inline-flex min-h-touch items-center" aria-label={t.home}>
+                <OwnexLogo className="h-[20px] w-auto text-foreground" slice={inst ? "var(--slice-d)" : undefined} />
+                {inst ? <span className="ml-[10px] text-[15px] leading-none text-foreground opacity-85">Institutional</span> : null}
               </a>
 
               {/*
