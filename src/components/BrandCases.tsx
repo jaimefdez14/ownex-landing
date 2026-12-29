@@ -89,7 +89,7 @@ const COPY = {
         terms: "2,5\u00a0% del capital, acciones desde 100\u00a0€",
         raised: 100,
         members: "1.180 socios",
-        perks: ["20\u00a0% de descuento de por vida", "Prenda exclusiva cada temporada"],
+        perks: ["10\u00a0% de descuento de por vida", "Prenda exclusiva cada temporada"],
       },
       {
         brand: "Bodega Vallecruz",
@@ -202,7 +202,7 @@ const COPY = {
         terms: `${(25 / 10).toFixed(1)}% of the capital, shares from €100`,
         raised: 100,
         members: "1,180 shareholders",
-        perks: ["Lifetime 20% discount", "Exclusive piece every season"],
+        perks: ["Lifetime 10% discount", "Exclusive piece every season"],
       },
       {
         brand: "Bodega Vallecruz",
