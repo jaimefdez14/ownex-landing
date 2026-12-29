@@ -115,6 +115,18 @@ const queue: Array<[AnalyticsEvent, Props | undefined]> = [];
 
 const isBrowser = () => typeof window !== "undefined";
 
+/*
+  SOLO SE MIDE EN LA WEB PUBLICADA - 29/12/2026. Las pruebas en local, las vistas
+  previas y la direccion de `vercel.app` iban al mismo proyecto que las visitas.
+  Van escritos a mano y no leidos de `VITE_SITE_URL`: un valor mal puesto en Vercel
+  apagaria la medicion en silencio.
+*/
+const MEASURED_HOSTS = new Set(["ownex.co", "www.ownex.co"]);
+
+/** Esta visita se mide, siempre que ademas haya consentimiento. */
+const isMeasured = () =>
+  isBrowser() && MEASURED_HOSTS.has(window.location.hostname) && !isTeamDevice();
+
 /** Parametros de campana y procedencia, adjuntos a la vista inicial. */
 export function sourceProperties(): Props {
   if (!isBrowser()) return {};
@@ -420,9 +432,10 @@ function unload() {
 export function initAnalytics() {
   if (!isBrowser()) return;
 
-  /* En un dispositivo del equipo no se carga nada, tampoco si acepta el banner, y se
-     borra el identificador que hubiera de antes. Ver `teamDevice.ts`. */
-  if (isTeamDevice()) {
+  /* Fuera de la web publicada o en un dispositivo del equipo (`teamDevice.ts`) no se
+     carga nada, tampoco si se acepta el banner, y se borra el identificador que
+     hubiera de antes. */
+  if (!isMeasured()) {
     wipeStoredIdentifiers();
     return;
   }
@@ -450,7 +463,7 @@ export function initAnalytics() {
 }
 
 export function track(event: AnalyticsEvent, props?: Props) {
-  if (!isBrowser() || isTeamDevice()) return;
+  if (!isMeasured()) return;
 
   /*
     EL IDIOMA VA EN CADA EVENTO - 16/09/2026. Los rotulos que se mandan (`label`) se

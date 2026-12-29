@@ -177,7 +177,7 @@ Copia `.env.example` a `.env`. Ninguna es obligatoria para compilar: lo que falt
 | Variable | Para qué |
 |---|---|
 | `VITE_FORM_ENDPOINT` | Destino del formulario. Por defecto `/api/lead`. |
-| `VITE_POSTHOG_KEY` / `VITE_POSTHOG_HOST` | Analítica, host europeo. Sin clave no hay medición **ni banner de consentimiento**. |
+| `VITE_POSTHOG_KEY` / `VITE_POSTHOG_HOST` | Analítica, host europeo. Sin clave no hay medición **ni banner de consentimiento**. Con clave, PostHog y Google Analytics solo miden en `ownex.co`, no en local ni en `vercel.app`. |
 | `?equipo=1` en la dirección | No es una variable. Abierto una vez en un navegador del equipo, ese dispositivo deja de contar en toda la web, artículos incluidos; `?equipo=0` lo deshace (`src/lib/teamDevice.ts`). |
 | `VITE_CONTACT_EMAIL` | Correo de respaldo en el mensaje de fallo del formulario. |
 | `VITE_LINKEDIN_URL`, `VITE_SITE_URL` | Perfil y dominio definitivo. |
