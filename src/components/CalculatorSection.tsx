@@ -667,7 +667,7 @@ export function CalculatorSection() {
     if (esDeuda) {
       /*
         EN EL IDIOMA DEL LEAD, que es el idioma en el que ha simulado. Va a
-        Mailchimp como campo del contacto (`api/lead.ts`) y es lo que el lead
+        Resend como propiedad del contacto (`api/lead.ts`) y es lo que el lead
         recibe, asi que un desglose en espanol para quien entro por `/en/` seria
         peor que no mandarlo.
       */

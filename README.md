@@ -166,9 +166,14 @@ docblock de cada uno de esos dos ficheros.
 
 Lo que cambia en el circuito de lead: el envio lleva ahora un campo `modalidad`
 (`"equity"` o `"deuda"`), que `api/lead.ts` valida contra una lista blanca, guarda en el
-registro y manda a Mailchimp **como etiqueta**. Se eligio etiqueta y no merge field a
-proposito: las etiquetas se crean solas la primera vez que se usan, asi que segmentar una
-campana por instrumento no exige tocar nada en la audiencia.
+contacto como propiedad propia, para poder filtrar por ella.
+
+## Los contactos, en Resend (29/12/2026)
+
+`api/lead.ts` guarda cada contacto en Resend y manda un aviso al equipo. Si uno de los dos
+falla, el otro conserva a la persona, y solo se le pide que reintente si fallan los dos.
+Marcar la casilla basta para suscribirse, sin correo de confirmacion. Hasta esa fecha se guardaban en Mailchimp. Las propiedades de los contactos se crean una vez
+con `npm run resend:propiedades`, y hay que repetirlo si se añade alguna en `api/_resend.ts`.
 
 ## Variables de entorno
 
@@ -182,8 +187,9 @@ Copia `.env.example` a `.env`. Ninguna es obligatoria para compilar: lo que falt
 | `VITE_CONTACT_EMAIL` | Correo de respaldo en el mensaje de fallo del formulario. |
 | `VITE_LINKEDIN_URL`, `VITE_SITE_URL` | Perfil y dominio definitivo. |
 | `VITE_CALENDAR_URL` | Agenda de citas de Google. Sin ella, el formulario termina en su mensaje de siempre. |
-| `MAILCHIMP_API_KEY`, `MAILCHIMP_SERVER_PREFIX`, `MAILCHIMP_AUDIENCE_ID` | Solo servidor: donde se guarda el contacto. |
-| `LEAD_REGISTRY_WEBHOOK` | Solo servidor: hoja de solicitudes y aviso por correo (`docs/aviso-solicitudes.gs`). Opcional. |
+| `RESEND_API_KEY` | Solo servidor: guarda los contactos y manda los correos. Con acceso completo. |
+| `AVISO_CONTACTOS` | Solo servidor: a quién se avisa de cada contacto. |
+| `CORREO_REMITENTE` | Solo servidor: remitente de los correos. Por defecto, `Ownex <hola@ownex.co>`. |
 
 ## El hub de recursos
 
@@ -310,7 +316,7 @@ Sobre el build real en Chrome:
 - **Resuelto el 02/09/2026:** los tres textos legales dejan de ser un borrador. El titular pasa a
   ser Jaime Fernández Elegido como persona física (mismo patrón que `savryapp.com`), desaparecen
   los `[PENDIENTE]` y el aviso ámbar de documento en revisión, y la política de privacidad nombra
-  a los encargados reales (Vercel, Mailchimp, PostHog) en lugar de afirmar que todos están en el
+  a los encargados reales (Vercel, Mailchimp y PostHog entonces; Resend en lugar de Mailchimp desde el 29/12/2026) en lugar de afirmar que todos están en el
   Espacio Económico Europeo, que no era cierto. Queda pendiente **dar de alta los buzones
   `hola@ownex.co` y `privacidad@ownex.co`**: las tres páginas ya los publican, y el de privacidad
   es el canal de ejercicio de derechos del RGPD, así que tiene que recibir correo de verdad.

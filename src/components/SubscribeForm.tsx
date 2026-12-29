@@ -14,8 +14,8 @@ import { LEGAL } from "../i18n/routes";
  * SUSCRIPCION - 26/12/2026. Para quien lee y todavia no quiere una llamada.
  *
  * Solo pide el email y el permiso, y despues ofrece agendar una llamada. Aqui la casilla es obligatoria porque lo que se
- * pide es recibir esos correos. El alta queda pendiente hasta que la persona la
- * confirma en su buzon (ver `api/lead.ts`). La version de los articulos, que son
+ * pide es recibir esos correos. Marcarla basta, sin correo de confirmacion
+ * (ver `api/lead.ts`). La version de los articulos, que son
  * HTML sin React, esta en `public/articulos/captacion.js`.
  */
 const COPY = {
@@ -28,8 +28,8 @@ const COPY = {
     emailError: "Indica un email válido.",
     permissionError: "Marca la casilla para poder escribirte.",
     network: "No se ha podido enviar. Inténtalo de nuevo.",
-    sentTitle: "Revisa tu email.",
-    sentBody: "Confirma la suscripción desde el mensaje que te hemos enviado.",
+    sentTitle: "Ya estás en la lista.",
+    sentBody: "Recibirás las guías, los artículos y las novedades de Ownex en tu email.",
     call: "Si quieres, agenda también una llamada de 30 minutos.",
     legal: "Ownex Solutions, S.L. trata tu email para enviarte estas comunicaciones. Más información y derechos en la",
     legalLink: "política de privacidad",
@@ -43,8 +43,8 @@ const COPY = {
     emailError: "Enter a valid email.",
     permissionError: "Tick the box so we can write to you.",
     network: "It couldn't be sent. Try again.",
-    sentTitle: "Check your email.",
-    sentBody: "Confirm your subscription from the message we have sent you.",
+    sentTitle: "You’re on the list.",
+    sentBody: "You’ll receive our guides, articles and news in your inbox.",
     call: "If you like, schedule a 30-minute call too.",
     legal: "Ownex Solutions, S.L. processes your email to send you these messages. More information and your rights in the",
     legalLink: "privacy policy",

@@ -23,7 +23,7 @@ import { LEGAL } from "../i18n/routes";
  * Aqui se conserva su aspecto exacto y se le conecta el circuito real que ya
  * funcionaba en la v1: POST al endpoint configurable, campo trampa, descarte de
  * envios instantaneos, validacion con mensajes propios, estado de fallo y aviso
- * interno mas correo de confirmacion desde `api/lead.ts`.
+ * interno desde `api/lead.ts`.
  *
  * Se conserva ademas el campo de empresa, que el original no tenia: es el dato
  * que cualifica al lead y el que usa el asunto del aviso interno.
