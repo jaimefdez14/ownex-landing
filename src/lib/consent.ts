@@ -8,9 +8,9 @@
  *
  * TRES REGLAS QUE ESTE MODULO EXISTE PARA GARANTIZAR:
  *
- * 1. NADA antes del si. PostHog no se carga siquiera mientras el estado sea
- *    `null`. No es que se cargue y no capture: es que no se descarga el fichero.
- *    Un rechazo no puede dejar rastro de red.
+ * 1. NADA en el equipo antes del si. PostHog no se carga siquiera mientras el
+ *    estado sea `null`: no se descarga el fichero. Con un rechazo se cuenta la
+ *    visita sin cookies ni almacenamiento (30/12/2026, `loadAnonymous`).
  * 2. Rechazar cuesta lo mismo que aceptar. La AEPD lo pide explicitamente, y el
  *    banner lo cumple con dos botones del mismo tamano y en el mismo sitio; aqui
  *    se cumple con que `denied` sea un estado que se guarda igual que `granted`,

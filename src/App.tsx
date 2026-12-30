@@ -172,8 +172,8 @@ function Page() {
         ANALITICA DE VERCEL - va FUERA del consentimiento, a proposito.
 
         Por que existe teniendo PostHog: PostHog no arranca hasta que alguien
-        acepta en el banner, o sea que la mayoria del trafico no se cuenta en
-        ninguna parte. Esto da el recuento base de visitas y navegaciones de
+        contesta al banner, y de quien rechaza solo cuenta la visita, asi que
+        quien no contesta no se cuenta en ninguna parte. Esto da el recuento base de visitas y navegaciones de
         TODO el mundo, que es justo lo que faltaba. No sustituye a PostHog: no
         graba recorrido, no lleva parametros de campana propios y no sabe nada
         de embudos.

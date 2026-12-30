@@ -19,16 +19,20 @@
  * grabacion de sesion.
  *
  * LA REGLA QUE NO SE NEGOCIA: mientras no haya un si explicito, este modulo NO
- * carga PostHog. No se importa el modulo, no se hace una sola peticion de red.
- * Ver `consent.ts`. Un rechazo tiene que ser indistinguible de no tener
- * analitica instalada.
+ * escribe nada en el navegador, no graba y no reconoce a nadie. Ver `consent.ts`.
+ *
+ * QUIEN RECHAZA SE CUENTA, NADA MAS - 30/12/2026, decision de Jaime. Hasta hoy un
+ * rechazo era indistinguible de no tener analitica. Desde hoy suma una visita
+ * anonima, sin cookies ni almacenamiento (`loadAnonymous`). Quien todavia no ha
+ * contestado al banner sigue sin cargar PostHog. Lo que se envia esta en
+ * `ANONYMOUS_PROPS` y lo que se dice de ello, en `public/privacidad.html` §4.
  *
  * DOS DECISIONES QUE SE MANTIENEN DE LA VERSION ANTERIOR:
  * 1. Se carga de forma diferida, despues del primer pintado, para no penalizar
  *    el LCP. Ahora ademas se carga despues de una interaccion humana, asi que
  *    nunca compite con la primera pantalla.
- * 2. `posthog-js` sigue siendo una importacion dinamica, o sea que quien
- *    rechaza no descarga ni un byte de la libreria.
+ * 2. `posthog-js` sigue siendo una importacion dinamica, o sea que quien no ha
+ *    contestado al banner no descarga ni un byte de la libreria.
  */
 
 import { env } from "./env";
@@ -89,10 +93,8 @@ export type AnalyticsEvent =
   */
   | "surface_select"
   /*
-    Respuesta al banner de consentimiento. Solo se envia el "acepto", por un
-    motivo evidente: el "rechazo" no se puede medir sin medir a quien acaba de
-    pedir que no se le mida. La proporcion se estima comparando visitas del
-    servidor con visitas de PostHog, no instrumentando el no.
+    Respuesta al banner de consentimiento. Solo se envia el "acepto". Quien
+    rechaza suma una visita anonima (`loadAnonymous`), sin un evento propio.
   */
   | "consent_granted"
   /*
@@ -111,6 +113,8 @@ type PostHogClient = {
 
 let client: PostHogClient | null = null;
 let loading = false;
+/** El cliente en marcha es el del recuento anonimo, que solo manda la visita. */
+let anonymous = false;
 const queue: Array<[AnalyticsEvent, Props | undefined]> = [];
 
 const isBrowser = () => typeof window !== "undefined";
@@ -272,6 +276,110 @@ function load() {
   whenIdle(start);
 }
 
+/* ═══════════════════ RECUENTO ANONIMO DE QUIEN RECHAZA ════════════════════
+ *
+ * `cookieless_mode: "always"` no crea cookie ni toca el almacenamiento. PostHog
+ * separa unas visitas de otras en su servidor, con un codigo que sale de la IP y
+ * del navegador, cambia cada dia y no se puede deshacer.
+ *
+ * Exige «Cookieless tracking» activado en el proyecto de PostHog (Settings > Web
+ * analytics). Apagado, PostHog descarta estas visitas sin avisar.
+ */
+
+/** Lo unico que sale del navegador. Una propiedad nueva se queda fuera hasta que se anada aqui. */
+const ANONYMOUS_PROPS = new Set([
+  /* Las que PostHog necesita para aceptar el evento y calcular el codigo del dia. */
+  "token", "distinct_id", "$cookieless_mode", "$raw_user_agent", "$host", "$lib", "$lib_version",
+  "$process_person_profile", "$insert_id", "$time",
+  /* Pagina, procedencia y tipo de aparato. */
+  "$pathname", "$current_url", "$referrer", "$referring_domain",
+  "utm_source", "utm_medium", "utm_campaign",
+  "$device_type", "$os", "$browser",
+]);
+
+const withoutQuery = (value: unknown) =>
+  typeof value === "string" ? value.split(/[?#]/)[0] : value;
+
+type Captured = { event: string; properties: Props; $set?: Props; $set_once?: Props };
+
+/** Deja pasar la visita y su final, recortados. Exportada para poder probarla. */
+export function anonymise(captured: Captured | null): Captured | null {
+  if (!captured || (captured.event !== "$pageview" && captured.event !== "$pageleave")) return null;
+
+  const properties: Props = {};
+  for (const [key, value] of Object.entries(captured.properties)) {
+    if (ANONYMOUS_PROPS.has(key)) properties[key] = value;
+  }
+
+  /* Sin parametros en ninguna direccion: ahi puede viajar un codigo que identifique. */
+  properties.$current_url = withoutQuery(properties.$current_url);
+  properties.$referrer = withoutQuery(properties.$referrer);
+
+  /* El codigo de un enlace personal dice de quien es la visita, asi que no sale. */
+  if (properties.utm_medium === "personal") {
+    delete properties.utm_source;
+    delete properties.utm_medium;
+    delete properties.utm_campaign;
+  }
+
+  properties.sin_cookies = true;
+  properties.idioma = document.documentElement.lang || "es";
+
+  const clean = { ...captured, properties };
+  delete clean.$set;
+  delete clean.$set_once;
+  return clean;
+}
+
+function loadAnonymous() {
+  if (!isBrowser() || loading || client || !env.posthogKey) return;
+  loading = true;
+
+  whenIdle(() => {
+    /* Pudo cambiar de idea entre la programacion y la ejecucion. */
+    if (readConsent() !== "denied") {
+      loading = false;
+      return;
+    }
+
+    import("posthog-js")
+      .then((mod) => {
+        if (readConsent() !== "denied") {
+          loading = false;
+          return;
+        }
+
+        const posthog = mod.default as unknown as PostHogClient;
+        posthog.init(env.posthogKey, {
+          api_host: env.posthogHost,
+          cookieless_mode: "always",
+          disable_persistence: true,
+          person_profiles: "identified_only",
+          capture_pageview: true,
+          capture_pageleave: true,
+          before_send: anonymise,
+
+          /* Todo lo demas, apagado aqui y no solo en los ajustes del proyecto. */
+          autocapture: false,
+          rageclick: false,
+          enable_heatmaps: false,
+          capture_dead_clicks: false,
+          capture_performance: false,
+          capture_exceptions: false,
+          disable_session_recording: true,
+          disable_surveys: true,
+          disable_web_experiments: true,
+          disable_external_dependency_loading: true,
+          advanced_disable_flags: true,
+        });
+        client = posthog;
+        anonymous = true;
+      })
+      .catch(() => {
+        loading = false;
+      });
+  });
+}
 
 /* ═══════════════════════════ GOOGLE ANALYTICS 4 ═══════════════════════════
  *
@@ -416,6 +524,7 @@ function unload() {
       /* Si la libreria ya no responde, basta con soltarla y limpiar. */
     }
     client = null;
+    anonymous = false;
   }
 
   wipeStoredIdentifiers();
@@ -452,13 +561,17 @@ export function initAnalytics() {
       volver a escribirlo.
     */
     wipeStoredIdentifiers();
+    if (readConsent() === "denied") loadAnonymous();
   }
 
   subscribeConsent((state) => {
     if (state === "granted") {
       load();
       loadGoogle();
-    } else unload();
+    } else {
+      unload();
+      if (state === "denied") loadAnonymous();
+    }
   });
 }
 
@@ -482,7 +595,8 @@ export function track(event: AnalyticsEvent, props?: Props) {
   if (gtag && readConsent() === "granted") gtag("event", event, props);
 
   if (client) {
-    client.capture(event, props);
+    /* De quien rechaza no se mide lo que hace, solo que ha entrado. */
+    if (!anonymous) client.capture(event, props);
     return;
   }
 
