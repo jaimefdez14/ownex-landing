@@ -172,7 +172,7 @@ const en: Copy = {
   nav: ["Regulation", "Sectors", "Process", "Pricing"],
   hero: {
     aria: "Introduction",
-    title: "Tokenised financing for large projects",
+    title: "Finance large projects with tokenised securities",
     lede: "Issue **shares, debt or hybrid instruments** under Spanish law (Law 6/2023) to raise **up to €12M** from a broad base of investors. Ownex provides the structure, coordinates the regulated entities and runs the issuance from start to finish.",
   },
   sectors: {
@@ -293,7 +293,7 @@ const en: Copy = {
   faq: {
     title: "Frequently asked questions",
     items: [
-      ["What is tokenised financing?", "It is the issuance of shares or bonds recorded on a digital register, with the same rights as traditional securities. In Spain it is governed by Law 6/2023, which requires an issuance document and an entity responsible for the register (ERIR)."],
+      ["What are tokenised securities?", "They are shares or bonds recorded on a digital register, with the same rights as traditional securities. In Spain they are governed by Law 6/2023, which requires an issuance document and an entity responsible for the register (ERIR)."],
       ["How is a real estate project financed through tokenisation?", "The company that develops or owns the property issues debt, shares or a hybrid instrument, and investors subscribe for those securities. The property itself is not tokenised and its ownership is not divided. For debt, interest is paid from rent, sales or a reserve in the budget, and the issuance can be secured by a mortgage."],
       ["Which companies can issue?", "A Spanish public limited company (S.A.) can issue shares and bonds. A private limited company (S.L.) can issue bonds up to twice its own equity, unless the issuance is secured (art. 401 of the Spanish Companies Act). Its own units cannot be tokenised."],
       ["Is a prospectus required?", "No, if the offer is below €12M over twelve months, under Regulation (EU) 2024/2809, applicable since 5 June 2026. The current text of Law 6/2023 still says €8M and its reform is pending publication. Between €8M and €12M, the threshold is confirmed in writing with the law firm before opening."],

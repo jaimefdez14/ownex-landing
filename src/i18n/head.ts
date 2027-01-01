@@ -92,7 +92,7 @@ export const CALC_HEAD: Localized<HeadMeta> = {
 /** Ownex Institutional. */
 export const INST_HEAD: Localized<HeadMeta> = {
   es: {
-    title: "Financiación tokenizada para grandes proyectos | Ownex",
+    title: "Financiación tokenizada para grandes proyectos | Ownex Institutional",
     description:
       "Plataforma de tokenización para financiar inmuebles, energía y empresas con inversores particulares. Acciones, deuda o híbridos, conforme a la Ley 6/2023.",
     ogTitle: "Ownex Institutional",
@@ -101,12 +101,12 @@ export const INST_HEAD: Localized<HeadMeta> = {
     ogImageAlt: "Ownex Institutional. Financiación tokenizada para grandes proyectos.",
   },
   en: {
-    title: "Tokenised financing for large projects | Ownex",
+    title: "Finance large projects with tokenised securities | Ownex",
     description:
-      "Tokenisation platform to finance real estate, energy and companies with retail investors. Shares, debt or hybrids, under Spanish Law 6/2023.",
+      "Raise up to €12M from retail investors for real estate, energy and corporate projects. Tokenised shares, debt or hybrids under Spanish Law 6/2023.",
     ogTitle: "Ownex Institutional",
-    ogDescription: "Tokenised financing for property developers, REITs and project finance, under Spanish Law 6/2023.",
+    ogDescription: "Tokenised securities for property developers, REITs and project finance, under Spanish Law 6/2023.",
     ogImage: "/og-institutional-en.png",
-    ogImageAlt: "Ownex Institutional. Tokenised financing for large projects.",
+    ogImageAlt: "Ownex Institutional. Finance large projects with tokenised securities.",
   },
 };
