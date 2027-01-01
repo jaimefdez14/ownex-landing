@@ -13,7 +13,7 @@ import { BOOKING, HOME } from "../i18n/routes";
 import "./institutional.css";
 
 /**
- * Ownex Institutional, en /institucional/ y /en/institutional/. Pagina propia para
+ * Ownex Institutional, en /institutional/ y /en/institutional/. Pagina propia para
  * promotoras, SOCIMIs, desarrolladores de energia y grupos empresariales. Comparte con
  * la portada los precios, el formulario, la reserva de llamada y el pie.
  *

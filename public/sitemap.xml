@@ -12,6 +12,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://ownex.co/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://ownex.co/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ownex.co/" />
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -20,22 +21,25 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://ownex.co/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://ownex.co/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ownex.co/" />
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://ownex.co/institucional/</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://ownex.co/institucional/" />
+    <loc>https://ownex.co/institutional/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ownex.co/institutional/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://ownex.co/en/institutional/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ownex.co/institucional/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ownex.co/institutional/" />
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://ownex.co/en/institutional/</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://ownex.co/institucional/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ownex.co/institutional/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://ownex.co/en/institutional/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ownex.co/institucional/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ownex.co/institutional/" />
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>

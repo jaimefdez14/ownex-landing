@@ -29,8 +29,18 @@
       "permanent": true
     },
     {
+      "source": "/institutional",
+      "destination": "/institutional/",
+      "permanent": true
+    },
+    {
       "source": "/institucional",
-      "destination": "/institucional/",
+      "destination": "/institutional/",
+      "permanent": true
+    },
+    {
+      "source": "/institucional/",
+      "destination": "/institutional/",
       "permanent": true
     },
     {

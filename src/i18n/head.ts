@@ -24,9 +24,9 @@ export type HeadMeta = {
 
 export const HEAD: Localized<HeadMeta> = {
   es: {
-    title: "Financia tu empresa con tu comunidad de clientes | Ownex",
+    title: "Financia tu empresa con tu comunidad | Ownex",
     description:
-      "Emisión de acciones o deuda y gestión de inversores en una sola plataforma. Financia tu empresa con tu comunidad, conforme a la Ley 6/2023.",
+      "Financia tu empresa con tus clientes y seguidores, y da a tus socios privilegios que van más allá de la rentabilidad. Acciones o deuda, según la Ley 6/2023.",
     ogTitle: "Convierte a tu comunidad en inversores | Ownex",
     ogDescription:
       "Financia tu empresa con tu comunidad y ofrece a cada inversor ventajas de tu marca. Emisión y gestión de inversores en una sola plataforma.",
@@ -34,9 +34,9 @@ export const HEAD: Localized<HeadMeta> = {
     ogImageAlt: "Ownex. Convierte a tu comunidad en inversores.",
   },
   en: {
-    title: "Fund your company with your customer community | Ownex",
+    title: "Fund your company with your community | Ownex",
     description:
-      "Equity or debt issuance and investor management in one platform. Raise funding from your community under Spain's Law 6/2023.",
+      "Fund your company with your customers and followers, and give your shareholders privileges that go beyond returns. Equity or debt under Spanish Law 6/2023.",
     ogTitle: "Turn your community into investors | Ownex",
     ogDescription:
       "Raise funding from your community and give every investor perks from your brand. Issuance and investor management in one platform.",
@@ -92,18 +92,18 @@ export const CALC_HEAD: Localized<HeadMeta> = {
 /** Ownex Institutional. */
 export const INST_HEAD: Localized<HeadMeta> = {
   es: {
-    title: "Ownex Institutional | Financiación tokenizada para grandes proyectos",
+    title: "Financiación tokenizada para grandes proyectos | Ownex",
     description:
-      "Emite acciones, deuda o instrumentos híbridos en registro distribuido, conforme a la Ley 6/2023. Para promotoras, SOCIMIs y project finance.",
+      "Plataforma de tokenización para financiar inmuebles, energía y empresas con inversores particulares. Acciones, deuda o híbridos, conforme a la Ley 6/2023.",
     ogTitle: "Ownex Institutional",
     ogDescription: "Financiación tokenizada para promotoras, SOCIMIs y project finance, conforme a la Ley 6/2023.",
     ogImage: "/og-institucional.png",
     ogImageAlt: "Ownex Institutional. Financiación tokenizada para grandes proyectos.",
   },
   en: {
-    title: "Ownex Institutional | Tokenised financing for large projects",
+    title: "Tokenised financing for large projects | Ownex",
     description:
-      "Issue shares, debt or hybrid instruments on a distributed ledger under Spanish Law 6/2023. For property developers, REITs and project finance.",
+      "Tokenisation platform to finance real estate, energy and companies with retail investors. Shares, debt or hybrids, under Spanish Law 6/2023.",
     ogTitle: "Ownex Institutional",
     ogDescription: "Tokenised financing for property developers, REITs and project finance, under Spanish Law 6/2023.",
     ogImage: "/og-institutional-en.png",

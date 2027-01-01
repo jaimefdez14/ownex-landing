@@ -133,6 +133,8 @@ const es = {
   faq: {
     title: "Preguntas frecuentes",
     items: [
+      ["¿Qué es la financiación tokenizada?", "Es la emisión de acciones u obligaciones que se inscriben en un registro digital, con los mismos derechos que los valores tradicionales. En España la regula la Ley 6/2023, que exige un documento de la emisión y una entidad responsable del registro (ERIR)."],
+      ["¿Cómo se financia un proyecto de real estate con tokenización?", "La sociedad que promueve o posee el inmueble emite deuda, acciones o un instrumento híbrido, y los inversores suscriben esos valores. No se tokeniza el inmueble ni se reparte su propiedad. En deuda, los intereses se pagan con las rentas, las ventas o una reserva del presupuesto, y la emisión puede llevar garantía hipotecaria."],
       ["¿Qué sociedad puede emitir?", "Una S.A. puede emitir acciones y obligaciones. Una S.L. puede emitir obligaciones hasta el doble de sus recursos propios, salvo que la emisión esté garantizada (art. 401 de la Ley de Sociedades de Capital). Sus participaciones no se pueden tokenizar."],
       ["¿Es necesario un folleto informativo?", `No, si la oferta es inferior a 12${NB}M€ en doce meses, según el Reglamento (UE) 2024/2809, aplicable desde el 5 de junio de 2026. El texto vigente de la Ley 6/2023 mantiene 8${NB}M€ y su reforma está pendiente de publicación. Entre 8 y 12${NB}M€, el umbral se confirma por escrito con el despacho antes de abrir.`],
       ["¿Responde la matriz de la deuda?", "Responde la sociedad emisora con su patrimonio. Si emite la sociedad del proyecto, la matriz responde, con carácter general, solo hasta las garantías que preste. Es la estructura habitual del project finance, en la que los pagos dependen de los ingresos del proyecto."],
@@ -291,6 +293,8 @@ const en: Copy = {
   faq: {
     title: "Frequently asked questions",
     items: [
+      ["What is tokenised financing?", "It is the issuance of shares or bonds recorded on a digital register, with the same rights as traditional securities. In Spain it is governed by Law 6/2023, which requires an issuance document and an entity responsible for the register (ERIR)."],
+      ["How is a real estate project financed through tokenisation?", "The company that develops or owns the property issues debt, shares or a hybrid instrument, and investors subscribe for those securities. The property itself is not tokenised and its ownership is not divided. For debt, interest is paid from rent, sales or a reserve in the budget, and the issuance can be secured by a mortgage."],
       ["Which companies can issue?", "A Spanish public limited company (S.A.) can issue shares and bonds. A private limited company (S.L.) can issue bonds up to twice its own equity, unless the issuance is secured (art. 401 of the Spanish Companies Act). Its own units cannot be tokenised."],
       ["Is a prospectus required?", "No, if the offer is below €12M over twelve months, under Regulation (EU) 2024/2809, applicable since 5 June 2026. The current text of Law 6/2023 still says €8M and its reform is pending publication. Between €8M and €12M, the threshold is confirmed in writing with the law firm before opening."],
       ["Is the parent company liable for the debt?", "The issuing company is liable with its own assets. If the project company issues, the parent is generally liable only up to the guarantees it provides. This is the usual project finance structure, in which payments depend on the project's income."],
